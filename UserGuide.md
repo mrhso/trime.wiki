@@ -21,4 +21,4 @@ installation.yaml|安裝信息|保存安裝ID用以區分不同來源的備份�
 <方案標識>.prism.bin<br><詞典名>.table.bin<br><詞典名>.reverse.bin|Rime棱鏡<br>Rime固態詞典<br>Rime反查詞典|編譯輸入方案所生成的二進制文件。系統生成，無需更改
 symbols.yaml|擴充的特殊符號|提供了比default.yaml更爲豐富的特殊符號，以供輸入方案調用。直接在schema中[調用](https://github.com/rime/brise/blob/master/preset/luna_pinyin.schema.yaml#L101)。由官方發佈更新，一般不改
 trime.yaml<br>trime.custom.yaml|同文平臺設定<br>同文平臺設定的補丁|**定義鍵盤配色、佈局、樣式等**。可參考[trime.yaml註釋](https://github.com/osfans/trime/blob/develop/assets/rime/trime.yaml)
-user.yaml|用戶狀態信息|主要用来记忆当前方案|系統生成，無需更改
+user.yaml|用戶狀態信息|主要用来记忆当前方案。系統生成，無需更改
