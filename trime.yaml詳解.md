@@ -1,4 +1,4 @@
-#trime.yaml詳解（草稿）  
+#`trime.yaml`詳解  
   
 ##必知必會  
 您可以通過[定製指南][0.0]瞭解：  
@@ -12,7 +12,7 @@
 ##一、`style`  
 配置界面樣式及特色功能  
 ###1. 字體  
-![字體位置分佈圖][1]  
+<img src="http://imgsrc.baidu.com/forum/pic/item/8a198e51f3deb48f5b268967f71f3a292cf5781b.jpg" alt="HTML5 Icon" width="600" height="626">  
   - `candidate_font`: 候選字體  
   - `comment_font`: 編碼提示字體  
   - `hanb_font`: 擴充字體。用於補充候選字體（`candidate_font`）。  
@@ -23,8 +23,7 @@
   - `text_font`: 編碼字體  
   - `preview_font`: 按鍵提示字體  
   
-[1]:http://imgsrc.baidu.com/forum/pic/item/8a198e51f3deb48f5b268967f71f3a292cf5781b.jpg
-  
+
 ###2. 尺寸  
   - `candidate_text_size`: 候選字大小  
   - `comment_text_size`: 編碼提示大小  
@@ -48,16 +47,16 @@
   - `vertical_correction`: 觸摸位置校正（豎直方向）。  
     *爲了提升打字手感，可將按鍵的實際觸摸位置與其顯示位置上下偏移一點點（默認值`-10`，上偏爲正，下偏爲負，爲`0`則不偏移）。  
   
-####綜合示例：更改界面字體  
-  a. 將字體文件複製到手機存儲卡的`rime/fonts`文件夾  
-      本例用到了兩個字體文件：  
-      :page_facing_up: gunplay.ttf  
-      :page_facing_up: 方正行楷简体.ttf  
+####示例：更改界面字體  
+將字體文件複製到手機存儲卡的`rime/fonts`文件夾。  
+本例用到了兩個字體文件：  
+    :page_facing_up: gunplay.ttf  
+    :page_facing_up: 方正行楷简体.ttf  
 
   *若找不到rime文件夾，請確認是否啓用並激活了同文輸入法。（必須使用系統自動生成的rime文件夾，以確保位置正確）  
   *在首次添加字體文件時，需要自己新建一個fonts文件夾  
   
-  b. 將字體的配置信息寫入trime.custom.yaml文件的patch中  
+將字體的配置信息寫入trime.custom.yaml文件的patch中:    
 ```yaml  
 #trime.custom.yaml  
 patch:  
@@ -77,9 +76,7 @@ patch:
   "style/text_size": 18 #編碼字體大小  
 ```  
 效果圖：  
-![效果圖][2]  
-  
-[2]:http://imgsrc.baidu.com/forum/pic/item/db4c0fdda3cc7cd933b21c603e01213fba0e91cb.jpg
+  <img src="http://imgsrc.baidu.com/forum/pic/item/db4c0fdda3cc7cd933b21c603e01213fba0e91cb.jpg" alt="更換字體效果圖" width="600" height="626">
   
 ###3. 功能  
   
@@ -121,8 +118,9 @@ patch:
     - `tw2sp.json`    #臺灣繁體→簡體，並轉換常用詞彙（網路→网络）  
     - `t2hk.json`    #OpenCC標準繁體→香港繁體  
     - `t2tw.json`    #OpenCC標準繁體→臺灣繁體  
-   *如果不需要轉換，想讓語音引擎按原樣輸出，那就隨便設一個無關的字符串，比如`none`  
-   
+    - 如果不需要轉換，想讓語音引擎按原樣輸出，那就隨便設一個無關的字符串，比如`none`  
+   *同文輸入法的語音輸入依賴的是手機的「語音識別服務」，請確保手機中的這項功能能夠正常使用。 
+ 
 ###4. 其它  
 備用參數，暫無功能  
   - `background_dim_amount`  
@@ -240,8 +238,8 @@ patch:
 ```  
 這就是一個完整可用的配色方案。  
 效果是這樣：  
-![極簡配色][3]  
-[3]:http://imgsrc.baidu.com/forum/pic/item/da8dfcc451da81cb2778ab745566d0160b2431cb.jpg
+  <img src="http://imgsrc.baidu.com/forum/pic/item/da8dfcc451da81cb2778ab745566d0160b2431cb.jpg" alt="極簡配色" width="600" height="572">  
+
 這樣看上去還太簡陋了，我們可以稍加修飾：  
 ```yaml  
 #trime.custom.yaml  
@@ -253,8 +251,8 @@ patch:
     hilited_candidate_back_color: 0xffd4ed89  #候選高亮背景
 ```  
 改進效果圖：  
-![改進效果][4]  
-[4]:http://imgsrc.baidu.com/forum/pic/item/a3dca694a4c27d1ec5b8137d1cd5ad6edfc438cb.jpg
+  <img src="http://imgsrc.baidu.com/forum/pic/item/a3dca694a4c27d1ec5b8137d1cd5ad6edfc438cb.jpg" alt="改進效果" width="600" height="572">  
+
 還可以繼續改進，逐漸增加顏色細節。這樣逐步添加，就不會被過多的參數弄得眼花繚亂了。  
 
 *可能出現的問題：  
@@ -311,7 +309,7 @@ patch:
 通常我們可以直接在鍵盤佈局中調用前面`name`裡面的按鍵，但有些按鍵必須定義細節功能才能正常使用。  
 我們可以在`preset_keys`裡面對已有的按鍵做細節定义，也可以新建一個按鍵功能（對於`name`裡面沒有的特殊按鍵，需要在這裡先定義，才能在佈局中使用）。  
 
-*默認`trime.yaml`的`preset_keys`裡面預置了很多有用的按鍵，在定製鍵盤佈局時需要到這裡查閱。這些功能一目瞭然，此處不再贅述。（有少數功能還在完善中，暫時不能使用）
+*默認`trime.yaml`的`preset_keys`裡面預置了很多有用的按鍵（比如語音輸入`VOICE_ASSIST`），在定製鍵盤佈局時需要到這裡查閱。這些功能一目瞭然，此處不再贅述。（有少數功能還在完善中，暫時不能使用）
 
 ####示例： 更改按鍵標籤  
 以回車鍵為例。在trime.yaml中，回車鍵默認是這樣定義的：  
@@ -321,7 +319,7 @@ patch:
 根據yaml格式的規則，也可以這麼寫：  
 ```yaml
   Return: 
-    label: Enter,
+    label: Enter
     send: Return
 ```
 （這兩種寫法是等效的。在回廠時，`trime.yaml`會還原成第一種寫法，而在部署後，會自動變為第二種寫法。）  
@@ -418,10 +416,7 @@ patch:
     send: 2
     #依此類推……，把34567890也這麼定義
     
-```
-
-####示例：長按空格鍵彈出輸入法選單  
-`IME_switch`功能無效，暫時無法做出  
+```  
 
 
 ##六、`preset_keyboards`  
@@ -436,9 +431,10 @@ patch:
   - `keys`:   #按鍵排列順序  
     **\*每對{}括號代表一個按鍵，按從左到右、從上到下的順序排列。每行的寬度排滿`100`或雖然不足`100`但無法再容納一個按鍵時，轉到下一行繼續排列。**  
 
-*`trime.yaml`已經內置了很多種鍵盤佈局，一般常用的輸入方案都可以自動匹配到合適的預置鍵盤。所以，不太需要新建佈局。  
+###佈局调用：  
+`trime.yaml`已經內置了很多種鍵盤佈局，一般常用的輸入方案都可以自動匹配到合適的預置鍵盤。  
+在`trime.yaml`的`"style/keyboards"`中默認設置了` .default`。其作用就是讓`trime`自動匹配鍵盤佈局。  
 
-  `trime.yaml`的`"style/keyboards"`中默認設置了` .default`。其作用就是讓`trime`自動匹配鍵盤佈局。  
 自動匹配的過程是這樣的：  
   - 如果輸入方案的`schema_id`可以找到對應的佈局`ID`，則直接使用這個佈局  
     比如倉頡五代的`schema_id`是`cangjie5`，在`trime.yaml`中剛好有`ID`爲`cangjie5`的鍵盤佈局，那就直接使用它。  
@@ -464,16 +460,17 @@ patch:
 可以把這理解成：新建了一個`ID`是`luna_pinyin`的佈局，這個佈局引用了`qwerty0`的全部設定。  
 這兩種是等效的寫法。  
 
-另有一些零散的知識點無法組織起來，只能散佈於下面的示例中。請用心體會。    
-####示例：「隨需應變」的鍵盤  
+*如果這裡指定的鍵盤出錯了，就會自動調用`default`鍵盤。  
 
-前面`android_keys`中提到的按鍵功能的觸發條件`when`，在這裡可以組合出很多變化。這些不同狀態下的不同功能存放在同一個按鍵上，可以充分利用觸屏空間。  
-來看一些示例：  
+###佈局调整：  
+鍵盤佈局就像積木一樣，是由各種功能組合&排列而成。  
+
+先來看看按鍵是怎麼由一個個功能組合而成的：  
 
 |No.|按鍵|功能|
 |:---:|:---:|---|
 |1|`{click: g}`|單擊時輸出`g`，沒有其它功能。|
-|2|`{width: 5}`|這是一個空白鍵，佔用一定的寬度，卻沒有實際功能，用於隔開相鄰的按鍵，形成特殊的效果。|
+|2|`{width: 5}`|這是一個空白鍵，佔用一定的寬度，沒有實際功能，只用於隔開相鄰的按鍵，形成特殊的效果。|
 |3|`{click: space, width: 28}`|單擊輸出空格，按鍵加寬（到`28`）。|
 |4|`{click: h, long_click: "'"}`|單擊輸出`h`，長按輸出`‘`撇號。|
 |5|`{click: e, label: '水', long_click: '+'}`|單擊輸出`e`，在中文狀態時按鍵標籤是`水`，英文時標籤恢復成`e`，長按輸出`+`。用於倉頡鍵盤|
@@ -481,14 +478,97 @@ patch:
 |7|`{click: Shift_L, composing: "'", send_bindings: true, width: 15}`|平時單擊輸出左上檔鍵，在打字過程中變為分詞符號`’`。按鍵加寬到`15`|
 |8|`{click: '.', long_click: '>', has_menu: Page_Down}`|平時單擊輸出句點`.`，長按輸出`>`，打字出現候選項時，變為`向下翻頁鍵`。|
 |9|`{click: ',', long_click: '<', paging: Page_Up}`|平時輸出`,`，長按輸出`<`，翻頁時變為`向上翻頁鍵`。|
-|10|`{click: 0, long_click: ")", has_menu: DeleteCandidate, send_bindings: false}`|單擊輸出`0`，長按輸出`)`，打字出現候選時變為`刪詞鍵`。（*`send_bindings`：`true`：由前端處理按鍵；`false`：由librime內核處理按鍵，使key_binder生效。一般不需要這個選項，只在有特殊需求時使用）|
+|10|`{click: 0, long_click: ")", has_menu: DeleteCandidate, send_bindings: false}`|單擊輸出`0`，長按輸出`)`，打字出現候選時變為`刪詞鍵`。*`send_bindings` （`true`：由前端處理按鍵；`false`：由librime內核處理按鍵，使key_binder生效。一般不需要這個選項，只在有特殊需求時使用）|
 ||　　　　　　　　　　　　　　　　　　　　　　||
 
+我們在`android_keys`和`preset_keys`中提及的觸發條件和按鍵，都可以按這種格式{when: name, when: name, when: name, ……}組合起來，還可以加上一部分的`property`（比如`width`和`label`）。基本上就是這樣來做組合了。  
+
+*如果指定的`name`在`android_keys`和`preset_keys`中都找不到，那就以文本的形式直接輸出（比如`{click: 你好}`，單擊該鍵時，就直接輸出「你好」）。在製作特殊符號鍵盤時，可能需要這種效果。  
+
+按鍵造好了，再按一定的順序排列起來就成了佈局。  
+
+####示例：新建一個副鍵盤  
+步驟說明都寫在補丁裡面了。  
+編輯補丁（*雖然部署後yaml文件會重新整理格式，但我們在編寫補丁時可以按自己更容易理解的格式來寫）。
+```yaml  
+#trime.custom.yaml
+#1、新建一個按鍵佈局xkey
+  "preset_keyboards/xkey":  #佈局ID
+    author: "xq"   #作者
+    name: "數字+操作鍵"  #方便自己辨識的名字
+    ascii_mode: 1 #默認進入英文狀態
+    height: 44   #每行高度
+    width: 11   #按鍵默認寬度（取所有按鍵中用得較多的寬度值，接下來就可以少寫一些width了）  
+    keys:   #按鍵排列
+      #第一行
+      - {click: "#", long_click: cut}
+      - {click: "%", long_click: copy}
+      - {click: "@", long_click: paste}
+      - {click: "+", width: 13}
+      - {click: 7, width: 18}
+      - {click: 8, width: 18}
+      - {click: 9, width: 18}
+      #第二行
+      - {click: Page_Up}
+      - {click: Up}
+      - {click: Page_Down}
+      - {click: "-", width: 13}
+      - {click: 4, width: 18}
+      - {click: 5, width: 18}
+      - {click: 6, width: 18}
+      #第三行
+      - {click: Left}
+      - {click: Tab}
+      - {click: Right}
+      - {click: "×", width: 13} 
+      - {click: 1, width: 18}
+      - {click: 2, width: 18}
+      - {click: 3, width: 18}
+      #第四行
+      - {click: Home}
+      - {click: Down}
+      - {click: End}
+      - {click: "÷", width: 13} 
+      - {click: ",", width: 18}
+      - {click: 0, width: 18}
+      - {click: BackSpace, width: 18}
+      #第五行
+      - {click: Keyboard_default, long_click: Menu, width: 18}
+      - {click: "±", width: 14.9} #如果上下的按鍵沒有嚴格對齊，可以微調寬度
+      - {click: "=", width: 13}
+      - {click: space, width: 18}
+      - {click: ., width: 18}
+      - {click: Return, width: 18}
+
+#2、要在主鍵盤中調用它，就得新建一個功能鍵，來開啟這個ID爲xkey的鍵盤
+  "preset_keys/Keyboard_xkey":   #按鍵ID
+    label: 123    #按鍵標籤
+    send: Eisu_toggle  #執行切換鍵盤命令
+    select: xkey   #選擇xkey鍵盤
+    
+#3、把這個切換鍵盤的功能鍵放到主鍵盤中（以朙月拼音所用的預設26鍵鍵盤為例）
+  "preset_keyboards/qwerty":
+    name: "預設26鍵"
+    ascii_mode: 0
+    author: "osfans <waxaca@163.com>"
+    height: 55
+    width: 10
+    keys: [{click: q, long_click: "!", swipe_up: 1}, {click: w, long_click: "@", swipe_up: 2}, {click: e, long_click: "#", swipe_up: 3}, {click: r, long_click: "$", swipe_up: 4}, {click: t, long_click: "%", swipe_up: 5}, {click: y, long_click: "^", swipe_up: 6}, {click: u, long_click: "&", swipe_up: 7}, {click: i, long_click: "*", swipe_up: 8}, {click: o, long_click: "(", swipe_up: 9}, {click: p, long_click: ")", swipe_up: 0}, {width: 5}, {click: a, long_click: select_all, swipe_down: Down, swipe_left: Left, swipe_right: Right, swipe_up: Up}, {click: s, long_click: "~", swipe_down: Page_Down, swipe_left: Home, swipe_right: End, swipe_up: Page_Up}, {click: d, long_click: "-", swipe_down: _}, {click: f, long_click: "+", swipe_down: "="}, {click: g, long_click: "\\", swipe_down: "|"}, {click: h, long_click: "[]", swipe_left: "[", swipe_right: "]"}, {click: j, long_click: "{}", swipe_left: "{", swipe_right: "}"}, {click: k, long_click: ":"}, {click: l, long_click: ";"}, {width: 5}, {click: Shift_L, composing: "'", send_bindings: true, width: 15}, {click: z, long_click: "`"}, {click: x, long_click: cut}, {click: c, long_click: copy}, {click: v, long_click: paste}, {click: b, long_click: Time, swipe_up: Date}, {click: n, long_click: "\""}, {click: m, long_click: "'"}, {click: BackSpace, width: 15}, {click: Mode_switch, long_click: Menu, width: 15}, {click: Keyboard_symbols, long_click: Keyboard_xkey}, {click: ",", long_click: "<", paging: Page_Up}, {click: space, width: 30}, {click: ., has_menu: Page_Down, long_click: ">"}, {click: "/", long_click: "?"}, {click: Return, long_click: CommitComment, width: 15}]
+    
+#我們通過長按符号鍵來開啟这个鍵盤。{click: Keyboard_symbols, long_click: Keyboard_xkey} 
+
+#4、最後在style/keyboards中聲明一下我們要用到xkey這個鍵盤
+  "style/keyboards":
+    - .default
+    - default
+    - number
+    - symbols
+    - xkey  #style/keyboards不能只寫xkey一個，其它用到的鍵盤要照原樣抄過來，不然會出錯
+```
+
+副鍵盤就這樣做出來了。如果是新建主鍵盤，則可以省略步驟2、3、4，因為trime可以根據鍵盤ID自動調用鍵盤。
+
+最後，因為部署時會把`trime.custom.yaml`的內容合併到`trime.yaml`中，所以如果在調試的過程中刪除了`trime.custom.yaml`中的某項設置，還需要將`trime.yaml`回廠。另外如果安裝了新版本的同文輸入法，也可以將`trime.yaml`回廠一次，這樣就不會錯過新功能了。  
 
 
-####示例：新建一個操作鍵盤  
-把方向鍵、翻頁鍵、複製粘貼鍵……集中到一個專門的鍵盤中。  
-待補……
-
-##版本號  
-config_version`: 版本號。  
+僅供參考，歡迎指正。  
