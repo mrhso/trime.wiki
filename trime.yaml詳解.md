@@ -492,6 +492,7 @@ patch:
 編輯補丁（*雖然部署後yaml文件會重新整理格式，但我們在編寫補丁時可以按自己更容易理解的格式來寫）。
 ```yaml  
 #trime.custom.yaml
+patch:
 #1、新建一個按鍵佈局xkey
   "preset_keyboards/xkey":  #佈局ID
     author: "xq"   #作者
