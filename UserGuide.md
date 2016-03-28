@@ -1,27 +1,27 @@
 #簡易索引  
 
 - 安裝完成後，需要[添加輸入方案][0]，方能使用。
-- [東風破(Brise)][0.1]——收錄了各種輸入方案(拼音、雙拼、五筆、註音、倉頡、以及常見的方言方案)。可以下載[Brise方案集][0.2](约6.7M)，再從中選取所需的schema及dict文件，並按上面的方法添加到同文輸入法中
-- 若要配置方案及界面，可按下面`表1`查找相關教程  
-- **若要系統學習Rime的相關知識，請前往[Rime的Wiki主頁][1]。**
+- [東風破(Brise)][0.1]——收錄了各種輸入方案(拼音、雙拼、五筆、註音、倉頡、以及常見的方言方案)。可以下載[Brise方案集][0.2](约6.7M)，再從中選取所需的schema及dict文件，並按上面的方法添加到同文輸入法中。
+- 若要配置方案及界面，可按下面`表1`查找相關教程。  
+- 若要系統學習Rime的相關知識，請前往[Rime的Wiki主頁][1]。
 
 `表1: Rime文件分佈、作用及相關教程`  
 
 |文件&文件夾|作用及相關教程|
 |------|------|
 |:file_folder:`<詞典名>.userdb`|<u>用戶詞典</u>：存儲用戶輸入習慣。(系統生成，無需更改)|
-|:file_folder:`fonts`|<u>自定義字體(可選)</u>：用於改變界面字體。將個性化的字體存放於此文件夾中，再在`trime.yaml`中調用，比如[这样][2]|
+|:file_folder:`fonts`|<u>自定義字體(可選)</u>：用於改變界面字體。將個性化的字體存放於此文件夾中，再在`trime.yaml`中調用，示例：[更改界面字體][2]|
 |:file_folder:`opencc`|<u>簡繁轉換組件(可選)</u>：簡繁轉換。用法參考[這裏][3]|
 |:file_folder:`sync`|<u>同步文件夾</u>：備份方案&詞庫及相關配置文件，導出的用戶詞典也存放在此處。詳見[同步用戶資料][4]。(系統生成，無需更改)|
 |:page_facing_up:`custom_phrase.txt`|<u>自定義短語(可選)</u>：存儲少量的固定短語等數據。具體用法可參考[這裏][5]|
-|:page_facing_up:`default.yaml`<br>:page_facing_up:`default.custom.yaml`|<u>全局設定及其補丁文件</u>：Rime各個平臺通用的***全局參數***(功能鍵定義、按鍵捆綁、方案列表、候選條數……)。詳見[定製指南][6]|
+|:page_facing_up:`default.yaml`<br>:page_facing_up:`default.custom.yaml`|<u>全局設定及其補丁文件</u>：Rime各個平臺通用的***全局參數*** (功能鍵定義、按鍵捆綁、方案列表、候選條數……)。詳見[定製指南][6]|
 |:page_facing_up:`essay.txt`|<u>八股文(可選)</u>：提供統一的詞彙及詞頻信息，供輸入方案使用。由官方發佈更新，無需更改。[這裏][7]是八股文的詳細說明|
 |:page_facing_up:`installation.yaml`|<u>安裝信息</u>：保存安裝ID用以區分不同來源的備份數據，也可以在此處設定同步位置。詳見[同步用戶資料][8]|
 |:page_facing_up:`<方案標識>.schema.yaml`<br>:page_facing_up:`<方案標識>.custom.yaml `|<u>輸入方案定義及其補丁文件</u>：輸入方案的***設定***。可參考[詳解輸入方案][9] 以及 [schema.yaml詳解][10]|
 |:page_facing_up:`<方案標識>.dict.yaml`<br>:page_facing_up:`<方案標識>.<分詞庫名>.dict.yaml`|<u>輸入方案詞典及其分詞庫</u>：輸入方案所使用的***詞典***(包含詞條、編碼、構詞碼、權重等信息)。詳見[碼表與詞典][11] 以及 [dict.yaml詳解][12]|
-|:page_facing_up:`<方案標識>.prism.bin`<br>:page_facing_up:`<詞典名>.table.bin`<br>:page_facing_up:`<詞典名>.reverse.bin`|分別爲<u>Rime棱鏡</u>、<u>Rime固態詞典</u>和<u>Rime反查詞典</u>。是編譯輸入方案所生成的二進制文件。(系統生成，無需更改)|
+|:page_facing_up:`<方案標識>.prism.bin`<br>:page_facing_up:`<詞典名>.table.bin`<br>:page_facing_up:`<詞典名>.reverse.bin`|分別爲<u>Rime棱鏡</u>、<u>Rime固態詞典</u>和<u>Rime反查詞典</u>。是編譯輸入方案所生成的二進制文件。*注意：不要把電腦上的`bin`文件拷貝到手機上用，不能兼容！請讓手機自己生成`bin`文件。|
 |:page_facing_up:`symbols.yaml`|<u>擴充的特殊符號</u>：提供了比`default.yaml`更爲豐富的特殊符號，以供輸入方案調用。直接在schema中[調用][13]。由官方發佈更新，一般不改|
-|:page_facing_up:`trime.yaml`<br>:page_facing_up:`trime.custom.yaml`|<u>同文平臺設定及其補丁文件</u>：定義鍵盤***配色、佈局、樣式等***。可參考[trime.yaml註釋][14]|
+|:page_facing_up:`trime.yaml`<br>:page_facing_up:`trime.custom.yaml`|<u>同文平臺設定及其補丁文件</u>：定義鍵盤***配色、佈局、樣式等***。可參考[trime.yaml詳解][14]|
 |:page_facing_up:`user.yaml`|<u>用戶狀態信息</u>：主要用來記憶當前方案。系統生成，無需更改|
 |　　　　　　　　　　　　　　　　　|  |
 
@@ -29,7 +29,7 @@
 [0.1]:https://github.com/rime/brise
 [0.2]:https://github.com/rime/brise/archive/master.zip
 [1]:https://github.com/rime/home/wiki
-[2]:https://github.com/osfans/trime/blob/develop/assets/rime/trime.yaml#L9
+[2]:https://github.com/osfans/trime/wiki/trime.yaml詳解#綜合示例更改界面字體
 [3]:https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#五simplifier
 [4]:https://github.com/rime/home/wiki/UserGuide#同步用戶資料
 [5]:https://github.com/rime/brise/blob/master/preset/luna_pinyin.schema.yaml#L81_L87
@@ -41,4 +41,4 @@
 [11]:https://github.com/rime/home/wiki/RimeWithSchemata#碼表與詞典
 [12]:https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#dictyaml-詳解
 [13]:https://github.com/rime/brise/blob/master/preset/luna_pinyin.schema.yaml#L101
-[14]:https://github.com/osfans/trime/blob/develop/assets/rime/trime.yaml
+[14]:https://github.com/osfans/trime/wiki/trime.yaml詳解
