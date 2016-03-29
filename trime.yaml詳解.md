@@ -15,10 +15,9 @@
 <img src="http://imgsrc.baidu.com/forum/pic/item/8a198e51f3deb48f5b268967f71f3a292cf5781b.jpg" alt="HTML5 Icon" width="600" height="626">  
   - `candidate_font`: 候選字體  
   - `comment_font`: 編碼提示字體  
-  - `hanb_font`: 擴充字體。用於補充候選字體（`candidate_font`）。  
+  - `hanb_font`: 擴充字體。用於補充候選字體（`candidate_font`）。一般用不到這個功能。  
     *由於單個字體文件最多只能容納65536個字符，而實際的字符數不止這6萬多個，要想顯示所有字符，通常都需要設定fallback字體來做補充。對於安卓5.0及以上的系統，可以直接在系統中設定fallback字體（需要root）。但如果您對root有顧忌，或者您使用的是安卓5.0以下的系統，那就只能通過設定`hanb_font`來對候選字體做一定的補充，但這只會影響同文輸入法的字符顯示，並不會對其它應用產生作用。  
   - `key_font`: 鍵盤字體  
-  - `latin_font`: 西文字體。（？）  
   - `symbol_font`: 符號字體  
   - `text_font`: 編碼字體  
   - `preview_font`: 按鍵提示字體  
@@ -96,8 +95,6 @@ patch:
   - `repeat_interval`: 按鍵重複速度（空白鍵、刪除鍵等自動重複間隔：50毫秒即1秒20次）  
   - `repeat_start_delay`: 按鍵重複延遲（默認值`400`，按鍵超過400毫秒後開始重複）  
   - `keyboards`: 鍵盤配置（指定默認鍵盤佈局和其它被引用的附屬鍵盤）  
-  - `latin_locale`: 西文語言（？）  
-  - `locale`: 預設語言 zh_TW,zh_CN,zh_HK,""  
   - `show_candidate`: 顯示候選區（`true`: 顯示；`false`: 不顯示）  
   - `show_comment`: 顯示提示區（`true`: 顯示；`false`: 不顯示）  
   - `show_preview`: 按鍵提示（`true`: 顯示；`false`: 不顯示）  
@@ -106,6 +103,9 @@ patch:
   - `soft_cursor_text`: 編碼區軟光標字元，librime預設爲"‸"  
   - `speak_commit`: 朗讀上屏文字（`true`: 朗讀上屏的文字；`false`: 不朗讀）  
   - `speak_key`: 朗讀按鍵（`true`: 朗讀按下的按鍵名；`false`: 不朗讀）  
+  - `latin_locale`: 在英文狀態（ascii_mode）下，朗讀上屏文字和按鍵時所用的語言。  
+  - `locale`: 在中文狀態下，朗讀上屏文字和按鍵時所用的語言。  
+    *朗讀功能需要手機的TTS引擎支持。`latin_local`和`local`可以設置的語言也取決於TTS引擎（可以使用系統默認的引擎，也可以安裝訊飛語記等第三方引擎。常見的語言有這些：`zh_TW`,`zh_CN`,`zh_HK`, `ja_JP`,`ko_KR`,……）  
   - `speech_opencc_config`: 語音輸入簡繁轉換（`s2t.json`: 將語音識別的結果轉換成繁體再上屏）  
     需要配合OpenCC組件來使用。轉換的選項有：  
     - `s2t.json`    #簡體→繁體  
@@ -128,6 +128,7 @@ patch:
   - `candidate_spacing`  
   - `hilite_padding`  
   - `hilite_spacing`  
+  - `latin_font`  
   - `margin_x`  
   - `margin_y`  
   - `min_height`  
@@ -325,7 +326,7 @@ patch:
 （這兩種寫法是等效的。在回廠時，`trime.yaml`會還原成第一種寫法，而在部署後，會自動變為第二種寫法。）  
 
 由`label: Enter`可知：回車鍵默認顯示的標籤是`Enter`。
-如果要把回車鍵顯示成`回車`，可以這樣打個補丁：  
+如果要把回車鍵顯示成`回車`，打個補丁：  
 ```yaml
 #trime.custom.yaml
 patch:
@@ -386,7 +387,7 @@ patch:
     name: "預設26鍵"
     width: 10
 ```
-在補丁中，我們添加了`data _time`功能鍵，又讓`b`鍵`{click: b, long_click: date_time, swipe_up: Date}`在長按時調用我們新建的功能鍵。  
+在補丁中，我們添加了`data_time`功能鍵，又讓`b`鍵`{click: b, long_click: date_time, swipe_up: Date}`在長按時調用我們新建的功能鍵。  
 重新部署後，`b`鍵的長按標籤由原來的`時間`變成了`time`，說明改動已經生效。這時長按`b`鍵，就可以一鍵輸出`日期+時間`了，大功告成。    
 
 還有更簡單的做法是直接把`Time`的`option:`改為`"yyyy-MM-dd  HH:mm:ss"`。上面的做法雖然慢了點，但可以從中瞭解按鍵功能的新建與調用全過程。掌握這個方法，在後面切換新建附屬鍵盤的時候還會用到。  
@@ -444,6 +445,7 @@ patch:
 
 如果自動匹配的佈局不理想，還可以手動設定。如下面的示例。
 ####示例：指定朙月拼音使用36鍵鍵盤佈局  
+36鍵鍵盤比26鍵的多了一排數字鍵，可以快捷輸入數字。  
 上補丁：  
 ```yaml
 #trime.custom.yaml
@@ -569,7 +571,7 @@ patch:
 
 副鍵盤就這樣做出來了。如果是新建主鍵盤，則可以省略步驟2、3、4，因為trime可以根據鍵盤ID自動調用鍵盤。
 
-最後，因為部署時會把`trime.custom.yaml`的內容合併到`trime.yaml`中，所以如果在調試的過程中刪除了`trime.custom.yaml`中的某項設置，還需要將`trime.yaml`回廠。另外如果安裝了新版本的同文輸入法，也可以將`trime.yaml`回廠一次，這樣就不會錯過新功能了。  
+最後，因為部署時會把`trime.custom.yaml`的內容合併到`trime.yaml`中，所以如果在調試的過程中刪除了`trime.custom.yaml`中的某項設置，為了確保`trime.yaml`中不會殘留錯誤，最好將`trime.yaml`回廠。另外如果安裝了新版本的同文輸入法，也可以將`trime.yaml`回廠一次，這樣就不會錯過新功能了。  
 
 
 僅供參考，歡迎指正。  
