@@ -55,7 +55,7 @@
   *若找不到rime文件夾，請確認是否啓用並激活了同文輸入法。（必須使用系統自動生成的rime文件夾，以確保位置正確）  
   *在首次添加字體文件時，需要自己新建一個fonts文件夾  
   
-將字體的配置信息寫入trime.custom.yaml文件的patch中:    
+將字體的配置信息寫入`trime.custom.yaml`文件的`patch`中:    
 ```yaml  
 #trime.custom.yaml  
 patch:  
@@ -103,9 +103,9 @@ patch:
   - `soft_cursor_text`: 編碼區軟光標字元，librime預設爲"‸"  
   - `speak_commit`: 朗讀上屏文字（`true`: 朗讀上屏的文字；`false`: 不朗讀）  
   - `speak_key`: 朗讀按鍵（`true`: 朗讀按下的按鍵名；`false`: 不朗讀）  
-  - `latin_locale`: 在英文狀態（ascii_mode）下，朗讀上屏文字和按鍵時所用的語言。  
+  - `latin_locale`: 在英文狀態（ascii_mode）下，朗讀按鍵時所用的語言。  
   - `locale`: 在中文狀態下，朗讀上屏文字和按鍵時所用的語言。  
-    *朗讀功能需要手機的TTS引擎支持。`latin_local`和`local`可以設置的語言也取決於TTS引擎（可以使用系統默認的引擎，也可以安裝訊飛語記等第三方引擎。常見的語言有這些：`zh_TW`,`zh_CN`,`zh_HK`, `ja_JP`,`ko_KR`,……）  
+    *朗讀功能需要手機的TTS引擎支持。`latin_local`和`local`可以設置的語言也取決於TTS引擎（可以使用系統默認的引擎，也可以安裝訊飛語記等第三方引擎。常見的語言有這些：`zh_TW`, `zh_CN`, `zh_HK`, `en_US`, `ja_JP`, `ko_KR`,……）  
   - `speech_opencc_config`: 語音輸入簡繁轉換（`s2t.json`: 將語音識別的結果轉換成繁體再上屏）  
     需要配合OpenCC組件來使用。轉換的選項有：  
     - `s2t.json`    #簡體→繁體  
@@ -256,14 +256,15 @@ patch:
 
 還可以繼續改進，逐漸增加顏色細節。這樣逐步添加，就不會被過多的參數弄得眼花繚亂了。  
 
-*可能出現的問題：  
+#####常見的問題：  
   - 為什麼按上面這樣打完補丁，顏色沒變化？  
-    請從配色菜單中選取剛才添加的配色方案「xxx極簡」。 
+    - 請從配色菜單中選取剛才添加的配色方案「xxx極簡」。 
+    - 如果`patch`的格式錯誤，有可能會使補丁失效。（特別要注意patch中的空格）  
   - 為什麼選擇了自己做的配色方案後，同文輸入法就崩潰了？    
-    配色方案不能沒有`back_color`和`name`。  
+    - 配色方案不能沒有`back_color`和`name`。  
     
 ##四、`android_keys`   
-這一部分列出了所有已知的按鍵以及各種可用的條件、功能。目前的主要作用是供我們查閱。**不需要對此做修改。**  
+這一部分列出了所有已知的按鍵以及各種可用的條件、功能。目前的主要作用是供我們查閱，在後面定義`preset_keys`和`preset_keyboards`時會用到這些。**不需要對此做修改。**  
 ###參數含義：  
   `name`: 羅列了已知按鍵的名稱，每個名稱都代表一種按鍵功能。  
   
@@ -287,13 +288,13 @@ patch:
   - `width`: 寬度  
   - `height`: 高度  
   - `gap`: 間隔  
-  - `preview`: 預覽  
+  - `preview`: 按鍵提示  
   - `hint`: 提示  
-  - `label`: 標籤  
-  - `text`: 文字  
+  - `label`: 按鍵標籤  
+  - `text`: 文字 （輸出文本）
   - `states`: 狀態標籤  
-  - `repeatable`: 連續按鍵  （長按重複）
-  - `functional`: 功能鍵  
+  - `repeatable`: 連續按鍵 （長按重複）
+  - `functional`: 功能鍵
   
 `action`: 執行的動作  
   - `command`: 執行命令（輸出時間等）  
@@ -306,9 +307,8 @@ patch:
 
 ##五、`preset_keys`  
 按鍵預定義。  
-
-通常我們可以直接在鍵盤佈局中調用前面`name`裡面的按鍵，但有些按鍵必須定義細節功能才能正常使用。  
-我們可以在`preset_keys`裡面對已有的按鍵做細節定义，也可以新建一個按鍵功能（對於`name`裡面沒有的特殊按鍵，需要在這裡先定義，才能在佈局中使用）。  
+  - 主要是對`android_keys/name`裡面的按鍵做細節設定。  
+  - 也可以在這裡定義全新的按鍵。  
 
 *默認`trime.yaml`的`preset_keys`裡面預置了很多有用的按鍵（比如語音輸入`VOICE_ASSIST`），在定製鍵盤佈局時需要到這裡查閱。這些功能一目瞭然，此處不再贅述。（有少數功能還在完善中，暫時不能使用）
 
@@ -335,6 +335,36 @@ patch:
     send: Return
 ```
 這樣就行了。  
+
+####示例：更改空格鍵的按鍵提示  
+如果輸入方案的名字很長，空格鍵的按鍵提示也會非常長。可以通過定義空格鍵的屬性來解決這個問題。  
+`preview`屬性就是用來單獨設定按鍵提示的。  
+
+對於一般的按鍵：  
+  - 如果沒有設定`preview`，那麼trime會以按鍵的標籤`label`來做按鍵提示。  
+  - 如果也沒有設定`label`，那麼會以按鍵所執行的命令及其相關的狀態來做按鍵提示。（對於空格鍵來說，會使用輸入方案的名字）。  
+默認的空格鍵是這樣：  
+```yaml
+  space: {repeatable: true, functional: false, send: space}
+```
+等效的寫法：  
+```yaml
+  space:
+    repeatable: true
+    functional: false
+    send: space
+```
+可以看到，沒有`preview`，也沒有`label`，我們只需要給它添加`preview`屬性就可以了。  
+打補丁：  
+```yaml
+#trime.custom.yaml
+patch:
+  "preset_keys/space":
+    repeatable: true
+    functional: false
+    preview: " "  #把空格鍵的按鍵提示設為空格
+    send: space
+```
 
 ####示例：一鍵輸出「日期+時間」  
   
@@ -418,7 +448,20 @@ patch:
     #依此類推……，把34567890也這麼定義
     
 ```  
-
+有一種情況要特別注意，在定義標點符號鍵時，`send`最好使用標點對應的英文名字（若直接使用標點符號可能會出錯）。  
+比如逗號和句號可以這樣改：  
+```yaml
+#trime.custom.yaml
+patch:
+  "preset_keys/,":
+    functional: true
+    label: ","
+    send: comma  #逗號
+  "preset_keys/.":
+    functional: true
+    label: "."
+    send: period  #句號
+```
 
 ##六、`preset_keyboards`  
 預置的鍵盤佈局。
@@ -434,7 +477,7 @@ patch:
 
 ###佈局调用：  
 `trime.yaml`已經內置了很多種鍵盤佈局，一般常用的輸入方案都可以自動匹配到合適的預置鍵盤。  
-在`trime.yaml`的`"style/keyboards"`中默認設置了` .default`。其作用就是讓`trime`自動匹配鍵盤佈局。  
+`"style/keyboards"`中默認設置了`.default`，就是用來自動匹配鍵盤佈局的。  
 
 自動匹配的過程是這樣的：  
   - 如果輸入方案的`schema_id`可以找到對應的佈局`ID`，則直接使用這個佈局  
@@ -571,7 +614,7 @@ patch:
 
 副鍵盤就這樣做出來了。如果是新建主鍵盤，則可以省略步驟2、3、4，因為trime可以根據鍵盤ID自動調用鍵盤。
 
-最後，因為部署時會把`trime.custom.yaml`的內容合併到`trime.yaml`中，所以如果在調試的過程中刪除了`trime.custom.yaml`中的某項設置，為了確保`trime.yaml`中不會殘留錯誤，最好將`trime.yaml`回廠。另外如果安裝了新版本的同文輸入法，也可以將`trime.yaml`回廠一次，這樣就不會錯過新功能了。  
+最後，因為部署時會把`trime.custom.yaml`的內容合併到`trime.yaml`中，所以如果在調試的過程中刪除了`trime.custom.yaml`中的某項設置，為了確保`trime.yaml`中不會殘留錯誤信息，最好將`trime.yaml`回廠。另外如果安裝了新版本的同文輸入法，也可以將`trime.yaml`回廠一次，這樣就不會錯過新功能了。  
 
 
 僅供參考，歡迎指正。  
