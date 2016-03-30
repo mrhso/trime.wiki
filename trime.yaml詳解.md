@@ -1,5 +1,35 @@
 #`trime.yaml`詳解  
-  
+
+##目錄
+  - 必知必會  
+  - 一、`style`  
+    - 1. 字體  
+    - 2. 尺寸  
+      - 示例：更改界面字體  
+    - 3. 功能  
+    - 4. 其它  
+      - 示例：更改按鍵靈敏度  
+  - 二、`preset_color_schemes`  
+    - 顏色含義：  
+    - 參數含義  
+  - 三、`fallback_colors`  
+      - 示例：快速做出一個配色方案  
+        - 常見的問題：  
+  - 四、`android_keys`   
+    - 參數含義：  
+  - 五、`preset_keys`  
+      - 示例：更改按鍵標籤  
+      - 示例：更改空格鍵的按鍵提示  
+      - 示例：一鍵輸出「日期+時間」  
+      - 示例：讓按鍵帶上功能鍵底色    
+  - 六、`preset_keyboards`  
+    - 參數含義：  
+    - 佈局调用：  
+      - 示例：指定朙月拼音使用36鍵鍵盤佈局  
+    - 佈局调整：  
+      - 示例：給鍵盤添加刪詞功能  
+      - 示例：新建一個副鍵盤  
+
 ##必知必會  
 您可以通過[定製指南][0.0]瞭解：  
 - 打補丁的好處  
@@ -12,7 +42,7 @@
 ##一、`style`  
 配置界面樣式及特色功能  
 ###1. 字體  
-<img src="http://imgsrc.baidu.com/forum/pic/item/8a198e51f3deb48f5b268967f71f3a292cf5781b.jpg" alt="HTML5 Icon" width="600" height="626">  
+<img src="http://imgsrc.baidu.com/forum/pic/item/8a198e51f3deb48f5b268967f71f3a292cf5781b.jpg" alt="字體分佈圖" width="600" height="626">  
   - `candidate_font`: 候選字體  
   - `comment_font`: 編碼提示字體  
   - `hanb_font`: 擴充字體。用於補充候選字體（`candidate_font`）。一般用不到這個功能。  
@@ -531,6 +561,28 @@ patch:
 *如果指定的`name`在`android_keys`和`preset_keys`中都找不到，那就以文本的形式直接輸出（比如`{click: 你好}`，單擊該鍵時，就直接輸出「你好」）。在製作特殊符號鍵盤時，可能需要這種效果。  
 
 按鍵造好了，再按一定的順序排列起來就成了佈局。  
+
+####示例：給鍵盤添加刪詞功能  
+對於使用`script_translator`的拼音類輸入方案，如果在打錯詞後，馬上按刪除鍵刪除已經上屏的錯詞，可以使錯詞不被記錄到用戶詞典中。但是如果隔的時間太長，或者使用的是`table_translator`形碼方案，那就沒辦法這樣刪詞了。這時候就需要定製鍵盤來輔助我們進行刪詞。  
+
+以朙月拼音為例，先看示意圖：  
+<img src="http://imgsrc.baidu.com/forum/pic/item/74d87ab5c9ea15ce46a49fb4b1003af33b87b22c.jpg" alt="添加刪除功能" width="620" height="585">  
+
+具體做法請看補丁文件。（只要能在補丁中找出圖上的代碼，基本就能理解了）  
+```yaml
+#trime.custom.yaml
+patch:
+#1、讓朙月拼音使用36鍵鍵盤佈局
+  "preset_keyboards/luna_pinyin/import_preset": qwerty0  
+#2、給36鍵鍵盤佈局添加刪詞功能
+  "preset_keyboards/qwerty0":
+    ascii_mode: 0
+    author: "osfans <waxaca@163.com>"
+    height: 44
+    keys: [{click: 1, long_click: "!"}, {click: 2, long_click: "@"}, {click: 3, long_click: "#"}, {click: 4, long_click: "$"}, {click: 5, long_click: "%"}, {click: 6, long_click: "^"}, {click: 7, long_click: "&"}, {click: 8, long_click: "*", has_menu: Left}, {click: 9, long_click: "(", has_menu: Right}, {click: 0, long_click: ")", has_menu: DeleteCandidate}, {click: q, long_click: _}, {click: w, long_click: "-"}, {click: e, long_click: "+"}, {click: r, long_click: "="}, {click: t, long_click: "|"}, {click: y, long_click: "\\"}, {click: u, long_click: "["}, {click: i, long_click: "]"}, {click: o, long_click: "{"}, {click: p, long_click: "}"}, {width: 5}, {click: a, long_click: select_all}, {click: s, long_click: Home}, {click: d, long_click: End}, {click: f, long_click: Page_Up}, {click: g, long_click: Page_Down}, {click: h, long_click: Left}, {click: j, long_click: Down}, {click: k, long_click: ":"}, {click: l, long_click: ";"}, {width: 5}, {click: Shift_L, composing: "'", send_bindings: true, width: 15}, {click: z, long_click: "`"}, {click: x, long_click: cut}, {click: c, long_click: copy}, {click: v, long_click: paste}, {click: b, long_click: "~"}, {click: n, long_click: "\""}, {click: m, long_click: "'"}, {click: BackSpace, width: 15}, {click: Mode_switch, long_click: Menu, width: 15}, {click: Keyboard_symbols, long_click: Keyboard_number}, {click: ",", long_click: "<", paging: Page_Up}, {click: space, width: 30}, {click: ., has_menu: Page_Down, long_click: ">"}, {click: "/", long_click: "?"}, {click: Return, long_click: CommitComment, width: 15}]
+    name: "預設36鍵"
+    width: 10
+```
 
 ####示例：新建一個副鍵盤  
 步驟說明都寫在補丁裡面了。  
