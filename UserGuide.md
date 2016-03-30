@@ -25,11 +25,13 @@
 |:page_facing_up:`user.yaml`|<u>用戶狀態信息</u>：主要用來記憶當前方案。系統生成，無需更改|
 |　　　　　　　　　　　　　　　　　|  |
 
+*上面有些鏈接引用了頁內標題，有時候會由於網速或其它原因而不能自動跳轉，請根據鏈接地址尾部的#井號內容定位到指定的標題。  
+
 [0]:http://imgsrc.baidu.com/forum/pic/item/e66c81ec08fa513d9ea5850b3b6d55fbb3fbd938.jpg
 [0.1]:https://github.com/rime/brise
 [0.2]:https://github.com/rime/brise/archive/master.zip
 [1]:https://github.com/rime/home/wiki
-[2]:https://github.com/osfans/trime/wiki/trime.yaml詳解#綜合示例更改界面字體
+[2]:https://github.com/osfans/trime/wiki/trime.yaml詳解#示例更改界面字體
 [3]:https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#五simplifier
 [4]:https://github.com/rime/home/wiki/UserGuide#同步用戶資料
 [5]:https://github.com/rime/brise/blob/master/preset/luna_pinyin.schema.yaml#L81_L87
