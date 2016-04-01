@@ -6,8 +6,8 @@
     - 1. 字體  
     - 2. 尺寸  
       - 示例：更改界面字體  
-    - 3. 功能  
-    - 4. 其它  
+    - 3. 功能    
+    - 4. 其它
       - 示例：更改按鍵靈敏度  
   - 二、`preset_color_schemes`  
     - 顏色含義：  
@@ -149,8 +149,9 @@ patch:
     - `t2hk.json`    #OpenCC標準繁體→香港繁體  
     - `t2tw.json`    #OpenCC標準繁體→臺灣繁體  
     - 如果不需要轉換，想讓語音引擎按原樣輸出，那就隨便設一個無關的字符串，比如`none`  
+
    *同文輸入法的語音輸入依賴的是手機的「語音識別服務」，請確保手機中的這項功能能夠正常使用。 
- 
+  
 ###4. 其它  
 備用參數，暫無功能  
   - `background_dim_amount`  
@@ -165,7 +166,7 @@ patch:
   - `min_width`  
   - `shadow_radius`  
   - `spacing`  
-  
+
 ####示例：更改按鍵靈敏度  
 讓鍵盤的反應速度變快一點。
 ```yaml  
@@ -175,7 +176,7 @@ patch:
   "style/repeat_interval": 40 #按鍵重複速度 50→40  
   "style/repeat_start_delay": 300 #按鍵重複延遲 400→300  
 ```  
-  
+
 ##二、`preset_color_schemes`  
 預置的配色方案  
 ###顏色含義：  
@@ -342,7 +343,7 @@ patch:
 
 *默認`trime.yaml`的`preset_keys`裡面預置了很多有用的按鍵（比如語音輸入`VOICE_ASSIST`），在定製鍵盤佈局時需要到這裡查閱。這些功能一目瞭然，此處不再贅述。（有少數功能還在完善中，暫時不能使用）
 
-####示例： 更改按鍵標籤  
+####示例：更改按鍵標籤  
 以回車鍵為例。在trime.yaml中，回車鍵默認是這樣定義的：  
 ```yaml
   Return: {label: Enter, send: Return}  
@@ -373,6 +374,7 @@ patch:
 對於一般的按鍵：  
   - 如果沒有設定`preview`，那麼trime會以按鍵的標籤`label`來做按鍵提示。  
   - 如果也沒有設定`label`，那麼會以按鍵所執行的命令及其相關的狀態來做按鍵提示。（對於空格鍵來說，會使用輸入方案的名字）。  
+
 默認的空格鍵是這樣：  
 ```yaml
   space: {repeatable: true, functional: false, send: space}
@@ -492,6 +494,7 @@ patch:
     label: "."
     send: period  #句號
 ```
+*各種符號的英文名字，可以在[`schema.yaml`詳解](https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#七其它)的細項配置第七節中查到。  
 
 ##六、`preset_keyboards`  
 預置的鍵盤佈局。
@@ -507,7 +510,7 @@ patch:
 
 ###佈局调用：  
 `trime.yaml`已經內置了很多種鍵盤佈局，一般常用的輸入方案都可以自動匹配到合適的預置鍵盤。  
-`"style/keyboards"`中默認設置了`.default`，就是用來自動匹配鍵盤佈局的。  
+*`"style/keyboards"`中默認設置了`.default`，就是用來自動匹配鍵盤佈局的。  
 
 自動匹配的過程是這樣的：  
   - 如果輸入方案的`schema_id`可以找到對應的佈局`ID`，則直接使用這個佈局  
@@ -563,10 +566,10 @@ patch:
 按鍵造好了，再按一定的順序排列起來就成了佈局。  
 
 ####示例：給鍵盤添加刪詞功能  
-對於使用`script_translator`的拼音類輸入方案，如果在打錯詞後，馬上按刪除鍵刪除已經上屏的錯詞，可以使錯詞不被記錄到用戶詞典中。但是如果隔的時間太長，或者使用的是`table_translator`形碼方案，那就沒辦法這樣刪詞了。這時候就需要定製鍵盤來輔助我們進行刪詞。  
+對於使用`script_translator`的拼音類輸入方案，如果在打錯詞後，馬上按退格鍵刪除已經上屏的錯詞，可以使錯詞不被記錄到用戶詞典中。但是如果隔的時間太長，或者使用的是`table_translator`形碼方案，那就沒辦法這樣刪詞了。這時候就需要定製鍵盤來輔助我們進行刪詞。  
 
 以朙月拼音為例，先看示意圖：  
-<img src="http://imgsrc.baidu.com/forum/pic/item/74d87ab5c9ea15ce46a49fb4b1003af33b87b22c.jpg" alt="添加刪除功能" width="620" height="585">  
+<img src="http://imgsrc.baidu.com/forum/pic/item/24a0daf2b2119313910f6c0d62380cd790238d26.jpg" alt="添加刪除功能" width="620" height="585">  
 
 具體做法請看補丁文件。（只要能在補丁中找出圖上的代碼，基本就能理解了）  
 ```yaml
