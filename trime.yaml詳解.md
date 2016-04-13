@@ -124,6 +124,7 @@ patch:
   - `multitap_interval`: 雙擊速度（默認值: `800`，在800毫秒內快速按兩次鍵則觸發`double_click`功能，雙擊功能目前還沒實現）  
   - `repeat_interval`: 按鍵重複速度（空白鍵、刪除鍵等自動重複間隔：50毫秒即1秒20次）  
   - `repeat_start_delay`: 按鍵重複延遲（默認值`400`，按鍵超過400毫秒後開始重複）  
+  - `reset_ascii_mode`: 不同程序中顯示鍵盤時重置爲中文狀態，`false`時爲上次的狀態
   - `keyboards`: 鍵盤配置（指定默認鍵盤佈局和其它被引用的附屬鍵盤）  
   - `show_candidate`: 顯示候選區（`true`: 顯示；`false`: 不顯示）  
   - `show_comment`: 顯示提示區（`true`: 顯示；`false`: 不顯示）  
