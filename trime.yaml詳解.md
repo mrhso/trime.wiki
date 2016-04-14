@@ -74,18 +74,18 @@
     *`horizontal_gap`與`vertical_gap`不宜太大  
   - `round_corner`: 按鍵圓角半徑。（同時也會使候選欄的首選高亮邊框產生圓角）  
   - `vertical_correction`: 觸摸位置校正（豎直方向）。  
-    *爲了提升打字手感，可將按鍵的實際觸摸位置與其顯示位置上下偏移一點點（默認值`-10`，上偏爲正，下偏爲負，爲`0`則不偏移）。  
+    *爲了提升打字手感，可將按鍵的實際觸摸位置相對其顯示位置上下偏移一點點（默認值`-10`，上偏爲正，下偏爲負，爲`0`則不偏移）。  
   
 ####示例：更改界面字體  
-將字體文件複製到手機存儲卡的`rime/fonts`文件夾。  
-本例用到了兩個字體文件：  
+  - 將字體文件複製到手機存儲卡的`rime/fonts`文件夾。  
+    本例用到了兩個字體文件：  
     :page_facing_up: gunplay.ttf  
     :page_facing_up: 方正行楷简体.ttf  
 
   *若找不到rime文件夾，請確認是否啓用並激活了同文輸入法。（必須使用系統自動生成的rime文件夾，以確保位置正確）  
   *在首次添加字體文件時，需要自己新建一個fonts文件夾  
   
-將字體的配置信息寫入`trime.custom.yaml`文件的`patch`中:    
+- 將字體的配置信息寫入`trime.custom.yaml`文件的`patch`中:    
 ```yaml  
 #trime.custom.yaml  
 patch:  
@@ -113,11 +113,12 @@ patch:
   - `comment_on_top`: 編碼提示在上方或右側 （`true`:在上方；`false`:在右側）  
   - `destroy_on_quit`: 離開時清理記憶體 （`true`:切換到其它輸入法時，退出緩存；`false`:不退出緩存，可以加快下次打開的速度）  
   - `display_tray_icon`: 狀態列圖示（`true`:在手機頂部的狀態欄中顯示同文輸入法圖標；`false`:不顯示）  
+  - `horizontal_mode`： 水平模式（`true`：←→鍵兼有兩種功能①定位光標插入點「‸」，②定位候選項。↑↓鍵用於翻頁。`false`：←→鍵僅用於定位光標插入點「‸」，↑↓鍵用於定位候選）
   - `inline_code`: 嵌入編碼（`true`:將編碼嵌入到文本框中；`false`: 不嵌入）  
   - `inline_preedit`: 嵌入偏好（`true`:將首位候選嵌入到文本框中；`false`:不嵌入）  
     *`inline_code`與`inline_preedit`不能並存，如果二者同時打開，則只有`inline_code`會生效。  
   - `key_sound`: 按鍵聲音 （`true`: 打開；`false`: 關閉）  
-  - `key_sound_volume`: 按鍵音量（？？）  
+  - `key_sound_volume`: 按鍵音量（請直接通過系統音量來控制，一般不需要修改此處）  
   - `key_vibrate`: 按鍵震動（`true`: 打開；`false`: 關閉）  
   - `key_vibrate_duration`: 按鍵震動時長（=強度），單位：毫秒（`key_vibrate`打開時生效）  
   - `longpress_timeout`: 長按速度（默認值: `800`，按住按鍵超過800毫秒即觸發`long_click`功能）  
@@ -587,6 +588,7 @@ patch:
     name: "預設36鍵"
     width: 10
 ```
+*只能從用戶詞典中刪除詞組，若要刪除固態詞典中的詞組，請直接修改``dict.yaml``文件。  
 
 ####示例：新建一個副鍵盤  
 步驟說明都寫在補丁裡面了。  
@@ -668,7 +670,9 @@ patch:
     - xkey  #style/keyboards不能只寫xkey一個，其它用到的鍵盤要照原樣抄過來，不然會出錯
 ```
 
-副鍵盤就這樣做出來了。如果是新建主鍵盤，則可以省略步驟2、3、4，因為trime可以根據鍵盤ID自動調用鍵盤。
+副鍵盤就這樣做出來了。效果圖：  
+<img src="http://imgsrc.baidu.com/forum/pic/item/eb61f058ccbf6c8156cb2f46bb3eb13531fa4087.jpg" alt="添加附屬鍵盤" width="620" height="387">    
+*如果是新建主鍵盤，則可以省略步驟2、3、4，因為trime可以根據鍵盤ID自動調用鍵盤。
 
 最後，因為部署時會把`trime.custom.yaml`的內容合併到`trime.yaml`中，所以如果在調試的過程中刪除了`trime.custom.yaml`中的某項設置，為了確保`trime.yaml`中不會殘留錯誤信息，最好將`trime.yaml`回廠。另外如果安裝了新版本的同文輸入法，也可以將`trime.yaml`回廠一次，這樣就不會錯過新功能了。  
 
