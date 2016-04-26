@@ -29,7 +29,7 @@
     - 佈局调整：  
       - 示例：給鍵盤添加刪詞功能  
       - 示例：新建一個副鍵盤  
-  - **常見問題：補丁不生效？**  
+  - 常見問題：補丁不生效？  
 
 ##必知必會  
 請先閱讀[定製指南][0.0]，並理解：  
@@ -47,7 +47,7 @@
   - `candidate_font`: 候選字體  
   - `comment_font`: 編碼提示字體  
   - `hanb_font`: 擴充字體。用於補充候選字體（`candidate_font`）。一般用不到這個功能。  
-    *由於單個字體文件最多只能容納65536個字符，而實際的字符數不止這6萬多個，要想顯示所有字符，通常都需要設定fallback字體來做補充。對於安卓5.0及以上的系統，可以直接在系統中設定fallback字體（需要root）。但如果您對root有顧忌，或者您使用的是安卓5.0以下的系統，那就只能通過設定`hanb_font`來對候選字體做一定的補充，但這只會影響同文輸入法的字符顯示，並不會對其它應用產生作用。  
+    ⚠️由於單個字體文件最多只能容納65536個字符，而實際的字符數不止這6萬多個，要想顯示所有字符，通常都需要設定fallback字體來做補充。對於安卓5.0及以上的系統，可以直接在系統中設定fallback字體（需要root）。但如果您對root有顧忌，或者您使用的是安卓5.0以下的系統，那就只能通過設定`hanb_font`來對候選字體做一定的補充，但這只會影響同文輸入法的字符顯示，並不會對其它應用產生作用。  
   - `key_font`: 鍵盤字體  
   - `symbol_font`: 符號字體  
   - `text_font`: 編碼字體  
@@ -62,7 +62,7 @@
   - `key_text_size`: 按鍵文字大小  
   - `key_height`: 鍵高  
   - `key_width`: 鍵寬，佔螢幕寬的百分比  
-    *如果沒有在`preset_keyboards`的按鍵佈局中設定`height`與`width`值，此處設定的`key_height`與`key_width`值纔會生效。  
+    ⚠️如果沒有在`preset_keyboards`的按鍵佈局中設定`height`與`width`值，此處設定的`key_height`與`key_width`值纔會生效。  
   - `label_text_size`: 長標籤大小  
   - `preview_height`: 按鍵提示高度  
   - `preview_offset`: 按鍵提示縱向偏移。（默認值`-12`，向下偏移爲正，向上偏移爲負）  
@@ -72,19 +72,19 @@
   - `text_size`: 編碼區大小  
   - `horizontal_gap`: 鍵水平間距  
   - `vertical_gap`: 鍵盤行距  
-    *`horizontal_gap`與`vertical_gap`不宜太大  
+    ⚠️`horizontal_gap`與`vertical_gap`不宜太大  
   - `round_corner`: 按鍵圓角半徑。（同時也會使候選欄的首選高亮邊框產生圓角）  
   - `vertical_correction`: 觸摸位置校正（豎直方向）。  
-    *爲了提升打字手感，可將按鍵的實際觸摸位置相對其顯示位置上下偏移一點點（默認值`-10`，上偏爲正，下偏爲負，爲`0`則不偏移）。  
+    ⚠️爲了提升打字手感，可將按鍵的實際觸摸位置相對其顯示位置上下偏移一點點（默認值`-10`，上偏爲正，下偏爲負，爲`0`則不偏移）。  
   
 ####示例：更改界面字體  
-  - 將字體文件複製到手機存儲卡的`rime/fonts`文件夾。  
+  - 將字體文件複製到手機主存儲卡的`rime/fonts`文件夾。  
     本例用到了兩個字體文件：  
     :page_facing_up: gunplay.ttf  
     :page_facing_up: 方正行楷简体.ttf  
 
-  *若找不到rime文件夾，請確認是否啓用並激活了同文輸入法。（必須使用系統自動生成的rime文件夾，以確保位置正確）  
-  *在首次添加字體文件時，需要自己新建一個fonts文件夾  
+  ⚠️若找不到rime文件夾，請確認是否啓用並激活了同文輸入法。（必須使用系統自動生成的rime文件夾，以確保位置正確）  
+  ⚠️在首次添加字體文件時，需要自己新建一個fonts文件夾  
   
 - 將字體的配置信息寫入`trime.custom.yaml`文件的`patch`中:    
 ```yaml  
@@ -106,7 +106,7 @@ patch:
   "style/text_size": 18 #編碼字體大小  
 ```  
 效果圖：  
-  <img src="http://imgsrc.baidu.com/forum/pic/item/db4c0fdda3cc7cd933b21c603e01213fba0e91cb.jpg" alt="更換字體效果圖" width="600" height="626">
+  <img src="http://imgsrc.baidu.com/forum/pic/item/db4c0fdda3cc7cd933b21c603e01213fba0e91cb.jpg" alt="更換字體效果圖" width="600" height="572">
   
 ###3. 功能  
   
@@ -114,10 +114,10 @@ patch:
   - `comment_on_top`: 編碼提示在上方或右側 （`true`:在上方；`false`:在右側）  
   - `destroy_on_quit`: 離開時清理記憶體 （`true`:切換到其它輸入法時，退出緩存；`false`:不退出緩存，可以加快下次打開的速度）  
   - `display_tray_icon`: 狀態列圖示（`true`:在手機頂部的狀態欄中顯示同文輸入法圖標；`false`:不顯示）  
-  - `horizontal_mode`： 水平模式（`true`：←→鍵兼有兩種功能①定位光標插入點「‸」，②定位候選項。↑↓鍵用於翻頁。`false`：←→鍵僅用於定位光標插入點「‸」，↑↓鍵用於定位候選）
+  - `horizontal`： 水平模式（默認`true`：←→鍵兼有兩種功能①定位光標插入點「‸」，②定位候選項。↑↓鍵用於翻頁。`false`：←→鍵僅用於定位光標插入點「‸」，↑↓鍵用於定位候選）
   - `inline_code`: 嵌入編碼（`true`:將編碼嵌入到文本框中；`false`: 不嵌入）  
   - `inline_preedit`: 嵌入偏好（`true`:將首位候選嵌入到文本框中；`false`:不嵌入）  
-    *`inline_code`與`inline_preedit`不能並存，如果二者同時打開，則只有`inline_code`會生效。  
+    ⚠️`inline_code`與`inline_preedit`不能並存，如果二者同時打開，則只有`inline_code`會生效。  
   - `key_sound`: 按鍵聲音 （`true`: 打開；`false`: 關閉）  
   - `key_sound_volume`: 按鍵音量（請直接通過系統音量來控制，一般不需要修改此處）  
   - `key_vibrate`: 按鍵震動（`true`: 打開；`false`: 關閉）  
@@ -138,7 +138,7 @@ patch:
   - `speak_key`: 朗讀按鍵（`true`: 朗讀按下的按鍵名；`false`: 不朗讀）  
   - `latin_locale`: 在英文狀態（ascii_mode）下，朗讀按鍵時所用的語言。  
   - `locale`: 在中文狀態下，朗讀上屏文字和按鍵時所用的語言。  
-    *朗讀功能需要手機的TTS引擎支持。`latin_local`和`local`可以設置的語言也取決於TTS引擎（可以使用系統默認的引擎，也可以安裝訊飛語記等第三方引擎。常見的語言有這些：`zh_TW`, `zh_CN`, `zh_HK`, `en_US`, `ja_JP`, `ko_KR`,……）  
+    ⚠️朗讀功能需要手機的TTS引擎支持。`latin_local`和`local`可以設置的語言也取決於TTS引擎（可以使用系統默認的引擎，也可以安裝訊飛語記等第三方引擎。常見的語言有這些：`zh_TW`, `zh_CN`, `zh_HK`, `en_US`, `ja_JP`, `ko_KR`,……）  
   - `speech_opencc_config`: 語音輸入簡繁轉換（`s2t.json`: 將語音識別的結果轉換成繁體再上屏）  
     需要配合OpenCC組件來使用。轉換的選項有：  
     - `s2t.json`    #簡體→繁體  
@@ -153,7 +153,7 @@ patch:
     - `t2tw.json`    #OpenCC標準繁體→臺灣繁體  
     - 如果不需要轉換，想讓語音引擎按原樣輸出，那就隨便設一個無關的字符串，比如`none`  
 
-   *同文輸入法的語音輸入依賴的是手機的「語音識別服務」，請確保手機中的這項功能能夠正常使用。 
+   ⚠️同文輸入法的語音輸入依賴的是手機的「語音識別服務」，而且必須安裝「訊飛語記」或者「訊飛語音+」才能使用。 
   
 ###4. 其它  
 備用參數，暫無功能  
@@ -228,7 +228,7 @@ patch:
   - `text_color`: 0xff5a676e #編碼  
   - `text_back_color`: 0xcce4e7e9 #編碼區背景  
   
-*看完`fallback_colors`再上示例  
+⚠️看完`fallback_colors`再上示例  
   
 ##三、`fallback_colors`  
 備用顏色：當預置的配色方案沒有定義足夠多的顏色時，從這裏推導出其它顏色。**這裏一般不需要修改。**  
@@ -316,7 +316,7 @@ patch:
   - `swipe_right`: 右滑  
   - `swipe_up`: 上滑  
   - `swipe_down`: 下滑  
-  *標註#的暫未實現
+  ⚠️標註#的暫未實現
 
 `property`: 各種屬性  
   - `width`: 寬度  
@@ -337,14 +337,14 @@ patch:
   - `toggle`: 切換狀態  
   - `send`: 發送按鍵  
   
-*示例在後面兩節  
+⚠️示例在後面兩節  
 
 ##五、`preset_keys`  
 按鍵預定義。  
   - 主要是對`android_keys/name`裡面的按鍵做細節設定。  
   - 也可以在這裡定義全新的按鍵。  
 
-*默認`trime.yaml`的`preset_keys`裡面預置了很多有用的按鍵（比如語音輸入`VOICE_ASSIST`），在定製鍵盤佈局時需要到這裡查閱。這些功能一目瞭然，此處不再贅述。（有少數功能還在完善中，暫時不能使用）
+⚠️默認`trime.yaml`的`preset_keys`裡面預置了很多有用的按鍵（比如語音輸入`VOICE_ASSIST`），在定製鍵盤佈局時需要到這裡查閱。這些功能一目瞭然，此處不再贅述。（有少數功能還在完善中，暫時不能使用）
 
 ####示例：更改按鍵標籤  
 以回車鍵為例。在trime.yaml中，回車鍵默認是這樣定義的：  
@@ -403,7 +403,7 @@ patch:
 
 ####示例：一鍵輸出「日期+時間」  
   
-`Data`用來輸出日期，`Time`用來輸出時間，這是兩個分開的功能，默認是這樣寫：  
+在`preset_keys`中已經預定義了兩個按鍵，`Data`用來輸出日期，`Time`用來輸出時間，這是兩個分開的功能，默認是這樣寫：  
 ```yaml
   Date: {label`: 日期, send`: function, command`: date, option`: "yyyy-MM-dd"}  
   Time: {label`: 時間, send`: function, command`: date, option`: "HH:mm:ss"}  
@@ -430,7 +430,7 @@ patch:
     option: "yyyy-MM-dd  HH:mm:ss"
     send: function
 ```
-這個按鍵的名稱是`date_time`，在鍵盤上顯示的標籤是`time`，它執行的是`command: date`命令，命令的參數是`option: "yyyy-MM-dd  HH:mm:ss"`。  
+這個按鍵的名稱是`date_time`，在鍵盤上顯示的標籤是`time`，它執行的是`command: date`命令，命令的參數是`option: "yyyy-MM-dd  HH:mm:ss"`。（我們通過`option`參數一次性輸出日期和時間）  
 
 我們把新建的按鍵放到鍵盤中試試行不行。    
 以標準的朙月拼音為例，完整的補丁內容：  
@@ -455,7 +455,7 @@ patch:
 在補丁中，我們添加了`data_time`功能鍵，又讓`b`鍵`{click: b, long_click: date_time, swipe_up: Date}`在長按時調用我們新建的功能鍵。  
 重新部署後，`b`鍵的長按標籤由原來的`時間`變成了`time`，說明改動已經生效。這時長按`b`鍵，就可以一鍵輸出`日期+時間`了，大功告成。    
 
-還有更簡單的做法是直接把`Time`的`option:`改為`"yyyy-MM-dd  HH:mm:ss"`。上面的做法雖然慢了點，但可以從中瞭解按鍵功能的新建與調用全過程。掌握這個方法，在後面切換新建附屬鍵盤的時候還會用到。  
+⚠️還有更簡單的做法是直接把`Time`的`option:`改為`"yyyy-MM-dd  HH:mm:ss"`。上面的做法雖然慢了點，但可以從中瞭解按鍵功能的新建與調用全過程。掌握這個方法，在後面切換新建附屬鍵盤的時候還會用到。  
 
 
 ####示例：讓按鍵帶上功能鍵底色    
@@ -497,7 +497,7 @@ patch:
     label: "."
     send: period  #句號
 ```
-*各種符號的英文名字，可以在[`schema.yaml`詳解](https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#七其它)的細項配置第七節中查到。  
+⚠️各種符號的英文名字，可以在[`schema.yaml`詳解](https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#七其它)的細項配置第七節中查到。  
 
 ##六、`preset_keyboards`  
 預置的鍵盤佈局。
@@ -513,7 +513,7 @@ patch:
 
 ###佈局调用：  
 `trime.yaml`已經內置了很多種鍵盤佈局，一般常用的輸入方案都可以自動匹配到合適的預置鍵盤。  
-*`"style/keyboards"`中默認設置了`.default`，就是用來自動匹配鍵盤佈局的。  
+⚠️`"style/keyboards"`中默認設置了`.default`，就是用來自動匹配鍵盤佈局的。  
 
 自動匹配的過程是這樣的：  
   - 如果輸入方案的`schema_id`可以找到對應的佈局`ID`，則直接使用這個佈局  
@@ -541,7 +541,7 @@ patch:
 可以把這理解成：新建了一個`ID`是`luna_pinyin`的佈局，這個佈局引用了`qwerty0`的全部設定。  
 這兩種是等效的寫法。  
 
-*如果這裡指定的鍵盤出錯了，就會自動調用`default`鍵盤。  
+⚠️如果這裡指定的鍵盤出錯了，就會自動調用`default`鍵盤。  
 
 ###佈局调整：  
 鍵盤佈局就像積木一樣，是由各種功能組合&排列而成。  
@@ -559,12 +559,12 @@ patch:
 |7|`{click: Shift_L, composing: "'", send_bindings: true, width: 15}`|平時單擊輸出左上檔鍵，在打字過程中變為分詞符號`’`。按鍵加寬到`15`|
 |8|`{click: '.', long_click: '>', has_menu: Page_Down}`|平時單擊輸出句點`.`，長按輸出`>`，打字出現候選項時，變為`向下翻頁鍵`。|
 |9|`{click: ',', long_click: '<', paging: Page_Up}`|平時輸出`,`，長按輸出`<`，翻頁時變為`向上翻頁鍵`。|
-|10|`{click: 0, long_click: ")", has_menu: DeleteCandidate, send_bindings: false}`|單擊輸出`0`，長按輸出`)`，打字出現候選時變為`刪詞鍵`。*`send_bindings` （`true`：由前端處理按鍵；`false`：由librime內核處理按鍵，使key_binder生效。一般不需要這個選項，只在有特殊需求時使用）|
+|10|`{click: 0, long_click: ")", has_menu: DeleteCandidate, send_bindings: false}`|單擊輸出`0`，長按輸出`)`，打字出現候選時變為`刪詞鍵`。⚠️`send_bindings` （`true`：由前端處理按鍵；`false`：由librime內核處理按鍵，使key_binder生效。一般不需要這個選項，只在有特殊需求時使用）|
 ||　　　　　　　　　　　　　　　　　　　　　　||
 
 我們在`android_keys`和`preset_keys`中提及的觸發條件和按鍵，都可以按這種格式{when: name, when: name, when: name, ……}組合起來，還可以加上一部分的`property`（比如`width`和`label`）。基本上就是這樣來做組合了。  
 
-*如果指定的`name`在`android_keys`和`preset_keys`中都找不到，那就以文本的形式直接輸出（比如`{click: 你好}`，單擊該鍵時，就直接輸出「你好」）。在製作特殊符號鍵盤時，可能需要這種效果。  
+⚠️如果指定的`name`在`android_keys`和`preset_keys`中都找不到，那就以文本的形式直接輸出（比如`{click: 你好}`，單擊該鍵時，就直接輸出「你好」）。在製作特殊符號鍵盤時，可能需要這種效果。  
 
 按鍵造好了，再按一定的順序排列起來就成了佈局。  
 
@@ -589,11 +589,11 @@ patch:
     name: "預設36鍵"
     width: 10
 ```
-*只能從用戶詞典中刪除詞組，若要刪除固態詞典中的詞組，請直接修改``dict.yaml``文件。  
+⚠️與PC版的Rime一樣，只能從用戶詞典中刪除詞組，若要刪除固態詞典中的詞組，請直接修改``dict.yaml``文件。  
 
 ####示例：新建一個副鍵盤  
 步驟說明都寫在補丁裡面了。  
-*雖然部署後yaml文件會重新整理格式，但我們在編寫補丁時可以按自己更容易理解的格式來寫。
+⚠️雖然部署後yaml文件會重新整理格式，但我們在編寫補丁時可以按自己更容易理解的格式來寫。
 ```yaml  
 #trime.custom.yaml
 patch:
@@ -673,7 +673,7 @@ patch:
 
 副鍵盤就這樣做出來了。效果圖：  
 <img src="http://imgsrc.baidu.com/forum/pic/item/eb61f058ccbf6c8156cb2f46bb3eb13531fa4087.jpg" alt="添加附屬鍵盤" width="620" height="387">    
-*如果是新建主鍵盤，則可以省略步驟2、3、4，因為trime可以根據鍵盤ID自動調用鍵盤。
+⚠️如果是新建主鍵盤，則可以省略步驟2、3、4，因為trime可以根據鍵盤ID自動調用鍵盤。
 
 ##常見問題：補丁不生效？  
 有幾種可能，請逐項排查：  
@@ -681,13 +681,13 @@ patch:
   - 在`trime.custom.yaml`文件中寫了多個`patch:`。請刪除多餘的`patch:`，不管打了多少個補丁，只需要在文件開頭寫一個`patch:`。
   - 補丁格式錯誤，使修改無效。請檢查補丁文件中空格是否正確，是否誤用了/<tab>製表符，括號或引號是否配對，參數名稱的大小寫是否錯誤……。請務必理解必知必會中所說的內容。  
   - 沒有打補丁，而是直接在`trime.yaml`中做更改。部署時，`trime.custom.yaml`會覆蓋`trime.yaml`中的相關內容。如果`trime.custom.yaml`中已經定義了某項參數，再在`trime.yaml`中更改這個參數是無效的。  
-  - 誤點了「回廠」菜單，使配置文件初始化了。回廠時請慎重操作。  
+  - 誤點了「回廠」菜單，使配置文件初始化了。⚠️回廠時請慎重操作，如果誤把自己修改過的配置文件初始化了，必須從頭開始配置。  
   - 由於存在多個配色及佈局方案，請確認所修改的方案**ID**，不要改到其它方案去了。   
 
 再強調一下，哪怕是一個空格出錯了，也有可能會使一大片的補丁失效。對於初學者來說，修改補丁文件時要格外小心。  
 如果實在找不出問題所在，也可以複製這裡的示例補丁（這裡的補丁都已經驗證過了），先瞭解補丁是如何生效的，再回頭對比一下自己的補丁錯在哪裡了。  
 
-最後，因為部署時會把`trime.custom.yaml`的內容合併到`trime.yaml`中，所以如果在調試的過程中刪除了`trime.custom.yaml`中的某項設置，為了確保`trime.yaml`中不會殘留錯誤信息，最好將`trime.yaml`回廠。另外如果安裝了新版本的同文輸入法，也可以將`trime.yaml`回廠一次，這樣就不會錯過新功能了。  
+最後，因為部署時會把`trime.custom.yaml`的內容合併到`trime.yaml`中，所以如果在調試的過程中刪除了`trime.custom.yaml`中的某項設置，為了確保`trime.yaml`中不會殘留錯誤信息，最好將`trime.yaml`回廠。  另外如果安裝了新版本的同文輸入法，也可以將`trime.yaml`回廠一次，這樣就不會錯過新功能了（如果您從頭到尾都是在`trime.yaml`中做修改，則無法享受到這種便利）。  
 
 
 僅供參考，歡迎指正。  
