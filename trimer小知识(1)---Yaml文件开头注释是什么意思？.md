@@ -20,13 +20,12 @@ schema:
 
 因为默认的文件存储格式是utf-8,而utf-8又分带bom和不带bom两种格式。
 带bom会在开头添加几个字节，方便程序判断一个文本是否为utf-8编码。
+
 如果你是程序员，要编写程序读写utf-8,还可以看看这里的bom详解：　[UTF8最好不要带BOM，附许多经典评论](http://www.cnblogs.com/findumars/p/3620078.html)
 
 ###第二行详解
 **正式开始最重要的一行，就是第二行**
-
-    # vim: set sw=2 sts=2 et:
- 
+`# vim: set sw=2 sts=2 et: `
 这是什么意思呢？
 
 这一行有个学名叫modeline，是vim专用的。
@@ -40,7 +39,8 @@ schema:
 "vim中每个命令都是简写和全拼两种模式，后面列出命令的全拼，大家就知道什么意思了
 set sw=2  "sw即shiftwidth,设置自动缩进 2 个空格
 set sts=2 "即设置 softtabstop 为 4. 输入 tab 后就跳了 4 格
-set et   "设置expandtab,即将tab扩展为空格,如果要取消这个选项，为　:set noet #vim的开头命令，都是在前面加no表取消
+set et   "设置expandtab,即将tab扩展为空格,如果要取消这个选项，为　:set noet 
+" vim的开头命令，都是在前面加no表取消
 ```
 
 命令之间是通过空格或者":"分隔的，最后那个":"起分隔作用，表示设置结束
@@ -63,5 +63,6 @@ set ai "设置自动缩进
 set cindent "设置使用 C/C++ 语言的自动缩进方式
 ```
 关于Vim的tabstop,softtabstop的区分，以及与shiftwidth，expandtab组合使用的具体含义。参见下面的帖子
+
 [vim中tabstop、shiftwidth、softtabstop以及expandtab的关系](http://blog.csdn.net/chenxiang6891/article/details/41348073)
 
