@@ -15,7 +15,7 @@ schema:
 
 ###第一行详解
 第一行比较简单，一般要放文件名，或者其他注释，不要放正式内容。为了防止加了Bom的utf-8文件无法解析。
-具体原因见, [Rime 輸入方案設計書](https://github.com/rime/home/wiki/RimeWithSchemata)
+具体原因见, [ Rime 輸入方案設計書](https://github.com/rime/home/wiki/RimeWithSchemata)
 >鑑於一些文本編輯器會爲 UTF-8 編碼的文件添加 BOM 標記，爲防止誤將該字符混入文中， 莫要從文件的第一行開始正文，而請在該行行首以 # 記號起一行註釋
 
 因为默认的文件存储格式是utf-8,而utf-8又分带bom和不带bom两种格式。
@@ -32,7 +32,7 @@ schema:
 这一行有个学名叫modeline，是vim专用的。
 用vim打开这个文件时，会自动运行该命令，设置好阅读和编辑该文件的一些参数
 
-[StackOverflow上关于modeline的解释]（http://stackoverflow.com/questions/7119824/what-is-vims-feature-name-for-this-vimsw-4ts-4et）
+[ StackOverflow上关于modeline的解释]（http://stackoverflow.com/questions/7119824/what-is-vims-feature-name-for-this-vimsw-4ts-4et）
 
 命令的具体含义，参看下面的解答
  
@@ -63,5 +63,5 @@ set ai "设置自动缩进
 set cindent "设置使用 C/C++ 语言的自动缩进方式
 ```
 关于Vim的tabstop,softtabstop的区分，以及与shiftwidth，expandtab组合使用的具体含义。参见下面的帖子
-[vim中tabstop、shiftwidth、softtabstop以及expandtab的关系 ]（http://blog.csdn.net/chenxiang6891/article/details/41348073）
+[ vim中tabstop、shiftwidth、softtabstop以及expandtab的关系]（http://blog.csdn.net/chenxiang6891/article/details/41348073）
 
