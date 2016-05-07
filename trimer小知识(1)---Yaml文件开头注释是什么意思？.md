@@ -40,7 +40,7 @@ schema:
 ```
 "vim中每个命令都是简写和全拼两种模式，后面列出命令的全拼，大家就知道什么意思了
 set sw=2  "sw即shiftwidth,设置自动缩进 2 个空格
-set sts=2 "即设置 softtabstop 为 4. 输入 tab 后就跳了 4 格
+set sts=2 "即设置 softtabstop 为 2. 输入 tab 后就跳了 2 格
 set et   "设置expandtab,即将tab扩展为空格,如果要取消这个选项，为　:set noet 
 " vim的开头命令，都是在前面加no表取消
 ```
