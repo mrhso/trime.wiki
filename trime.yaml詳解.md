@@ -1,48 +1,83 @@
 #`trime.yaml`詳解  
-
-##目錄
-  - 必知必會  
-  - 一、`style`  
-    - 1. 字體  
-    - 2. 尺寸  
-      - 示例：更改界面字體  
-    - 3. 功能    
-    - 4. 其它
-      - 示例：更改按鍵靈敏度  
-  - 二、`preset_color_schemes`  
-    - 顏色含義：  
-    - 參數含義  
-  - 三、`fallback_colors`  
-      - 示例：快速做出一個配色方案  
-        - 常見的問題：  
-  - 四、`android_keys`   
-    - 參數含義：  
-  - 五、`preset_keys`  
-      - 示例：更改按鍵標籤  
-      - 示例：更改空格鍵的按鍵提示  
-      - 示例：一鍵輸出「日期+時間」  
-      - 示例：讓按鍵帶上功能鍵底色    
-  - 六、`preset_keyboards`  
-    - 參數含義：  
-    - 佈局调用：  
-      - 示例：指定朙月拼音使用36鍵鍵盤佈局  
-    - 佈局调整：  
-      - 示例：給鍵盤添加刪詞功能  
-      - 示例：新建一個副鍵盤  
-  - 常見問題：補丁不生效？  
-
 ##必知必會  
-請先閱讀[定製指南][0.0]，並理解：  
+請先閱讀[定製指南][0.0]和[trimer小知识][0.1]並理解：  
 - 為什麼要打補丁？  
 - 補丁（patch）的格式？  
   
 另外，在修改完yaml配置文件後，需要重新**部署**才能生效。  
   
 [0.0]:https://github.com/rime/home/wiki/CustomizationGuide#定製指南
+[0.1]:https://github.com/osfans/trime/wiki/trimer小知识(2)---配置文件中的一些yaml语法  
   
 ##一、`style`  
 配置界面樣式及特色功能  
-###1. 字體  
+
+### 1. 功能  
+  - `color_scheme`: 配色方案 （可直接從配色菜單中選取，一般不需要手工修改）  
+  - `comment_on_top`: 編碼提示在上方或右側 （`true`:在上方；`false`:在右側）  
+  - `destroy_on_quit`: 離開時清理記憶體 （`true`:切換到其它輸入法時，退出緩存；`false`:不退出緩存，可以加快下次打開的速度）  
+  - `display_tray_icon`: 狀態列圖示（`true`:在手機頂部的狀態欄中顯示同文輸入法圖標；`false`:不顯示）  
+  - `horizontal`： 水平模式（默認`true`：←→鍵兼有兩種功能①定位光標插入點「‸」，②定位候選項。↑↓鍵用於翻頁。`false`：←→鍵僅用於定位光標插入點「‸」，↑↓鍵用於定位候選）
+  - `inline_code`: 嵌入編碼（`true`:將編碼嵌入到文本框中；`false`: 不嵌入）  
+  - `inline_preedit`: 嵌入偏好（`true`:將首位候選嵌入到文本框中；`false`:不嵌入）  
+    ⚠️`inline_code`與`inline_preedit`不能並存，如果二者同時打開，則只有`inline_code`會生效。  
+  - `key_sound`: 按鍵聲音 （`true`: 打開；`false`: 關閉）  
+  - `key_sound_volume`: 按鍵音量（請直接通過系統音量來控制，一般不需要修改此處）  
+  - `key_vibrate`: 按鍵震動（`true`: 打開；`false`: 關閉）  
+  - `key_vibrate_duration`: 按鍵震動時長（=強度），單位：毫秒（`key_vibrate`打開時生效）  
+  - `longpress_timeout`: 長按速度（默認值: `800`，按住按鍵超過800毫秒即觸發`long_click`功能）  
+  - `multitap_interval`: 雙擊速度（默認值: `800`，在800毫秒內快速按兩次鍵則觸發`double_click`功能，雙擊功能目前還沒實現）  
+  - `repeat_interval`: 按鍵重複速度（空白鍵、刪除鍵等自動重複間隔：50毫秒即1秒20次）  
+  - `repeat_start_delay`: 按鍵重複延遲（默認值`400`，按鍵超過400毫秒後開始重複）  
+  - `reset_ascii_mode`: 不同程序中顯示鍵盤時重置爲中文狀態，`false`時爲上次的狀態
+  - `keyboards`: 鍵盤配置（指定默認鍵盤佈局和其它被引用的附屬鍵盤）  
+  - `show_candidate`: 顯示候選區（`true`: 顯示；`false`: 不顯示）  
+  - `show_comment`: 顯示提示區（`true`: 顯示；`false`: 不顯示）  
+  - `show_preview`: 按鍵提示（`true`: 顯示；`false`: 不顯示）  
+  - `show_text`: 顯示編碼區（`true`: 顯示；`false`: 不顯示）  
+  - `soft_cursor`: 編碼區軟游標（`true`: 顯示；`false`: 不顯示）  
+  - `soft_cursor_text`: 編碼區軟光標字元，librime預設爲"‸"  
+  - `speak_commit`: 朗讀上屏文字（`true`: 朗讀上屏的文字；`false`: 不朗讀）  
+  - `speak_key`: 朗讀按鍵（`true`: 朗讀按下的按鍵名；`false`: 不朗讀）  
+  - `latin_locale`: 在英文狀態（ascii_mode）下，朗讀按鍵時所用的語言。  
+  - `locale`: 在中文狀態下，朗讀上屏文字和按鍵時所用的語言。  
+    ⚠️朗讀功能需要手機的TTS引擎支持。`latin_local`和`local`可以設置的語言也取決於TTS引擎（可以使用系統默認的引擎，也可以安裝訊飛語記等第三方引擎。常見的語言有這些：`zh_TW`, `zh_CN`, `zh_HK`, `en_US`, `ja_JP`, `ko_KR`,……）  
+  - `speech_opencc_config`: 語音輸入簡繁轉換（`s2t.json`: 將語音識別的結果轉換成繁體再上屏）  
+    需要配合OpenCC組件來使用。轉換的選項有：  
+    - `s2t.json`    #簡體→繁體  
+    - `t2s.json`    #繁體→簡體  
+    - `s2hk.json`    #簡體→香港繁體  
+    - `hk2s.json`    #香港繁體→簡體  
+    - `s2tw.json`    #簡體→臺灣繁體  
+    - `s2twp.json`    #簡體→臺灣繁體，並轉換常用詞彙（网络→網路）  
+    - `tw2s.json`    #臺灣繁體→簡體  
+    - `tw2sp.json`    #臺灣繁體→簡體，並轉換常用詞彙（網路→网络）  
+    - `t2hk.json`    #OpenCC標準繁體→香港繁體  
+    - `t2tw.json`    #OpenCC標準繁體→臺灣繁體  
+    - 如果不需要轉換，想讓語音引擎按原樣輸出，那就隨便設一個無關的字符串，比如`none`  
+
+   ⚠️同文輸入法的語音輸入依賴的是手機的「語音識別服務」，而且必須安裝「訊飛語記」或者「訊飛語音+」才能使用。 
+
+####示例：打开按键震动和声音  
+```yaml
+#trime.custom.yaml 
+patch:
+  "style/key_vibrate_duration": 9 #震动强度
+  "style/key_vibrate": true #震动开关
+  "style/key_sound": true #声音开关
+```
+
+####示例：更改按鍵靈敏度  
+讓鍵盤的反應速度變快一點。
+```yaml  
+#trime.custom.yaml  
+patch:  
+  "style/longpress_timeout": 300 #長按速度 800→300  
+  "style/repeat_interval": 40 #按鍵重複速度 50→40  
+  "style/repeat_start_delay": 300 #按鍵重複延遲 400→300  
+```  
+
+###2. 字體  
 <img src="http://imgsrc.baidu.com/forum/pic/item/8a198e51f3deb48f5b268967f71f3a292cf5781b.jpg" alt="字體分佈圖" width="600" height="626">  
   - `candidate_font`: 候選字體  
   - `comment_font`: 編碼提示字體  
@@ -54,7 +89,7 @@
   - `preview_font`: 按鍵提示字體  
   
 
-###2. 尺寸  
+###3. 尺寸  
   - `candidate_text_size`: 候選字大小  
   - `comment_text_size`: 編碼提示大小  
   - `candidate_view_height`: 候選區高度  
@@ -108,53 +143,6 @@ patch:
 效果圖：  
   <img src="http://imgsrc.baidu.com/forum/pic/item/db4c0fdda3cc7cd933b21c603e01213fba0e91cb.jpg" alt="更換字體效果圖" width="600" height="572">
   
-###3. 功能  
-  
-  - `color_scheme`: 配色方案 （可直接從配色菜單中選取，一般不需要手工修改）  
-  - `comment_on_top`: 編碼提示在上方或右側 （`true`:在上方；`false`:在右側）  
-  - `destroy_on_quit`: 離開時清理記憶體 （`true`:切換到其它輸入法時，退出緩存；`false`:不退出緩存，可以加快下次打開的速度）  
-  - `display_tray_icon`: 狀態列圖示（`true`:在手機頂部的狀態欄中顯示同文輸入法圖標；`false`:不顯示）  
-  - `horizontal`： 水平模式（默認`true`：←→鍵兼有兩種功能①定位光標插入點「‸」，②定位候選項。↑↓鍵用於翻頁。`false`：←→鍵僅用於定位光標插入點「‸」，↑↓鍵用於定位候選）
-  - `inline_code`: 嵌入編碼（`true`:將編碼嵌入到文本框中；`false`: 不嵌入）  
-  - `inline_preedit`: 嵌入偏好（`true`:將首位候選嵌入到文本框中；`false`:不嵌入）  
-    ⚠️`inline_code`與`inline_preedit`不能並存，如果二者同時打開，則只有`inline_code`會生效。  
-  - `key_sound`: 按鍵聲音 （`true`: 打開；`false`: 關閉）  
-  - `key_sound_volume`: 按鍵音量（請直接通過系統音量來控制，一般不需要修改此處）  
-  - `key_vibrate`: 按鍵震動（`true`: 打開；`false`: 關閉）  
-  - `key_vibrate_duration`: 按鍵震動時長（=強度），單位：毫秒（`key_vibrate`打開時生效）  
-  - `longpress_timeout`: 長按速度（默認值: `800`，按住按鍵超過800毫秒即觸發`long_click`功能）  
-  - `multitap_interval`: 雙擊速度（默認值: `800`，在800毫秒內快速按兩次鍵則觸發`double_click`功能，雙擊功能目前還沒實現）  
-  - `repeat_interval`: 按鍵重複速度（空白鍵、刪除鍵等自動重複間隔：50毫秒即1秒20次）  
-  - `repeat_start_delay`: 按鍵重複延遲（默認值`400`，按鍵超過400毫秒後開始重複）  
-  - `reset_ascii_mode`: 不同程序中顯示鍵盤時重置爲中文狀態，`false`時爲上次的狀態
-  - `keyboards`: 鍵盤配置（指定默認鍵盤佈局和其它被引用的附屬鍵盤）  
-  - `show_candidate`: 顯示候選區（`true`: 顯示；`false`: 不顯示）  
-  - `show_comment`: 顯示提示區（`true`: 顯示；`false`: 不顯示）  
-  - `show_preview`: 按鍵提示（`true`: 顯示；`false`: 不顯示）  
-  - `show_text`: 顯示編碼區（`true`: 顯示；`false`: 不顯示）  
-  - `soft_cursor`: 編碼區軟游標（`true`: 顯示；`false`: 不顯示）  
-  - `soft_cursor_text`: 編碼區軟光標字元，librime預設爲"‸"  
-  - `speak_commit`: 朗讀上屏文字（`true`: 朗讀上屏的文字；`false`: 不朗讀）  
-  - `speak_key`: 朗讀按鍵（`true`: 朗讀按下的按鍵名；`false`: 不朗讀）  
-  - `latin_locale`: 在英文狀態（ascii_mode）下，朗讀按鍵時所用的語言。  
-  - `locale`: 在中文狀態下，朗讀上屏文字和按鍵時所用的語言。  
-    ⚠️朗讀功能需要手機的TTS引擎支持。`latin_local`和`local`可以設置的語言也取決於TTS引擎（可以使用系統默認的引擎，也可以安裝訊飛語記等第三方引擎。常見的語言有這些：`zh_TW`, `zh_CN`, `zh_HK`, `en_US`, `ja_JP`, `ko_KR`,……）  
-  - `speech_opencc_config`: 語音輸入簡繁轉換（`s2t.json`: 將語音識別的結果轉換成繁體再上屏）  
-    需要配合OpenCC組件來使用。轉換的選項有：  
-    - `s2t.json`    #簡體→繁體  
-    - `t2s.json`    #繁體→簡體  
-    - `s2hk.json`    #簡體→香港繁體  
-    - `hk2s.json`    #香港繁體→簡體  
-    - `s2tw.json`    #簡體→臺灣繁體  
-    - `s2twp.json`    #簡體→臺灣繁體，並轉換常用詞彙（网络→網路）  
-    - `tw2s.json`    #臺灣繁體→簡體  
-    - `tw2sp.json`    #臺灣繁體→簡體，並轉換常用詞彙（網路→网络）  
-    - `t2hk.json`    #OpenCC標準繁體→香港繁體  
-    - `t2tw.json`    #OpenCC標準繁體→臺灣繁體  
-    - 如果不需要轉換，想讓語音引擎按原樣輸出，那就隨便設一個無關的字符串，比如`none`  
-
-   ⚠️同文輸入法的語音輸入依賴的是手機的「語音識別服務」，而且必須安裝「訊飛語記」或者「訊飛語音+」才能使用。 
-  
 ###4. 其它  
 備用參數，暫無功能  
   - `background_dim_amount`  
@@ -169,16 +157,6 @@ patch:
   - `min_width`  
   - `shadow_radius`  
   - `spacing`  
-
-####示例：更改按鍵靈敏度  
-讓鍵盤的反應速度變快一點。
-```yaml  
-#trime.custom.yaml  
-patch:  
-  "style/longpress_timeout": 300 #長按速度 800→300  
-  "style/repeat_interval": 40 #按鍵重複速度 50→40  
-  "style/repeat_start_delay": 300 #按鍵重複延遲 400→300  
-```  
 
 ##二、`preset_color_schemes`  
 預置的配色方案  
