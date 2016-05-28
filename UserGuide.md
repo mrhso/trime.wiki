@@ -2,7 +2,7 @@
 
 - 請從[這裡][0.0]下載最新版的同文輸入法。  
 - 安裝完成後，需要[添加輸入方案][0]，方能使用。
-- [東風破(Brise)][0.1]——收錄了各種輸入方案(拼音、雙拼、五筆、註音、倉頡、以及常見的方言方案)。可以下載[Brise方案集][0.2](约6.7M)，再從中選取所需的schema及dict文件，並按上面的方法添加到同文輸入法中。
+- [東風破(Brise)][0.1]——收錄了各種輸入方案(拼音、雙拼、五筆、註音、倉頡、以及常見的方言方案)。可以下載[Brise方案集][0.2](约6.7M)，再從中選取所需的schema及dict文件，並按上面的方法添加到同文輸入法中。(更多開源輸入方案，[請點這裏獲取][0.3])
 - 若要配置輸入法（鍵盤佈局、配色、樣式及各種特色功能），可參考[`trime.yaml`詳解][14]。  
 - 所有可能會用到的教程，基本上都可以從下面的`表1`找到。  
 - 若要系統學習Rime的相關知識，請前往[Rime的Wiki主頁][1]。
@@ -33,6 +33,7 @@
 [0]:http://imgsrc.baidu.com/forum/pic/item/e66c81ec08fa513d9ea5850b3b6d55fbb3fbd938.jpg
 [0.1]:https://github.com/rime/brise
 [0.2]:https://github.com/rime/brise/archive/master.zip
+[0.3]:https://github.com/osfans/rime-tool
 [1]:https://github.com/rime/home/wiki
 [2]:https://github.com/osfans/trime/wiki/trime.yaml詳解#示例更改界面字體
 [3]:https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#五simplifier
