@@ -1,5 +1,6 @@
 #簡易索引  
 
+★[新手推薦：入門視頻教程][0.4]  
 - 請從[這裡][0.0]下載最新版的同文輸入法。  
 - 安裝完成後，需要[添加輸入方案][0]，方能使用。
 - [東風破(Brise)][0.1]——收錄了各種輸入方案(拼音、雙拼、五筆、註音、倉頡、以及常見的方言方案)。可以下載[Brise方案集][0.2](约6.7M)，再從中選取所需的schema及dict文件，並按上面的方法添加到同文輸入法中。(更多開源輸入方案，[請點這裏獲取][0.3])
@@ -34,6 +35,7 @@
 [0.1]:https://github.com/rime/brise
 [0.2]:https://github.com/rime/brise/archive/master.zip
 [0.3]:https://github.com/osfans/rime-tool
+[0.4]:http://v.qq.com/page/o/z/q/o03023rmczq.html
 [1]:https://github.com/rime/home/wiki
 [2]:https://github.com/osfans/trime/wiki/trime.yaml詳解#示例更改界面字體
 [3]:https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#五simplifier
