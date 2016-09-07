@@ -14,8 +14,6 @@
 
 ### 1. 功能  
   - `color_scheme`: 配色方案 （可直接從配色菜單中選取，一般不需要手工修改） 
-  - `candidate_spacing`: 候選間距  
-    ⚠️`candidate_spacing` [2016年9月7日](https://github.com/osfans/trime/commit/eae0e842f75cc9dafb7e794fdab4756a96806326)之後可用
   - `comment_on_top`: 編碼提示在上方或右側 （`true`:在上方；`false`:在右側）  
   - `destroy_on_quit`: 離開時清理記憶體 （`true`:切換到其它輸入法時，退出緩存；`false`:不退出緩存，可以加快下次打開的速度）  
   - `display_tray_icon`: 狀態列圖示（`true`:在手機頂部的狀態欄中顯示同文輸入法圖標；`false`:不顯示）  
@@ -32,6 +30,7 @@
   - `repeat_start_delay`: 按鍵重複延遲（默認值`400`，按鍵超過400毫秒後開始重複）  
   - `reset_ascii_mode`: 不同程序中顯示鍵盤時重置爲中文狀態，`false`時爲上次的狀態
   - `keyboards`: 鍵盤配置（指定默認鍵盤佈局和其它被引用的附屬鍵盤）  
+  - `shadow_radius`: 鍵盤陰影半徑
   - `show_candidate`: 顯示候選區（`true`: 顯示；`false`: 不顯示）  
   - `show_comment`: 顯示提示區（`true`: 顯示；`false`: 不顯示）  
   - `show_preview`: 按鍵提示（`true`: 顯示；`false`: 不顯示）  
@@ -92,6 +91,8 @@ patch:
   
 
 ###3. 尺寸  
+  - `candidate_spacing`: 候選間距  
+    ⚠️`candidate_spacing` [2016年9月7日](https://github.com/osfans/trime/commit/eae0e842f75cc9dafb7e794fdab4756a96806326)之後可用
   - `candidate_text_size`: 候選字大小  
   - `comment_text_size`: 編碼提示大小  
   - `candidate_view_height`: 候選區高度  
@@ -155,7 +156,6 @@ patch:
   - `margin_y`  
   - `min_height`  
   - `min_width`  
-  - `shadow_radius`  
   - `spacing`  
 
 ##二、`preset_color_schemes`  
