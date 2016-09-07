@@ -19,8 +19,8 @@
   - `display_tray_icon`: 狀態列圖示（`true`:在手機頂部的狀態欄中顯示同文輸入法圖標；`false`:不顯示）  
   - `horizontal`： 水平模式（默認`true`：←→鍵兼有兩種功能①定位光標插入點「‸」，②定位候選項。↑↓鍵用於翻頁。`false`：←→鍵僅用於定位光標插入點「‸」，↑↓鍵用於定位候選）
   - `inline_code`: 嵌入編碼（`true`:將編碼嵌入到文本框中；`false`: 不嵌入）  
-  - `inline_preedit`: 嵌入偏好（`true`:將首位候選嵌入到文本框中；`false`:不嵌入）  
-    ⚠️`inline_code`與`inline_preedit`不能並存，如果二者同時打開，則只有`inline_code`會生效。  
+  - `inline_preedit`: 嵌入模式（`preview`:將首位候選嵌入到文本框中；`composition`:將編碼區嵌入到文本框；`input`:將編碼嵌入到文本框中；`none`:不嵌入）
+    ⚠️`inline_code`於 https://github.com/osfans/trime/commit/d6d5de52e1f171d2ee3b2cc45680f4027c067ad1 取消，可將`inline_preedit`設爲`input`。  
   - `key_sound`: 按鍵聲音 （`true`: 打開；`false`: 關閉）  
   - `key_sound_volume`: 按鍵音量（請直接通過系統音量來控制，一般不需要修改此處）  
   - `key_vibrate`: 按鍵震動（`true`: 打開；`false`: 關閉）  
