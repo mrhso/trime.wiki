@@ -13,7 +13,9 @@
 配置界面樣式及特色功能  
 
 ### 1. 功能  
-  - `color_scheme`: 配色方案 （可直接從配色菜單中選取，一般不需要手工修改）  
+  - `color_scheme`: 配色方案 （可直接從配色菜單中選取，一般不需要手工修改） 
+  - `candidate_spacing`: 候選間距  
+    ⚠️`candidate_spacing` [2016年9月7日](https://github.com/osfans/trime/commit/eae0e842f75cc9dafb7e794fdab4756a96806326)之後可用
   - `comment_on_top`: 編碼提示在上方或右側 （`true`:在上方；`false`:在右側）  
   - `destroy_on_quit`: 離開時清理記憶體 （`true`:切換到其它輸入法時，退出緩存；`false`:不退出緩存，可以加快下次打開的速度）  
   - `display_tray_icon`: 狀態列圖示（`true`:在手機頂部的狀態欄中顯示同文輸入法圖標；`false`:不顯示）  
@@ -146,7 +148,6 @@ patch:
 備用參數，暫無功能  
   - `background_dim_amount`  
   - `border_width`  
-  - `candidate_spacing`  
   - `hilite_padding`  
   - `hilite_spacing`  
   - `latin_font`  
