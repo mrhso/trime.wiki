@@ -84,6 +84,7 @@ patch:
   - `comment_font`: 編碼提示字體  
   - `hanb_font`: 擴充字體。用於補充候選字體（`candidate_font`）。一般用不到這個功能。  
     ⚠️由於單個字體文件最多只能容納65536個字符，而實際的字符數不止這6萬多個，要想顯示所有字符，通常都需要設定fallback字體來做補充。對於安卓5.0及以上的系統，可以直接在系統中設定fallback字體（需要root）。但如果您對root有顧忌，或者您使用的是安卓5.0以下的系統，那就只能通過設定`hanb_font`來對候選字體做一定的補充，但這只會影響同文輸入法的字符顯示，並不會對其它應用產生作用。  
+  - `latin_font`: 英文字體，[2016年9月7日](https://github.com/osfans/trime/commit/2d72eddf09e67cd846ac319e6ff2bd1aa9b15aa2)可用
   - `key_font`: 鍵盤字體  
   - `symbol_font`: 符號字體  
   - `text_font`: 編碼字體  
@@ -150,7 +151,6 @@ patch:
   - `border_width`  
   - `hilite_padding`  
   - `hilite_spacing`  
-  - `latin_font`  
   - `margin_x`  
   - `margin_y`  
   - `min_height`  
