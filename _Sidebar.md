@@ -8,8 +8,8 @@
   - [简易索引](https://github.com/osfans/trime/wiki/UserGuide)
   - [前端配置](https://github.com/osfans/trime/wiki/trime.yaml%E8%A9%B3%E8%A7%A3) (trime.yaml詳解)
 
-##案例参考(待完善)
-  - 五笔双键配置案例详解
+##案例参考
+  - 五笔双键配置案例详解(待完善)
     - [(一) 准备篇](https://github.com/osfans/trime/wiki/%E4%BA%94%E7%AC%94%E5%8F%8C%E9%94%AE%E9%85%8D%E7%BD%AE%E6%A1%88%E4%BE%8B%E8%AF%A6%E8%A7%A3(%E4%B8%80)-%E5%87%86%E5%A4%87%E7%AF%87)
     - [(二) 添加一个输入方案](https://github.com/osfans/trime/wiki/%E4%BA%94%E7%AC%94%E5%8F%8C%E9%94%AE%E9%85%8D%E7%BD%AE%E6%A1%88%E4%BE%8B%E8%AF%A6%E8%A7%A3(%E4%BA%8C)-%E6%B7%BB%E5%8A%A0%E4%B8%80%E4%B8%AA%E8%BE%93%E5%85%A5%E6%96%B9%E6%A1%88)
     - [(三) 用模糊音实现双键转换](https://github.com/osfans/trime/wiki/%E4%BA%94%E7%AC%94%E5%8F%8C%E9%94%AE%E9%85%8D%E7%BD%AE%E6%A1%88%E4%BE%8B%E8%AF%A6%E8%A7%A3(%E4%B8%89)-%E7%94%A8%E6%A8%A1%E7%B3%8A%E9%9F%B3%E5%AE%9E%E7%8E%B0%E5%8F%8C%E9%94%AE%E8%BD%AC%E6%8D%A2)
