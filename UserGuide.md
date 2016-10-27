@@ -1,12 +1,10 @@
 #簡易索引  
-
-★新手推薦視頻：[【入門】添加方案][0.4]，[【進階】製作Emoji濾鏡][0.5]    
 - 請從[這裡][0.0]下載最新版的同文輸入法。  
 - 安裝完成後，需要[添加輸入方案][0]，方能使用。
 - [東風破(Brise)][0.1]——收錄了各種輸入方案(拼音、雙拼、五筆、註音、倉頡、以及常見的方言方案)。可以下載[Brise方案集][0.2](约6.7M)，再從中選取所需的schema及dict文件，並按上面的方法添加到同文輸入法中。(更多開源輸入方案，[請點這裏獲取][0.3])
 - 若要配置輸入法（鍵盤佈局、配色、樣式及各種特色功能），可參考[`trime.yaml`詳解][14]。  
 - 所有可能會用到的教程，基本上都可以從下面的`表1`找到。  
-- 若要系統學習Rime的相關知識，請前往[Rime的Wiki主頁][1]。
+- 若要系統學習Rime的相關知識，請前往[Rime的Wiki][1]。
 
 `表1: Rime文件分佈、作用及相關教程`  
 
@@ -28,15 +26,11 @@
 |:page_facing_up:`user.yaml`|<u>用戶狀態信息</u>：主要用來記憶當前方案。系統生成，無需更改|
 |　　　　　　　　　　　　　　　　　|  |
 
-⚠️上面有些鏈接引用了頁內標題，有時候會由於網速或其它原因而不能自動跳轉，請根據鏈接地址尾部的#井號內容定位到指定的標題。  
-
 [0.0]:https://github.com/osfans/trime/releases  
 [0]:http://imgsrc.baidu.com/forum/pic/item/e66c81ec08fa513d9ea5850b3b6d55fbb3fbd938.jpg
 [0.1]:https://github.com/rime/brise
 [0.2]:https://github.com/rime/brise/archive/master.zip
 [0.3]:https://github.com/osfans/rime-tool
-[0.4]:http://v.qq.com/page/o/z/q/o03023rmczq.html
-[0.5]:http://v.qq.com/page/g/s/n/g03242oxqsn.html
 [1]:https://github.com/rime/home/wiki
 [2]:https://github.com/osfans/trime/wiki/trime.yaml詳解#示例更改界面字體
 [3]:https://github.com/rime/home/wiki/CustomizationGuide/0dd06383528e7794013815c1b12c32ec8647ef56#%E4%B8%80%E4%BE%8B%E5%AE%9A%E8%A3%BD%E7%B0%A1%E5%8C%96%E5%AD%97%E8%BC%B8%E5%87%BA
