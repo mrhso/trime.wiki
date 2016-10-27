@@ -1,3 +1,5 @@
-#Welcome to the trime wiki!
+#  
+Welcome to the trime wiki!  
 
-[教程索引](https://github.com/osfans/trime/wiki/UserGuide)
+
+請從側邊欄定位至相關內容☞
