@@ -21,9 +21,7 @@
   - `inline_preedit`: 嵌入模式（`preview`:將首位候選嵌入到文本框中；`composition`:將編碼區嵌入到文本框；`input`:將編碼嵌入到文本框中；`none`:不嵌入）  
     ⚠️`inline_code`於 [2016年9月7日](https://github.com/osfans/trime/commit/d6d5de52e1f171d2ee3b2cc45680f4027c067ad1) 取消，可將`inline_preedit`設爲`input`。  
   - `key_sound`: 按鍵聲音 （`true`: 打開；`false`: 關閉）  
-  - `key_sound_volume`: 按鍵音量（請直接通過系統音量來控制，一般不需要修改此處）  
-  - `key_vibrate`: 按鍵震動（`true`: 打開；`false`: 關閉）  
-  - `key_vibrate_duration`: 按鍵震動時長（=強度），單位：毫秒（`key_vibrate`打開時生效）  
+  - `key_vibrate_duration`: 按鍵震動時長（=強度），單位：毫秒（>0時震動，否則關閉）  
   - `longpress_timeout`: 長按速度（默認值: `800`，按住按鍵超過800毫秒即觸發`long_click`功能）  
   - `multitap_interval`: 雙擊速度（默認值: `800`，在800毫秒內快速按兩次鍵則觸發`double_click`功能，雙擊功能目前還沒實現）  
   - `repeat_interval`: 按鍵重複速度（空白鍵、刪除鍵等自動重複間隔：50毫秒即1秒20次）  
