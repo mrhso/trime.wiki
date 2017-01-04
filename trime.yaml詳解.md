@@ -61,7 +61,6 @@
 #trime.custom.yaml 
 patch:
   "style/key_vibrate_duration": 9 #震动强度
-  "style/key_vibrate": true #震动开关
   "style/key_sound": true #声音开关
 ```
 
