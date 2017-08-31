@@ -1,160 +1,176 @@
-# `trime.yaml`詳解  
-## 必知必會  
-請先閱讀[定製指南][0.0]和[trimer小知识][0.1]並理解：  
-- 為什麼要打補丁？  
-- 補丁（patch）的格式？  
+# `trime.yaml`详解  
+（基于同文V3.01 20170830版修订，初稿更新至style，欢迎纠错）  
+## 必知必会  
+请先阅读[定制指南][0.0]和[trimer小知识][0.1]并理解：  
+- 为什么要打补丁？  
+- 补丁（patch）的格式？  
   
-另外，在修改完yaml配置文件後，需要重新**部署**才能生效。  
+另外，在修改完yaml配置文档后，需要重新**部署**才能生效。  
   
 [0.0]:https://github.com/rime/home/wiki/CustomizationGuide#定製指南
 [0.1]:https://github.com/osfans/trime/wiki/trimer小知识(2)---配置文件中的一些yaml语法  
   
 ## 一、`style`  
-配置界面樣式及特色功能  
-
+配置界面样式及特色功能  
+⚠️标记为★的可在图形界面更改（待定）  
 ### 1. 功能  
-  - `color_scheme`: 配色方案 （可直接從配色菜單中選取，一般不需要手工修改） 
-  - `comment_on_top`: 編碼提示在上方或右側 （`true`:在上方；`false`:在右側）  
-  - `destroy_on_quit`: 離開時清理記憶體 （`true`:切換到其它輸入法時，退出緩存；`false`:不退出緩存，可以加快下次打開的速度）  
-  - `display_tray_icon`: 狀態列圖示（`true`:在手機頂部的狀態欄中顯示同文輸入法圖標；`false`:不顯示）  
-  - `horizontal`： 水平模式（默認`true`：←→鍵兼有兩種功能①定位光標插入點「‸」，②定位候選項。↑↓鍵用於翻頁。`false`：←→鍵僅用於定位光標插入點「‸」，↑↓鍵用於定位候選）
-  - `inline_preedit`: 嵌入模式（`preview`:將首位候選嵌入到文本框中；`composition`:將編碼區嵌入到文本框；`input`:將編碼嵌入到文本框中；`none`:不嵌入）  
-    ⚠️`inline_code`於 [2016年9月7日](https://github.com/osfans/trime/commit/d6d5de52e1f171d2ee3b2cc45680f4027c067ad1) 取消，可將`inline_preedit`設爲`input`。  
-  - `key_sound`: 按鍵聲音 （`true`: 打開；`false`: 關閉）  
-  - `key_vibrate_duration`: 按鍵震動時長（=強度），單位：毫秒（>0時震動，否則關閉）  
-  - `longpress_timeout`: 長按速度（默認值: `800`，按住按鍵超過800毫秒即觸發`long_click`功能）  
-  - `multitap_interval`: 雙擊速度（默認值: `800`，在800毫秒內快速按兩次鍵則觸發`double_click`功能，雙擊功能目前還沒實現）  
-  - `repeat_interval`: 按鍵重複速度（空白鍵、刪除鍵等自動重複間隔：50毫秒即1秒20次）  
-  - `repeat_start_delay`: 按鍵重複延遲（默認值`400`，按鍵超過400毫秒後開始重複）  
-  - `reset_ascii_mode`: 不同程序中顯示鍵盤時重置爲中文狀態，`false`時爲上次的狀態
-  - `keyboards`: 鍵盤配置（指定默認鍵盤佈局和其它被引用的附屬鍵盤）  
-  - `shadow_radius`: 鍵盤陰影半徑
-  - `show_candidate`: 顯示候選區（`true`: 顯示；`false`: 不顯示）  
-  - `show_comment`: 顯示提示區（`true`: 顯示；`false`: 不顯示）  
-  - `show_preview`: 按鍵提示（`true`: 顯示；`false`: 不顯示）  
-  - `show_text`: 顯示編碼區（`true`: 顯示；`false`: 不顯示）  
-  - `soft_cursor`: 編碼區軟游標（`true`: 顯示；`false`: 不顯示）  
-  - `soft_cursor_text`: 編碼區軟光標字元，librime預設爲"‸"  
-  - `speak_commit`: 朗讀上屏文字（`true`: 朗讀上屏的文字；`false`: 不朗讀）  
-  - `speak_key`: 朗讀按鍵（`true`: 朗讀按下的按鍵名；`false`: 不朗讀）  
-  - `latin_locale`: 在英文狀態（ascii_mode）下，朗讀按鍵時所用的語言。  
-  - `locale`: 在中文狀態下，朗讀上屏文字和按鍵時所用的語言。  
-    ⚠️朗讀功能需要手機的TTS引擎支持。`latin_local`和`local`可以設置的語言也取決於TTS引擎（可以使用系統默認的引擎，也可以安裝訊飛語記等第三方引擎。常見的語言有這些：`zh_TW`, `zh_CN`, `zh_HK`, `en_US`, `ja_JP`, `ko_KR`,……）  
-  - `speech_opencc_config`: 語音輸入簡繁轉換（`s2t.json`: 將語音識別的結果轉換成繁體再上屏）  
-    需要配合OpenCC組件來使用。轉換的選項有：  
-    - `s2t.json`    #簡體→繁體  
-    - `t2s.json`    #繁體→簡體  
-    - `s2hk.json`    #簡體→香港繁體  
-    - `hk2s.json`    #香港繁體→簡體  
-    - `s2tw.json`    #簡體→臺灣繁體  
-    - `s2twp.json`    #簡體→臺灣繁體，並轉換常用詞彙（网络→網路）  
-    - `tw2s.json`    #臺灣繁體→簡體  
-    - `tw2sp.json`    #臺灣繁體→簡體，並轉換常用詞彙（網路→网络）  
-    - `t2hk.json`    #OpenCC標準繁體→香港繁體  
-    - `t2tw.json`    #OpenCC標準繁體→臺灣繁體  
-    - 如果不需要轉換，想讓語音引擎按原樣輸出，那就隨便設一個無關的字符串，比如`none`  
-
-   ⚠️同文輸入法的語音輸入依賴的是手機的「語音識別服務」，而且必須安裝「訊飛語記」或者「訊飛語音+」才能使用。 
-
-#### 示例：打开按键震动和声音  
-```yaml
-# trime.custom.yaml 
-patch:
-  "style/key_vibrate_duration": 9 #震动强度
-  "style/key_sound": true #声音开关
-```
-
-#### 示例：更改按鍵靈敏度  
-讓鍵盤的反應速度變快一點。
+  - `auto_caps`: 自动句首大写（`true`:打开;`false`:关闭;`ascii`:仅英文模式句首大写）  
+  - `candidate_use_cursor`: 候选焦点高亮（`true`:打开;`false`:关闭）  
+  - ★`color_scheme`: 配色方案  
+  - `comment_on_top`: 编码提示在上方或右侧 （`true`:在上方；`false`:在右侧）  
+  - ★`destroy_on_quit`: 离开时清理缓存 （`true`:切换到其它输入法时，退出缓存；`false`:不退出缓存，可以加快下次打开的速度）  
+  - ★`display_tray_icon`: 状态栏图标（`true`:在手机顶部的状态栏中显示同文输入法图标；`false`:不显示）  
+  - `horizontal`： 水平模式（`true`：上下左右方向键适配横排候选；`false`：方向键适配竖排候选）  
+  - ★`inline_preedit`: 嵌入模式（`preview`:将首位候选嵌入文本框；`composition`:将编码区嵌入到文本框；`input`:将输入码嵌入文本框；`none`:不嵌入）  
+  - ★`key_sound`: 按键声音 （`true`: 打开；`false`: 关闭）  
+  - ★`key_sound_volume`: 按键音量
+  - ★`key_vibrate`: 按键震动 （`true`: 打开；`false`: 关闭）  
+  - ★`key_vibrate_duration`: 按键震动时长（=强度），单位：毫秒（>0时震动，否则关闭）  
+  - ★`longpress_timeout`: 长按速度（默认值: `400`，按住按键超过400毫秒即触发`long_click`功能）  
+  - `keyboards`: 键盘配置（指定默认键盘布局和其它被引用的副键盘）  
+  - `proximity_correction`: 将按键之间的空白区域分配给相邻的按键，避免空按（`true`:打开；`false`:关闭）  
+  - ★`repeat_interval`: 按键重复速度（空格键、退格键等自动重复间隔：50毫秒即1秒20次）  
+  - `reset_ascii_mode`: 不同进程中显示键盘时重置为中文状态（`true`:重置为中文；`false`:记忆中英状态）  
+  - ★`show_preview`: 按键气泡（`true`: 显示；`false`: 不显示）  
+  - ★`show_window`: 显示悬浮窗口（`true`: 显示；`false`: 不显示）  
+  - ★`soft_cursor`: 编码区软光标（`true`: 显示；`false`: 不显示）  
+  - ★`speak_commit`: 朗读上屏文本（`true`: 朗读上屏的文本；`false`: 不朗读）  
+  - ★`speak_key`: 朗读按键（`true`: 朗读按下的按键名；`false`: 不朗读）  
+  - `latin_locale`: 在英文状态（ascii_mode）下，朗读按键时所用的语言。  
+  - `locale`: 在中文状态下，朗读上屏文本和按键时所用的语言。  
+    ⚠️朗读功能需要手机的TTS引擎支持。`latin_local`和`local`可以设置的语言也取决于TTS引擎（可以使用系统默认的引擎，也可以安装讯飞语记等第三方引擎。常见的语言有这些：`zh_TW`, `zh_CN`, `zh_HK`, `en_US`, `ja_JP`, `ko_KR`,……）  
+  - `speech_opencc_config`: 语音输入简繁转换（`s2t.json`: 将语音识别的结果转换成繁体再上屏）  
+    需要配合OpenCC组件来使用。转换的选项有：  
+    - `s2t.json`    #简体→繁体  
+    - `t2s.json`    #繁体→简体  
+    - `s2hk.json`    #简体→香港繁体  
+    - `hk2s.json`    #香港繁体→简体  
+    - `s2tw.json`    #简体→台湾繁体  
+    - `s2twp.json`    #简体→台湾繁体，并转换常用词汇（网络→网络）  
+    - `tw2s.json`    #台湾繁体→简体  
+    - `tw2sp.json`    #台湾繁体→简体，并转换常用词汇（网络→网络）  
+    - `t2hk.json`    #OpenCC标准繁体→香港繁体  
+    - `t2tw.json`    #OpenCC标准繁体→台湾繁体  
+    - 如果不需要转换，想让语音引擎按原样输出，那就随便设一个无关的字符串，比如`none`  
+  
+   ⚠️同文输入法的语音输入依赖的是手机的「语音识别服务」，而且必须安装「讯飞语记」或者「讯飞语音+」才能使用。  
+    ？？show_comment似乎已经取消，但_hide_comment对悬浮窗无效。悬浮窗的候选注释仍旧是由show_comment控制  
+#### 示例：开启英文模式句首自动大写  
 ```yaml  
 # trime.custom.yaml  
 patch:  
-  "style/longpress_timeout": 300 #長按速度 800→300  
-  "style/repeat_interval": 40 #按鍵重複速度 50→40  
-  "style/repeat_start_delay": 300 #按鍵重複延遲 400→300  
+  "style/auto_caps": ascii  
 ```  
-
-### 2. 字體  
-<img src="http://imgsrc.baidu.com/forum/pic/item/8a198e51f3deb48f5b268967f71f3a292cf5781b.jpg" alt="字體分佈圖" width="600" height="626">
-
-  - `candidate_font`: 候選字體  
-  - `comment_font`: 編碼提示字體  
-  - `hanb_font`: 擴充字體。用於補充候選字體（`candidate_font`）。一般用不到這個功能。  
-    ⚠️由於單個字體文件最多只能容納65536個字符，而實際的字符數不止這6萬多個，要想顯示所有字符，通常都需要設定fallback字體來做補充。對於安卓5.0及以上的系統，可以直接在系統中設定fallback字體（需要root）。但如果您對root有顧忌，或者您使用的是安卓5.0以下的系統，那就只能通過設定`hanb_font`來對候選字體做一定的補充，但這只會影響同文輸入法的字符顯示，並不會對其它應用產生作用。  
-  - `latin_font`: 英文字體，[2016年9月7日](https://github.com/osfans/trime/commit/2d72eddf09e67cd846ac319e6ff2bd1aa9b15aa2)可用
-  - `key_font`: 鍵盤字體  
-  - `symbol_font`: 符號字體  
-  - `text_font`: 編碼字體  
-  - `preview_font`: 按鍵提示字體  
   
-
+### 2. 字体  
+<img src="http://imgsrc.baidu.com/forum/pic/item/8a198e51f3deb48f5b268967f71f3a292cf5781b.jpg" alt="字体分布图" width="600" height="626">  
+  
+  - `candidate_font`: 候选字体  
+  - `comment_font`: 候选注释字体  
+  - `hanb_font`: 扩展字体。用于补充候选字体（`candidate_font`）。  
+    ⚠️由于单个字体文档最多只能容纳65536个字符，而实际的字符数不止这6万多个，要想显示所有字符，通常都需要设置fallback字体来做补充。对于安卓5.0及以上的系统，可以直接在系统中设置fallback字体（需要root）。但如果您对root有顾忌，或者您使用的是安卓5.0以下的系统，那就只能通过设置`hanb_font`来对候选字体做一定的补充，但这只会影响同文输入法的字符显示，并不会对其它应用产生作用。  
+  - `key_font`: 按键字体  
+  - `label_font`: 标签字体  
+  - `latin_font`: 候选及候选注释英文字体（对悬浮窗候选无效？？）  
+  - `preview_font`: 按键气泡字体  
+  - `symbol_font`: 长按符号字体  
+  - `text_font`: 编码字体  
+  
+  
 ### 3. 尺寸  
-  - `candidate_spacing`: 候選間距  
-    ⚠️`candidate_spacing` [2016年9月7日](https://github.com/osfans/trime/commit/eae0e842f75cc9dafb7e794fdab4756a96806326)之後可用
-  - `candidate_text_size`: 候選字大小  
-  - `comment_text_size`: 編碼提示大小  
-  - `candidate_view_height`: 候選區高度  
-  - `comment_height`: 編碼提示區高度  
-  - `key_text_size`: 按鍵文字大小  
-  - `key_height`: 鍵高  
-  - `key_width`: 鍵寬，佔螢幕寬的百分比  
-    ⚠️如果沒有在`preset_keyboards`的按鍵佈局中設定`height`與`width`值，此處設定的`key_height`與`key_width`值纔會生效。  
-  - `label_text_size`: 長標籤大小  
-  - `preview_height`: 按鍵提示高度  
-  - `preview_offset`: 按鍵提示縱向偏移。（默認值`-12`，向下偏移爲正，向上偏移爲負）  
-  - `preview_text_size`: 按鍵提示大小  
-  - `symbol_text_size`: 符號大小  
-  - `text_height`: 編碼區高度  
-  - `text_size`: 編碼區大小  
-  - `horizontal_gap`: 鍵水平間距  
-  - `vertical_gap`: 鍵盤行距  
-    ⚠️`horizontal_gap`與`vertical_gap`不宜太大  
-  - `round_corner`: 按鍵圓角半徑。（同時也會使候選欄的首選高亮邊框產生圓角）  
-  - `vertical_correction`: 觸摸位置校正（豎直方向）。  
-    ⚠️爲了提升打字手感，可將按鍵的實際觸摸位置相對其顯示位置上下偏移一點點（默認值`-10`，上偏爲正，下偏爲負，爲`0`則不偏移）。  
+  - `candidate_padding`: 候选项内边距  
+  - `candidate_spacing`: 候选分割线宽度  
+  - `candidate_text_size`: 候选字大小  
+  - `candidate_view_height`: 候选区高度  
+  - `comment_height`: 候选注释区高度  
+  - `comment_text_size`: 候选注释大小  
+  - `key_text_size`: 按键文本大小  
+  - `key_long_text_size`: 按键长文本大小（字数≧2）  
+  - `label_text_size`: 悬浮窗候选项序号大小  
   
-#### 示例：更改界面字體  
-  - 將字體文件複製到手機主存儲卡的`rime/fonts`文件夾。  
-    本例用到了兩個字體文件：  
-    :page_facing_up: gunplay.ttf  
-    :page_facing_up: 方正行楷简体.ttf  
-
-  ⚠️若找不到rime文件夾，請確認是否啓用並激活了同文輸入法。（必須使用系統自動生成的rime文件夾，以確保位置正確）  
-  ⚠️在首次添加字體文件時，需要自己新建一個fonts文件夾  
+  - `key_height`: 键高*  
+  - `key_width`: 键宽*，占屏幕宽的百分比  
+    ⚠️如果没有在`preset_keyboards`的按键布局中设置`height`与`width`值，此处设置的`key_height`与`key_width`值才会生效。  
+  - `preview_height`: 按键气泡高度  
+  - `preview_offset`: 按键气泡纵向偏移。（默认值`-12`，向下偏移为正，向上偏移为负）  
+  - `preview_text_size`: 按键气泡字体大小  
+  - `round_corner`: 按键圆角半径。（同时也会使候选栏的首选高亮边框产生圆角）  
+  - `shadow_radius`: 键盘字体阴影大小  
+  - `symbol_text_size`: 长按符号大小  
+  - `text_size`: 编码大小  
+  - `horizontal_gap`: 键水平间距  
+  - `vertical_gap`: 键盘行距  
+    ⚠️若关闭了`proximity_correction`，过大的`horizontal_gap`与`vertical_gap`会引起空按漏按  
+  - `vertical_correction`: 触摸位置校正（竖直方向）。  
+    ⚠️为了提升打字手感，可将按键的实际触摸位置相对其显示位置上下偏移一点点（默认值`-10`，上偏为正，下偏为负，为`0`则不偏移）。  
   
-- 將字體的配置信息寫入`trime.custom.yaml`文件的`patch`中:    
+#### 示例：更改界面字体  
+  ①在rime文件夹内新建fonts文件夹  
+    ⚠️fonts文件夹建在共享文件夹与用户文件夹皆可（若共享文件夹存在fonts，则字体放在用户文件夹内无效）  
+  ②将字体文件复制到fonts文件夹  
+    　本例用到了两个字体文件：  
+      　　:page_facing_up: gunplay.ttf  
+      　　:page_facing_up: 方正行楷简体.ttf  
+  ③配置字体参数:  
+  
 ```yaml  
 # trime.custom.yaml  
 patch:  
-  "style/candidate_font": 方正行楷简体.ttf #候選字體  
-  "style/key_font": 方正行楷简体.ttf  #按鍵字體  
-  "style/text_font": gunplay.ttf  #編碼字體  
-  "style/comment_font": gunplay.ttf #編碼提示字體  
-  "style/symbol_font": gunplay.ttf #上檔符號字體  
-  "style/candidate_text_size": 28  #候選字體大小  
-  "style/candidate_view_height": 32 #候選區高度  
-  "style/comment_height": 16 #編碼提示區高度  
-  "style/comment_text_size": 13 #編碼提示字體大小  
-  "style/key_text_size": 24 #按鍵字體大小  
-  "style/round_corner": 0.0 #按鍵圓角大小  
-  "style/symbol_text_size": 9 #上檔符號字體大小  
-  "style/text_height": 24 #編碼區高度  
-  "style/text_size": 18 #編碼字體大小  
+  "style/candidate_font": 方正行楷简体.ttf #候选字体  
+  "style/key_font": 方正行楷简体.ttf  #按键字体  
+  "style/text_font": gunplay.ttf  #编码字体  
+  "style/comment_font": gunplay.ttf #编码提示字体  
+  "style/symbol_font": gunplay.ttf #上档符号字体  
+  "style/candidate_text_size": 28  #候选字体大小  
+  "style/candidate_view_height": 32 #候选区高度  
+  "style/comment_height": 16 #候选注释区高度  
+  "style/comment_text_size": 13 #候选注释字体大小  
+  "style/key_text_size": 24 #按键字体大小  
+  "style/round_corner": 0.0 #按键圆角大小  
+  "style/symbol_text_size": 9 #上档符号字体大小  
+#  "style/text_height": 24 #编码区高度（新版已经取消此参数）  
+  "style/text_size": 18 #编码字体大小  
 ```  
-效果圖：  
-  <img src="http://imgsrc.baidu.com/forum/pic/item/db4c0fdda3cc7cd933b21c603e01213fba0e91cb.jpg" alt="更換字體效果圖" width="600" height="572">
+效果图：  
+  <img src="http://imgsrc.baidu.com/forum/pic/item/db4c0fdda3cc7cd933b21c603e01213fba0e91cb.jpg" alt="更换字体效果图" width="600" height="572">  
   
-### 4. 其它  
-備用參數，暫無功能  
+### 4.悬浮窗口  
+  - `layout`: 悬浮窗口设置  
+    - `position`: 悬浮窗位置：left|right|left_up|right_up|fixed|bottom_left|bottom_right|top_left|top_right（left、right需要>=Android5.0）  
+    - `min_length`: 悬浮窗最小词长（候选词长大于等于`min_length`才会进入悬浮窗）  
+    - `max_length`: 连续排列的多个候选项总字数（包括候选项注释）超过`max_length`时，把超出的候选项移到下一行显示（单个候选项若超长，由`max_width`决定是否换行）  
+    - `sticky_lines`: 固顶行数（不与其它候选同排，单独一行显示的候选项个数）  
+    - `max_entries`: 最大词条数（允许进入悬浮窗的最大词条数） 
+    - `all_phrases`: 所有满足`min_length`的词条都显示在悬浮窗（对于table translator，有可能会打乱候选项的显示顺序）  
+    - `border`: 边框宽度（增大边框则向内加粗）  
+    - `max_width`: 窗口最大宽度（超长则自动换行）  
+    - `max_height`: 最大高度（似乎无效？？）  
+    - `min_width`: 最小宽度（悬浮窗的初始宽度）  
+    - `min_height`: 最小高度（似乎无效？？）    
+    - `margin_x`: 水平边距（左右留白大小）  
+    - `margin_y`: 竖直边距（上下留白大小）   
+    - `line_spacing`: 候选词的行间距（px）  
+    - `line_spacing_multiplier`: 候选词的行间距倍数  
+    - `spacing`: 悬浮窗与预编辑或键盘边缘的距离（上移为正，下移为负）  
+    - `round_corner`: 窗口圆角  
+    - `alpha`: 悬浮窗透明度（0x00全透明*，0xff不透明）  
+    - `background`:  悬浮窗背景（颜色或图片二选一。比如颜色：0xFFD3FF83；图片：xxx.jpg。⚠️图片需放置在用户文件夹的backgrounds目录下，放在共享文件夹无效）  
+      ⚠️ 当`background`设为颜色值时，`alpha`与`background`的透明度是叠加的
+    - `elevation`: 悬浮窗阴影（>=Android5.0）  
+    - `movable`: 是否可移动窗口，或仅移动一次 true|false|once  
+  - `window`: #悬浮窗口组件  
+    - `- {start: "", move: 'ㄓ ', end: ""}`: 窗口移动图标。当`movable`设为可移动时，拖动这个图标即可调整悬浮窗的位置。`move`可改为任意符号，`start` `end`为左右修饰符号，若不需要修饰可简化为`{move: 'ㄓ '}`。  
+    - `- {start: "", composition: "%s", end: "", letter_spacing: 0}`: 这个组件用来显示输入的编码。`composition`若去掉则不显示编码区。`letter_spacing`为字符间距，需要>=Android5.0。
+    - `- {start: "\n", label: "%s.", candidate: "%s", comment: " %s", end: "", sep: " "}`: 这个组件用来显示候选项。`start: "\n"`表示这个组件另起一行，`label`候选项序号，`candidate`候选项，`comment`候选项注释，`sep`候选项分隔符。（除`candidate`外，其它都是可选的。比如删掉`label`则不显示候选项序号）  
+  ⚠另外还可以在悬浮窗内放置普通按键，比如地球拼音的声调键：  
+    - `- {start: "\n", click: ";", label: " ˉ ", align: center, end: "   "}`: 阴平 #`click: ";"` `label: " ˉ "`作用与键盘按键相同。`align`对齐方式，left左对齐|right右对齐|center居中，默认为左对齐可省略不写（align每行组件只需写一个，也可用于上面的编码与候选）  
+    - `- {click: "/", label: " ˊ ", end: "   "}`: 阳平 #`end: "   "`的作用是在按键间形成间隙  
+    - `- {click: ",", label: " ˇ ", end: " "}`:上声  
+    - `- {click: "\\", label: " ˋ "}`: 去声  
+    
+### 5. 其它  
+备用参数，暂无功能  
   - `background_dim_amount`  
-  - `border_width`  
-  - `hilite_padding`  
-  - `hilite_spacing`  
-  - `margin_x`  
-  - `margin_y`  
-  - `min_height`  
-  - `min_width`  
-  - `spacing`  
 
 ## 二、`preset_color_schemes`  
 預置的配色方案  
