@@ -1,5 +1,5 @@
 # `trime.yaml`详解  
-（基于同文V3.01 20170830版修订，初稿更新至style，欢迎纠错）  
+（基于同文V3.01 20170830版修订，初稿更新至fallback_colors，欢迎纠错）  
 ## 必知必会  
 请先阅读[定制指南][0.0]和[trimer小知识][0.1]并理解：  
 - 为什么要打补丁？  
@@ -16,7 +16,7 @@
 ### 1. 功能  
   - `auto_caps`: 自动句首大写（`true`:打开;`false`:关闭;`ascii`:仅英文模式句首大写）  
   - `candidate_use_cursor`: 候选焦点高亮（`true`:打开;`false`:关闭）  
-  - ★`color_scheme`: 配色方案  
+  - ★`color_scheme`: 当前配色方案的ID  
   - `comment_on_top`: 编码提示在上方或右侧 （`true`:在上方；`false`:在右侧）  
   - ★`destroy_on_quit`: 离开时清理缓存 （`true`:切换到其它输入法时，退出缓存；`false`:不退出缓存，可以加快下次打开的速度）  
   - ★`display_tray_icon`: 状态栏图标（`true`:在手机顶部的状态栏中显示同文输入法图标；`false`:不显示）  
@@ -26,7 +26,7 @@
   - ★`key_sound_volume`: 按键音量
   - ★`key_vibrate`: 按键震动 （`true`: 打开；`false`: 关闭）  
   - ★`key_vibrate_duration`: 按键震动时长（=强度），单位：毫秒（>0时震动，否则关闭）  
-  - ★`longpress_timeout`: 长按速度（默认值: `400`，按住按键超过400毫秒即触发`long_click`功能）  
+  - ★`longpress_timeout`: （默认值: `400`，按住按键超过400毫秒即触发`long_click`功能）  
   - `keyboards`: 键盘配置（指定默认键盘布局和其它被引用的副键盘）  
   - `proximity_correction`: 将按键之间的空白区域分配给相邻的按键，避免空按（`true`:打开；`false`:关闭）  
   - ★`repeat_interval`: 按键重复速度（空格键、退格键等自动重复间隔：50毫秒即1秒20次）  
@@ -46,15 +46,15 @@
     - `s2hk.json`    #简体→香港繁体  
     - `hk2s.json`    #香港繁体→简体  
     - `s2tw.json`    #简体→台湾繁体  
-    - `s2twp.json`    #简体→台湾繁体，并转换常用词汇（网络→网络）  
+    - `s2twp.json`    #简体→台湾繁体，并转换常用词汇（网络→網路）  
     - `tw2s.json`    #台湾繁体→简体  
-    - `tw2sp.json`    #台湾繁体→简体，并转换常用词汇（网络→网络）  
+    - `tw2sp.json`    #台湾繁体→简体，并转换常用词汇（作業系統→操作系统）  
     - `t2hk.json`    #OpenCC标准繁体→香港繁体  
     - `t2tw.json`    #OpenCC标准繁体→台湾繁体  
     - 如果不需要转换，想让语音引擎按原样输出，那就随便设一个无关的字符串，比如`none`  
   
    ⚠️同文输入法的语音输入依赖的是手机的「语音识别服务」，而且必须安装「讯飞语记」或者「讯飞语音+」才能使用。  
-    ？？show_comment似乎已经取消，但_hide_comment对悬浮窗无效。悬浮窗的候选注释仍旧是由show_comment控制  
+
 #### 示例：开启英文模式句首自动大写  
 ```yaml  
 # trime.custom.yaml  
@@ -67,36 +67,35 @@ patch:
   
   - `candidate_font`: 候选字体  
   - `comment_font`: 候选注释字体  
-  - `hanb_font`: 扩展字体。用于补充候选字体（`candidate_font`）。  
-    ⚠️由于单个字体文档最多只能容纳65536个字符，而实际的字符数不止这6万多个，要想显示所有字符，通常都需要设置fallback字体来做补充。对于安卓5.0及以上的系统，可以直接在系统中设置fallback字体（需要root）。但如果您对root有顾忌，或者您使用的是安卓5.0以下的系统，那就只能通过设置`hanb_font`来对候选字体做一定的补充，但这只会影响同文输入法的字符显示，并不会对其它应用产生作用。  
-  - `key_font`: 按键字体  
-  - `label_font`: 标签字体  
-  - `latin_font`: 候选及候选注释英文字体（对悬浮窗候选无效？？）  
+  - `hanb_font`: 后备字体。用于补充候选字体（`candidate_font`）。  
+    ⚠️Unicode Ext-B~Ext-F的字符通常都会显示成方框或空白，要想正常显示这些字符，可以设置`hanb_font`（推荐[花园明朝](https://zh.osdn.net/projects/hanazono-font/releases/)B：HanaMinB.ttf）。或者直接在系统中设置fallback字体（需要root）。  
+  - `key_font`: 按键字体（click）  
+  - `label_font`: 悬浮窗候选项序号字体  
+  - `latin_font`: 候选及候选注释拉丁字体（暂时对悬浮窗候选无效）  
+    ⚠️当`latin_font`生效时，非中文字符就不再由`comment_font`和`candidate_font`控制  
   - `preview_font`: 按键气泡字体  
-  - `symbol_font`: 长按符号字体  
+  - `symbol_font`: 符号字体（long_click和hint）    
   - `text_font`: 编码字体  
-  
-  
+
 ### 3. 尺寸  
-  - `candidate_padding`: 候选项内边距  
+  - `candidate_padding`: 候选项内边距（影响候选项的间距）  
   - `candidate_spacing`: 候选分割线宽度  
   - `candidate_text_size`: 候选字大小  
   - `candidate_view_height`: 候选区高度  
   - `comment_height`: 候选注释区高度  
   - `comment_text_size`: 候选注释大小  
-  - `key_text_size`: 按键文本大小  
+  - `key_text_size`: 按键文本大小（click）  
   - `key_long_text_size`: 按键长文本大小（字数≧2）  
   - `label_text_size`: 悬浮窗候选项序号大小  
-  
   - `key_height`: 键高*  
   - `key_width`: 键宽*，占屏幕宽的百分比  
-    ⚠️如果没有在`preset_keyboards`的按键布局中设置`height`与`width`值，此处设置的`key_height`与`key_width`值才会生效。  
+    ⚠️如果没有在`preset_keyboards`的按键布局中设置`height`与`width`，此处设置的`key_height`与`key_width`才会生效。  
   - `preview_height`: 按键气泡高度  
-  - `preview_offset`: 按键气泡纵向偏移。（默认值`-12`，向下偏移为正，向上偏移为负）  
+  - `preview_offset`: 按键气泡纵向偏移（默认值`-12`，向下偏移为正，向上偏移为负）  
   - `preview_text_size`: 按键气泡字体大小  
-  - `round_corner`: 按键圆角半径。（同时也会使候选栏的首选高亮边框产生圆角）  
-  - `shadow_radius`: 键盘字体阴影大小  
-  - `symbol_text_size`: 长按符号大小  
+  - `round_corner`: 按键圆角半径（同时也会使候选栏的高亮候选边框产生圆角）  
+  - `shadow_radius`: 键盘字体阴影大小（数值不宜过大，可能会造成卡顿）  
+  - `symbol_text_size`: 符号大小（long_click和hint）  
   - `text_size`: 编码大小  
   - `horizontal_gap`: 键水平间距  
   - `vertical_gap`: 键盘行距  
@@ -138,23 +137,21 @@ patch:
   - `layout`: 悬浮窗口设置  
     - `position`: 悬浮窗位置：left|right|left_up|right_up|fixed|bottom_left|bottom_right|top_left|top_right（left、right需要>=Android5.0）  
     - `min_length`: 悬浮窗最小词长（候选词长大于等于`min_length`才会进入悬浮窗）  
-    - `max_length`: 连续排列的多个候选项总字数（包括候选项注释）超过`max_length`时，把超出的候选项移到下一行显示（单个候选项若超长，由`max_width`决定是否换行）  
+    - `max_length`: 连续排列的多个候选项总字数（包括候选项注释）超过`max_length`时，把超出的候选项移到下一行显示（单个候选项若超长 或者`max_length`数值过大，则由`max_width`决定是否换行）    
     - `sticky_lines`: 固顶行数（不与其它候选同排，单独一行显示的候选项个数）  
     - `max_entries`: 最大词条数（允许进入悬浮窗的最大词条数） 
     - `all_phrases`: 所有满足`min_length`的词条都显示在悬浮窗（对于table translator，有可能会打乱候选项的显示顺序）  
     - `border`: 边框宽度（增大边框则向内加粗）  
-    - `max_width`: 窗口最大宽度（超长则自动换行）  
-    - `max_height`: 最大高度（似乎无效？？）  
+    - `max_width`: 窗口最大宽度（候选超长则自动换行）  
     - `min_width`: 最小宽度（悬浮窗的初始宽度）  
-    - `min_height`: 最小高度（似乎无效？？）    
     - `margin_x`: 水平边距（左右留白大小）  
     - `margin_y`: 竖直边距（上下留白大小）   
     - `line_spacing`: 候选词的行间距（px）  
     - `line_spacing_multiplier`: 候选词的行间距倍数  
     - `spacing`: 悬浮窗与预编辑或键盘边缘的距离（上移为正，下移为负）  
     - `round_corner`: 窗口圆角  
-    - `alpha`: 悬浮窗透明度（0x00全透明*，0xff不透明）  
-    - `background`:  悬浮窗背景（颜色或图片二选一。比如颜色：0xFFD3FF83；图片：xxx.jpg。⚠️图片需放置在用户文件夹的backgrounds目录下，放在共享文件夹无效）  
+    - `alpha`: 悬浮窗透明度*（0x00~0xff。0x00为全透明）  
+    - `background`:  悬浮窗背景*（颜色或图片二选一。比如颜色：0xFFD3FF83；图片：xxx.jpg。⚠️图片格式jpg与png皆可，相应的图片需放置在用户文件夹的backgrounds目录下，放在共享文件夹无效）  
       ⚠️ 当`background`设为颜色值时，`alpha`与`background`的透明度是叠加的
     - `elevation`: 悬浮窗阴影（>=Android5.0）  
     - `movable`: 是否可移动窗口，或仅移动一次 true|false|once  
@@ -171,236 +168,243 @@ patch:
 ### 5. 其它  
 备用参数，暂无功能  
   - `background_dim_amount`  
-
+  - `max_height`  
+  - `min_height`  
+  
 ## 二、`preset_color_schemes`  
-預置的配色方案  
-### 顏色含義：  
-  `0xffaabbcc`：  
-    `0x`：表示是16進制  
-    `ff`：透明度（取值範圍: `00~ff`。`00`: 全透明；`ff`: 不透明）  
-    `aa`：R值（取值範圍: `00~ff`）  
-    `bb`：G值（取值範圍: `00~ff`）  
-    `cc`：B值（取值範圍: `00~ff`）  
-  
-### 參數含義  
-  `default` （標明配色方案身份的唯一ID，不可重複）  
-  - `name`: 預設／default #方案名稱  
-  - `author`: osfans #作者資訊  
-  - `back_color`: 0xffe4e7e9 #候選區背景  
-  - `border_color`: 0xffc1c7ca #邊框  
-  - `candidate_back_color`: 0xffe4e7e9 #候選背景  
-  - `candidate_separator_color`: 0xffc1c7ca #候選分割背景  
-  - `candidate_text_color`: 0xff5a676e #候選文字  
-  - `comment_text_color`: 0xff7b868c #編碼提示  
-  - `hilited_back_color`: 0xccd3d7da #標明編碼背景  
-  - `hilited_candidate_back_color`: 0xffd3d7da #標明候選背景  
-  - `hilited_candidate_text_color`: 0xff000000 #標明候選文字  
-  - `hilited_comment_text_color`: 0xff000000 #標明提示  
-  - `hilited_key_back_color`: 0xffd3d7da #標明按鍵背景  
-  - `hilited_key_symbol_color`: 0xff000000 #標明按鍵符號  
-  - `hilited_key_text_color`: 0xff000000 #標明按鍵文字  
-  - `hilited_off_key_back_color`: 0xffd3d7da #標明按鍵關閉狀態背景  
-  - `hilited_off_key_text_color`: 0xff000000 #標明按鍵關閉狀態文字  
-  - `hilited_on_key_back_color`: 0xffd3d7da #標明按鍵打開狀態背景  
-  - `hilited_on_key_text_color`: 0xff000000 #標明按鍵打開狀態文字  
-  - `hilited_text_color`: 0xff23948e #標明編碼  
-  - `key_back_color`: 0xffeceff1 #按鍵背景  
-  - `key_border_color`: 0xffeceff1 #按鍵邊框  
-  - `key_symbol_color`: 0xff5f6b73 #按鍵符號  
-  - `key_text_color`: 0xff37474f #按鍵文字  
-  - `keyboard_back_color`: 0xffffffff #鍵盤背景  
-  - `label_color`: 0xff000000 #標籤  
-  - `off_key_back_color`: 0xffd3d7da #按鍵關閉狀態背景（功能鍵的背景顏色）  
-  - `off_key_text_color`: 0xff000000 #按鍵關閉狀態文字（功能鍵的文字顏色）  
-  - `on_key_back_color`: 0xff23948e #按鍵打開狀態背景  
-  - `on_key_text_color`: 0xff37474f #按鍵打開狀態文字  
-  - `preview_back_color`: 0x55bfbfbf #按鍵提示背景  
-  - `preview_text_color`: 0xff23948e #按鍵提示文字  
-  - `shadow_color`: 0xff000000 #陰影  
-  - `text_color`: 0xff5a676e #編碼  
-  - `text_back_color`: 0xcce4e7e9 #編碼區背景  
-  
-⚠️看完`fallback_colors`再上示例  
-  
-## 三、`fallback_colors`  
-備用顏色：當預置的配色方案沒有定義足夠多的顏色時，從這裏推導出其它顏色。**這裏一般不需要修改。**  
-  `candidate_text_color`: `text_color`  
-  `border_color`: `back_color`  
-  `hilited_text_color`: `text_color`  
-  `hilited_back_color`: `back_color`  
-  `hilited_candidate_text_color`: `hilited_text_color`  
-  `hilited_candidate_back_color`: `hilited_back_color`  
-  `hilited_comment_text_color`: `comment_text_color`  
-  `text_back_color`: `back_color`  
-  `hilited_key_back_color`: `hilited_candidate_back_color`  
-  `hilited_key_text_color`: `hilited_candidate_text_color`  
-  `hilited_key_symbol_color`: `hilited_key_text_color`  
-  `hilited_off_key_back_color`: `hilited_key_back_color`  
-  `hilited_on_key_back_color`: `hilited_key_back_color`  
-  `hilited_off_key_text_color`: `hilited_key_text_color`  
-  `hilited_on_key_text_color`: `hilited_key_text_color`  
-  `key_back_color`: `back_color`  
-  `key_border_color`: `border_color`  
-  `key_text_color`: `text_color`  
-  `key_symbol_color`: `key_text_color`  
-  `keyboard_back_color`: `border_color`  
-  `label_color`: `candidate_text_color`  
-  `off_key_back_color`: `key_back_color`  
-  `off_key_text_color`: `key_text_color`  
-  `on_key_back_color`: `hilited_key_back_color`  
-  `on_key_text_color`: `hilited_key_text_color`  
-  `preview_back_color`: `key_text_color`  
-  `preview_text_color`: `key_back_color`  
-  `shadow_color`: `border_color`  
-  
-  
-#### 示例：快速做出一個配色方案  
-`fallback_colors`使得配色方案的製作變得非常簡單。我們實際上只需要指定一個`back_color`就可以，其它顏色由trime自己去推導。  
-```yaml  
-# trime.custom.yaml  
-patch:  
-  "preset_color_schemes/xxx":  #ID
-    back_color: 0xffeef1e7  #背景色
-    name: xxx極簡    #配色名稱
-```  
-這就是一個完整可用的配色方案。  
-效果是這樣：  
-  <img src="http://imgsrc.baidu.com/forum/pic/item/da8dfcc451da81cb2778ab745566d0160b2431cb.jpg" alt="極簡配色" width="600" height="572">  
+预置的配色方案  
 
-這樣看上去還太簡陋了，我們可以稍加修飾：  
-```yaml  
-# trime.custom.yaml  
-patch:  
-  "preset_color_schemes/xxx":  #ID
-    back_color: 0xffeef1e7  #背景色
-    name: xxx極簡    #配色名稱
-    key_back_color: 0xffdeedb1   #按鍵背景
-    hilited_candidate_back_color: 0xffd4ed89  #候選高亮背景
-```  
-改進效果圖：  
-  <img src="http://imgsrc.baidu.com/forum/pic/item/a3dca694a4c27d1ec5b8137d1cd5ad6edfc438cb.jpg" alt="改進效果" width="600" height="572">  
+### 颜色值：  
+同文支持以下几种写法：  
 
-還可以繼續改進，逐漸增加顏色細節。這樣逐步添加，就不會被過多的參數弄得眼花繚亂了。  
+  - 0xaarrggbb
+  - "#aarrggbb"  （引号不能省略，否则会与注释冲突）  
+  - 0xrrggbb  （省略了aa，表示完全不透明）
+  - "#rrggbb"  （同上）
+  - 0xaa  
+  - red、green、blue……
+  
+  其中aa透明度，rr红，gg绿， bb蓝，都是十六进制数值，取值范围00~ff  
+  
+### 配色方案  
 
-##### 常見的問題：  
-  - 為什麼按上面這樣打完補丁，顏色沒變化？  
-    - 請從配色菜單中選取剛才添加的配色方案「xxx極簡」。 
-    - 如果`patch`的格式錯誤，有可能會使補丁失效。（特別要注意patch中的空格）  
-  - 為什麼選擇了自己做的配色方案後，同文輸入法就崩潰了？    
-    - 配色方案不能沒有`back_color`和`name`。  
+  - `default`: 配色方案ID，不可重复（不支持中文ID，请使用英文字母和下划线）
+    - `name`: 配色方案名称  
+    - `author`: 作者信息  
+
+      \#悬浮窗口  
+    - `border_color`: 悬浮窗边框  
+    - `label_color`: 悬浮窗候选项序号  
+      ⚠ 悬浮窗高亮候选项序号与`hilited_candidate_text_color`相同  
+      
+    - `hilited_text_color`: 高亮编码（一般是位于光标插入点左边的编码）  
+    - `text_color`: 编码（位于光标插入点右边的编码，或者是拼音类方案中无法正常解析的空码,比如全拼时输入hau，u就属于这种）  
     
-## 四、`android_keys`   
-這一部分列出了所有已知的按鍵以及各種可用的條件、功能。目前的主要作用是供我們查閱，在後面定義`preset_keys`和`preset_keyboards`時會用到這些。**不需要對此做修改。**  
-### 參數含義：  
-`name`: 羅列了已知按鍵的名稱，每個名稱都代表一種按鍵功能。  
+    - `hilited_back_color`: 高亮编码背景  
+      ⚠ 非高亮的编码背景与`back_color`相同  
+      
+    - `text_back_color`: 编码区背景*（编码四周的空白区域，也是悬浮窗的主背景）  
+      ⚠ 仅当`style/layout/background`设置失效时才会起作用（当`background`生效时，`text_back_color`就会失效）这两个参数似乎可以合并？？  
+      
+      \#候选项  
+    - `back_color`: 候选区背景*  
+    - `hilited_candidate_back_color`: 高亮候选背景（候选项被选中时） 
+     
+    - `candidate_separator_color`: 候选分割线  
+    
+    - `candidate_text_color`: 候选文本（包括悬浮窗候选，下同）  
+    - `hilited_candidate_text_color`: 高亮候选文本  
+    - `comment_text_color`: 候选项注释  
+    - `hilited_comment_text_color`: 高亮候选项注释  
+
+      \#键盘  
+    - ☺`key_back_color`: 按键背景  
+    - ☺`hilited_key_back_color`: 高亮按键背景（按下按键时）  
+    - `key_text_color`: 按键文本（click）  
+    - `hilited_key_text_color`: 高亮按键文本  
+    - `key_symbol_color`: 按键符号（long_click和hint）  
+    - `hilited_key_symbol_color`: 高亮按键符号  
+    - `preview_back_color`: 按键气泡背景  
+    - `preview_text_color`: 按键气泡文本  
+    - ☺`keyboard_back_color`: 键盘背景  
+    - `key_border_color`: 按键边框*(暂无)  
+
+      \#功能键  
+    - ☺`off_key_back_color`: 功能键（functional: true）背景  
+    - `off_key_text_color`: 功能键文本  
+    - ☺`hilited_off_key_back_color`: 功能键高亮背景（按下时）  
+    - `hilited_off_key_text_color`: 功能键高亮文本  
+    ⚠ 在没有特别指定的时候，功能键的long_click和hint颜色与普通按键一样  
+      
+    - `on_key_back_color`: shift键锁定时背景  
+    - `on_key_text_color`: shift键锁定时文本  
+    - `hilited_on_key_back_color`: shift键锁定时的高亮背景（按下时）  
+    - `hilited_on_key_text_color`: shift键锁定时的高亮文本  
+      ⚠ shift键锁定时的这四种颜色不会因为`functional: false`而失效  
+      
+    - `shadow_color`: 阴影*(暂无?)  
+
+    ⚠ 以上标记为☺的都可以使用图片作背景。直接将颜色值改成图片名，再把相应的图片放在用户文件夹的backgrounds目录下即可（与悬浮窗背景图做法相同）。  
+      还有更复杂的，可以在键盘布局中为某个按键设置单独的背景图。  
+
+    关于配色，还有许多个性化的用法，可以参考网友制作的主题……  
+    
+## 三、`fallback_colors`  
+  后备颜色：当预置的配色方案没有定义足够多的颜色时，从这里推导出其它颜色。  
+  有了`fallback_colors`，一个配色方案最少只需要`back_color`和`text_color`就可以了。这使得配色方案的制作变得非常简单。  
   
-`when`: 按鍵功能的各種觸發條件  
-  - `ascii`: 西文標籤（處於英文狀態時）  
-  - `paging`: 翻頁標籤（翻頁時）  
-  - `has_menu`: 選單標籤（出現候選項時——非空碼時）  
-  - `composing`: 輸入狀態標籤（處於輸入過程中）  
-  - #`always`: 始終  
-  - #`hover`: 滑過  
-  - `click`: 單按  
-  - `long_click`: 長按  
-  - #`double_click`: 雙按  
+#### 示例：快速做出一个配色方案  
+
+```yaml  
+# trime.custom.yaml  
+patch:  
+  "preset_color_schemes/xxx":  #配色方案ID
+    name: xxx极简          #配色名称
+    back_color: 0xeef1e7  #背景
+    text_color: 0x000000  #文字
+```  
+这就是一个完整可用的配色方案。  
+效果是这样：  
+  <img src="http://imgsrc.baidu.com/forum/pic/item/da8dfcc451da81cb2778ab745566d0160b2431cb.jpg" alt="极简配色" width="600" height="572">  
+
+这样看上去还太简陋了，我们可以稍加修饰：  
+```yaml  
+# trime.custom.yaml  
+patch:  
+  "preset_color_schemes/xxx":  #配色方案ID
+    name: xxx极简          #配色名称
+    back_color: 0xeef1e7  #背景
+    text_color: 0x000000  #文字
+    key_back_color: 0xdeedb1   #按键背景
+    hilited_candidate_back_color: 0xd4ed89  #候选高亮背景
+```  
+改进效果图：  
+  <img src="http://imgsrc.baidu.com/forum/pic/item/a3dca694a4c27d1ec5b8137d1cd5ad6edfc438cb.jpg" alt="改进效果" width="600" height="572">  
+
+还可以继续改进，根据需要逐渐增加颜色细节，就不至于被过多的参数弄得眼花缭乱。  
+
+##### 常见的问题：  
+  - 为什么按上面这样打完补丁，颜色没变化？  
+    - 请从配色菜单中选取刚才添加的配色方案「xxx极简」。 
+    - 如果`patch`的格式错误，有可能会使补丁失效。（特别要注意patch中的空格）  
+  - 为什么选择了自己做的配色方案后，同文输入法就崩溃了？    
+    - 配色方案不能没有`back_color`和`name`。  
+
+
+----------2017年9月3日 更新到这里 ---------------------
+
+## 四、`android_keys`   
+这一部分列出了所有已知的按键以及各种可用的条件、功能。目前的主要作用是供我们查阅，在后面定义`preset_keys`和`preset_keyboards`时会用到这些。**不需要对此做修改。**  
+### 参数含义：  
+`name`: 罗列了已知按键的名称，每个名称都代表一种按键功能。  
+  
+`when`: 按键功能的各种触发条件  
+  - `ascii`: 西文标签（处于英文状态时）  
+  - `paging`: 翻页标签（翻页时）  
+  - `has_menu`: 菜单标签（出现候选项时——非空码时）  
+  - `composing`: 输入状态标签（处于输入过程中）  
+  - #`always`: 始终  
+  - #`hover`: 滑过  
+  - `click`: 单按  
+  - `long_click`: 长按  
+  - #`double_click`: 双按  
   - `swipe_left`: 左滑  
   - `swipe_right`: 右滑  
   - `swipe_up`: 上滑  
   - `swipe_down`: 下滑  
-  ⚠️標註#的暫未實現
+  ⚠️标注#的暂未实现
 
-`property`: 各種屬性  
-  - `width`: 寬度  
+`property`: 各种属性  
+  - `width`: 宽度  
   - `height`: 高度  
-  - `gap`: 間隔  
-  - `preview`: 按鍵提示  
+  - `gap`: 间隔  
+  - `preview`: 按键提示  
   - `hint`: 提示  
-  - `label`: 按鍵標籤  
-  - `text`: 文字 （輸出文本）
-  - `states`: 狀態標籤  
-  - `repeatable`: 連續按鍵 （長按重複）
-  - `functional`: 功能鍵
+  - `label`: 按键标签  
+  - `text`: 文本 （输出文本）
+  - `states`: 状态标签  
+  - `repeatable`: 连续按键 （长按重复）
+  - `functional`: 功能键
   
-`action`: 執行的動作  
-  - `command`: 執行命令（輸出時間等）  
-  - `option`: 命令參數  
-  - `select`: 選擇（鍵盤佈局）  
-  - `toggle`: 切換狀態  
-  - `send`: 發送按鍵  
+`action`: 执行的动作  
+  - `command`: 执行命令（输出时间等）  
+  - `option`: 命令参数  
+  - `select`: 选择（键盘布局）  
+  - `toggle`: 切换状态  
+  - `send`: 发送按键  
   
-⚠️示例在後面兩節  
+⚠️示例在后面两节  
 
 ## 五、`preset_keys`  
-按鍵預定義。  
-  - 主要是對`android_keys/name`裡面的按鍵做細節設定。  
-  - 也可以在這裡定義全新的按鍵。  
+按键预定义。  
+  - 主要是对`android_keys/name`里面的按键做细节设置。  
+  - 也可以在这里定义全新的按键。  
 
-⚠️默認`trime.yaml`的`preset_keys`裡面預置了很多有用的按鍵（比如語音輸入`VOICE_ASSIST`），在定製鍵盤佈局時需要到這裡查閱。這些功能一目瞭然，此處不再贅述。（有少數功能還在完善中，暫時不能使用）
+⚠️默认`trime.yaml`的`preset_keys`里面预置了很多有用的按键（比如语音输入`VOICE_ASSIST`），在定制键盘布局时需要到这里查阅。这些功能一目了然，此处不再赘述。（有少数功能还在完善中，暂时不能使用）
 
-#### 示例：更改按鍵標籤  
-以回車鍵為例。在trime.yaml中，回車鍵默認是這樣定義的：  
+#### 示例：更改按键标签  
+以回车键为例。在trime.yaml中，回车键默认是这样定义的：  
 ```yaml
   Return: {label: Enter, send: Return}  
 ```
-根據yaml格式的規則，也可以這麼寫：  
+根据yaml格式的规则，也可以这么写：  
 ```yaml
   Return: 
     label: Enter
     send: Return
 ```
-（這兩種寫法是等效的。在回廠時，`trime.yaml`會還原成第一種寫法，而在部署後，會自動變為第二種寫法。）  
+（这两种写法是等效的。在回厂时，`trime.yaml`会还原成第一种写法，而在部署后，会自动变为第二种写法。）  
 
-由`label: Enter`可知：回車鍵默認顯示的標籤是`Enter`。
-如果要把回車鍵顯示成`回車`，打個補丁：  
+由`label: Enter`可知：回车键默认显示的标签是`Enter`。
+如果要把回车键显示成`回车`，打个补丁：  
 ```yaml
 # trime.custom.yaml
 patch:
   "preset_keys/Return":
-    label: "回車"
+    label: "回车"
     send: Return
 ```
-這樣就行了。  
+这样就行了。  
 
-#### 示例：更改空格鍵的按鍵提示  
-如果輸入方案的名字很長，空格鍵的按鍵提示也會非常長。可以通過定義空格鍵的屬性來解決這個問題。  
-`preview`屬性就是用來單獨設定按鍵提示的。  
+#### 示例：更改空格键的按键提示  
+如果输入方案的名字很长，空格键的按键提示也会非常长。可以通过定义空格键的属性来解决这个问题。  
+`preview`属性就是用来单独设置按键提示的。  
 
-對於一般的按鍵：  
-  - 如果沒有設定`preview`，那麼trime會以按鍵的標籤`label`來做按鍵提示。  
-  - 如果也沒有設定`label`，那麼會以按鍵所執行的命令及其相關的狀態來做按鍵提示。（對於空格鍵來說，會使用輸入方案的名字）。  
+对于一般的按键：  
+  - 如果没有设置`preview`，那么trime会以按键的标签`label`来做按键提示。  
+  - 如果也没有设置`label`，那么会以按键所执行的命令及其相关的状态来做按键提示。（对于空格键来说，会使用输入方案的名字）。  
 
-默認的空格鍵是這樣：  
+默认的空格键是这样：  
 ```yaml
   space: {repeatable: true, functional: false, send: space}
 ```
-等效的寫法：  
+等效的写法：  
 ```yaml
   space:
     repeatable: true
     functional: false
     send: space
 ```
-可以看到，沒有`preview`，也沒有`label`，我們只需要給它添加`preview`屬性就可以了。  
-打補丁：  
+可以看到，没有`preview`，也没有`label`，我们只需要给它添加`preview`属性就可以了。  
+打补丁：  
 ```yaml
 # trime.custom.yaml
 patch:
   "preset_keys/space":
     repeatable: true
     functional: false
-    preview: " "  #把空格鍵的按鍵提示設為空格
+    preview: " "  #把空格键的按键提示设为空格
     send: space
 ```
 
-#### 示例：一鍵輸出「日期+時間」  
+#### 示例：一键输出「日期+时间」  
   
-在`preset_keys`中已經預定義了兩個按鍵，`Data`用來輸出日期，`Time`用來輸出時間，這是兩個分開的功能，默認是這樣寫：  
+在`preset_keys`中已经预定义了两个按键，`Data`用来输出日期，`Time`用来输出时间，这是两个分开的功能，默认是这样写：  
 ```yaml
   Date: {label`: 日期, send`: function, command`: date, option`: "yyyy-MM-dd"}  
-  Time: {label`: 時間, send`: function, command`: date, option`: "HH:mm:ss"}  
+  Time: {label`: 时间, send`: function, command`: date, option`: "HH:mm:ss"}  
 ```
-同樣，可以等效地寫成這樣：  
+同样，可以等效地写成这样：  
 ```yaml
   Date:
     command: date
@@ -409,12 +413,12 @@ patch:
     send: function
   Time: 
     command: date
-    label: "時間"
+    label: "时间"
     option: "HH:mm:ss"
     send: function
 ```
-兩個按鍵怎麼能一鍵輸出呢？  
-我們新建一個這樣的按鍵：  
+两个按键怎么能一键输出呢？  
+我们新建一个这样的按键：  
 ```yaml
   date_time:
     command: date
@@ -422,47 +426,47 @@ patch:
     option: "yyyy-MM-dd  HH:mm:ss"
     send: function
 ```
-這個按鍵的名稱是`date_time`，在鍵盤上顯示的標籤是`time`，它執行的是`command: date`命令，命令的參數是`option: "yyyy-MM-dd  HH:mm:ss"`。（我們通過`option`參數一次性輸出日期和時間）  
+这个按键的名称是`date_time`，在键盘上显示的标签是`time`，它执行的是`command: date`命令，命令的参数是`option: "yyyy-MM-dd  HH:mm:ss"`。（我们通过`option`参数一次性输出日期和时间）  
 
-我們把新建的按鍵放到鍵盤中試試行不行。    
-以標準的朙月拼音為例，完整的補丁內容：  
+我们把新建的按键放到键盘中试试行不行。    
+以标准的朙月拼音为例，完整的补丁内容：  
 ```yaml
 # trime.custom.yaml
 patch:
-# 新增`date_time`鍵
+# 新增`date_time`键
   "preset_keys/date_time":
     command: date
     label: time
     option: "yyyy-MM-dd  HH:mm:ss"
     send: function
-# 把`data_time`鍵放到預置26鍵鍵盤中（朙月拼音默認使用該鍵盤）
+# 把`data_time`键放到预置26键键盘中（朙月拼音默认使用该键盘）
   "preset_keyboards/qwerty":
     ascii_mode: 0
     author: "osfans <waxaca@163.com>"
     height: 55
     keys: [{click: q, long_click: "!", swipe_up: 1}, {click: w, long_click: "@", swipe_up: 2}, {click: e, long_click: "#", swipe_up: 3}, {click: r, long_click: "$", swipe_up: 4}, {click: t, long_click: "%", swipe_up: 5}, {click: y, long_click: "^", swipe_up: 6}, {click: u, long_click: "&", swipe_up: 7}, {click: i, long_click: "*", swipe_up: 8}, {click: o, long_click: "(", swipe_up: 9}, {click: p, long_click: ")", swipe_up: 0}, {width: 5}, {click: a, long_click: select_all, swipe_down: Down, swipe_left: Left, swipe_right: Right, swipe_up: Up}, {click: s, long_click: "~", swipe_down: Page_Down, swipe_left: Home, swipe_right: End, swipe_up: Page_Up}, {click: d, long_click: "-", swipe_down: _}, {click: f, long_click: "+", swipe_down: "="}, {click: g, long_click: "\\", swipe_down: "|"}, {click: h, long_click: "[]", swipe_left: "[", swipe_right: "]"}, {click: j, long_click: "{}", swipe_left: "{", swipe_right: "}"}, {click: k, long_click: ":"}, {click: l, long_click: ";"}, {width: 5}, {click: Shift_L, composing: "'", send_bindings: true, width: 15}, {click: z, long_click: "`"}, {click: x, long_click: cut}, {click: c, long_click: copy}, {click: v, long_click: paste}, {click: b, long_click: date_time, swipe_up: Date}, {click: n, long_click: "\""}, {click: m, long_click: "'"}, {click: BackSpace, width: 15}, {click: Mode_switch, long_click: Menu, width: 15}, {click: Keyboard_symbols, long_click: Keyboard_number}, {click: ",", long_click: "<", paging: Page_Up}, {click: space, width: 30}, {click: ., has_menu: Page_Down, long_click: ">"}, {click: "/", long_click: "?"}, {click: Return, long_click: CommitComment, width: 15}]
-    name: "預設26鍵"
+    name: "缺省26键"
     width: 10
 ```
-在補丁中，我們添加了`data_time`功能鍵，又讓`b`鍵`{click: b, long_click: date_time, swipe_up: Date}`在長按時調用我們新建的功能鍵。  
-重新部署後，`b`鍵的長按標籤由原來的`時間`變成了`time`，說明改動已經生效。這時長按`b`鍵，就可以一鍵輸出`日期+時間`了，大功告成。    
+在补丁中，我们添加了`data_time`功能键，又让`b`键`{click: b, long_click: date_time, swipe_up: Date}`在长按时调用我们新建的功能键。  
+重新部署后，`b`键的长按标签由原来的`时间`变成了`time`，说明改动已经生效。这时长按`b`键，就可以一键输出`日期+时间`了，大功告成。    
 
-⚠️還有更簡單的做法是直接把`Time`的`option:`改為`"yyyy-MM-dd  HH:mm:ss"`。上面的做法雖然慢了點，但可以從中瞭解按鍵功能的新建與調用全過程。掌握這個方法，在後面切換新建附屬鍵盤的時候還會用到。  
+⚠️还有更简单的做法是直接把`Time`的`option:`改为`"yyyy-MM-dd  HH:mm:ss"`。上面的做法虽然慢了点，但可以从中了解按键功能的新建与调用全过程。掌握这个方法，在后面切换新建附属键盘的时候还会用到。  
 
 
-#### 示例：讓按鍵帶上功能鍵底色    
-當按鍵的`functional`屬性爲`true`時，就會顯示出功能鍵特有的底色（比如回車鍵和退格鍵）。  
-假設要讓空格鍵也變爲功能鍵的底色，這樣就可以：  
+#### 示例：让按键带上功能键底色    
+当按键的`functional`属性为`true`时，就会显示出功能键特有的底色（比如回车键和退格键）。  
+假设要让空格键也变为功能键的底色，这样就可以：  
 ```yaml
 # trime.custom.yaml
 patch:
   "preset_keys/space":
-    repeatable: true  #長按重複
-    functional: true  #使用功能鍵底色
+    repeatable: true  #长按重复
+    functional: true  #使用功能键底色
     send: space
 ```
 
-如果要讓整排數字鍵都變為功能鍵的底色呢？可以這樣：  
+如果要让整排数字键都变为功能键的底色呢？可以这样：  
 ```yaml
 # trime.custom.yaml
 patch:
@@ -472,132 +476,132 @@ patch:
   "preset_keys/2":
     fuctional: true
     send: 2
-    #依此類推……，把34567890也這麼定義
+    #依此类推……，把34567890也这么定义
     
 ```  
-有一種情況要特別注意，在定義標點符號鍵時，`send`最好使用標點對應的英文名字（若直接使用標點符號可能會出錯）。  
-比如逗號和句號可以這樣改：  
+有一种情况要特别注意，在定义标点符号键时，`send`最好使用标点对应的英文名字（若直接使用标点符号可能会出错）。  
+比如逗号和句号可以这样改：  
 ```yaml
 # trime.custom.yaml
 patch:
   "preset_keys/,":
     functional: true
     label: ","
-    send: comma  #逗號
+    send: comma  #逗号
   "preset_keys/.":
     functional: true
     label: "."
-    send: period  #句號
+    send: period  #句号
 ```
-⚠️各種符號的英文名字，可以在[`schema.yaml`詳解](https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#七其它)的細項配置第七節中查到。  
+⚠️各种符号的英文名字，可以在[`schema.yaml`详解](https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#七其它)的细项配置第七节中查到。  
 
 ## 六、`preset_keyboards`  
-預置的鍵盤佈局。
-### 參數含義：  
-`default`   （標明按鍵佈局身份的唯一ID，不可重複）  
-  - `name`:   #佈局名稱  
+预置的键盘布局。
+### 参数含义：  
+`default`   （标明按键布局身份的唯一ID，不可重复）  
+  - `name`:   #布局名称  
   - `author`:    #作者  
-  - `ascii_mode`:   #鍵盤的默認狀態（`0`：中文；`1`英文）  
-  - `width`:   #按鍵默認寬度（這裏指的是本佈局的默認寬度，可以在按鍵裡面單獨定義某個按鍵的寬度）  
+  - `ascii_mode`:   #键盘的默认状态（`0`：中文；`1`英文）  
+  - `width`:   #按键默认宽度（这里指的是本布局的默认宽度，可以在按键里面单独定义某个按键的宽度）  
   - `height`:   #每行的高度  
-  - `keys`:   #按鍵排列順序  
-    ***每對{}括號代表一個按鍵，按從左到右、從上到下的順序排列。每行的寬度排滿`100`或雖然不足`100`但無法再容納一個按鍵時，轉到下一行繼續排列。**  
+  - `keys`:   #按键排列顺序  
+    ***每对{}括号代表一个按键，按从左到右、从上到下的顺序排列。每行的宽度排满`100`或虽然不足`100`但无法再容纳一个按键时，转到下一行继续排列。**  
 
-### 佈局调用：  
-`trime.yaml`已經內置了很多種鍵盤佈局，一般常用的輸入方案都可以自動匹配到合適的預置鍵盤。  
-⚠️`"style/keyboards"`中默認設置了`.default`，就是用來自動匹配鍵盤佈局的。  
+### 布局调用：  
+`trime.yaml`已经内置了很多种键盘布局，一般常用的输入方案都可以自动匹配到合适的预置键盘。  
+⚠️`"style/keyboards"`中默认设置了`.default`，就是用来自动匹配键盘布局的。  
 
-自動匹配的過程是這樣的：  
-  - 如果輸入方案的`schema_id`可以找到對應的佈局`ID`，則直接使用這個佈局  
-    比如倉頡五代的`schema_id`是`cangjie5`，在`trime.yaml`中剛好有`ID`爲`cangjie5`的鍵盤佈局，那就直接使用它。  
-  - 如果匹配不了`ID`，那根據輸入方案的`speller/alphabet`所用的字符，匹配最合適的佈局方案  
-    比如朙月拼音的`speller/alphabet`是`zyxwvutsrqponmlkjihgfedcba`，恰好使用了26個英文字母。那就自動套用`預設26鍵`鍵盤。  
-  - 如果`ID`和`speller/alphabet`都匹配不到，就用默認的`預設26鍵`鍵盤。  
+自动匹配的过程是这样的：  
+  - 如果输入方案的`schema_id`可以找到对应的布局`ID`，则直接使用这个布局  
+    比如仓颉五代的`schema_id`是`cangjie5`，在`trime.yaml`中刚好有`ID`为`cangjie5`的键盘布局，那就直接使用它。  
+  - 如果匹配不了`ID`，那根据输入方案的`speller/alphabet`所用的字符，匹配最合适的布局方案  
+    比如朙月拼音的`speller/alphabet`是`zyxwvutsrqponmlkjihgfedcba`，恰好使用了26个英文本母。那就自动套用`缺省26键`键盘。  
+  - 如果`ID`和`speller/alphabet`都匹配不到，就用默认的`缺省26键`键盘。  
 
-如果自動匹配的佈局不理想，還可以手動設定。如下面的示例。
-#### 示例：指定朙月拼音使用36鍵鍵盤佈局  
-36鍵鍵盤比26鍵的多了一排數字鍵，可以快捷輸入數字。  
-上補丁：  
+如果自动匹配的布局不理想，还可以手动设置。如下面的示例。
+#### 示例：指定朙月拼音使用36键键盘布局  
+36键键盘比26键的多了一排数字键，可以快捷输入数字。  
+上补丁：  
 ```yaml
 # trime.custom.yaml
 patch:
-  "preset_keyboards/luna_pinyin/import_preset": qwerty0   #`預設36鍵`佈局的`ID`是`qwerty0`
+  "preset_keyboards/luna_pinyin/import_preset": qwerty0   #`缺省36键`布局的`ID`是`qwerty0`
 ```
 如是即可。  
 
-再看看，重新*部署*後，補丁融入`trime.yaml`之中，就被自動變為這種格式：  
+再看看，重新*部署*后，补丁融入`trime.yaml`之中，就被自动变为这种格式：  
 ```yaml
   luna_pinyin:
     import_preset: qwerty0
 ```
-可以把這理解成：新建了一個`ID`是`luna_pinyin`的佈局，這個佈局引用了`qwerty0`的全部設定。  
-這兩種是等效的寫法。  
+可以把这理解成：新建了一个`ID`是`luna_pinyin`的布局，这个布局引用了`qwerty0`的全部设置。  
+这两种是等效的写法。  
 
-⚠️如果這裡指定的鍵盤出錯了，就會自動調用`default`鍵盤。  
+⚠️如果这里指定的键盘出错了，就会自动调用`default`键盘。  
 
-### 佈局调整：  
-鍵盤佈局就像積木一樣，是由各種功能組合&排列而成。  
+### 布局调整：  
+键盘布局就像积木一样，是由各种功能组合&排列而成。  
 
-先來看看按鍵是怎麼由一個個功能組合而成的：  
+先来看看按键是怎么由一个个功能组合而成的：  
 
-|No.|按鍵|功能|
+|No.|按键|功能|
 |:---:|:---:|---|
-|1|`{click: g}`|單擊時輸出`g`，沒有其它功能。|
-|2|`{width: 5}`|這是一個空白鍵，佔用一定的寬度，沒有實際功能，只用於隔開相鄰的按鍵，形成特殊的效果。|
-|3|`{click: space, width: 28}`|單擊輸出空格，按鍵加寬（到`28`）。|
-|4|`{click: h, long_click: "'"}`|單擊輸出`h`，長按輸出`‘`撇號。|
-|5|`{click: e, label: '水', long_click: '+'}`|單擊輸出`e`，在中文狀態時按鍵標籤是`水`，英文時標籤恢復成`e`，長按輸出`+`。用於倉頡鍵盤|
-|6|`{click: v, long_click: ~, swipe_left: Date, swipe_right: Time}`|單擊輸出`v`，長按輸出`~`，左划輸出日期，右划輸出時間 。|
-|7|`{click: Shift_L, composing: "'", send_bindings: true, width: 15}`|平時單擊輸出左上檔鍵，在打字過程中變為分詞符號`’`。按鍵加寬到`15`|
-|8|`{click: '.', long_click: '>', has_menu: Page_Down}`|平時單擊輸出句點`.`，長按輸出`>`，打字出現候選項時，變為`向下翻頁鍵`。|
-|9|`{click: ',', long_click: '<', paging: Page_Up}`|平時輸出`,`，長按輸出`<`，翻頁時變為`向上翻頁鍵`。|
-|10|`{click: 0, long_click: ")", has_menu: DeleteCandidate, send_bindings: false}`|單擊輸出`0`，長按輸出`)`，打字出現候選時變為`刪詞鍵`。⚠️`send_bindings` （`true`：由前端處理按鍵；`false`：由librime內核處理按鍵，使key_binder生效。一般不需要這個選項，只在有特殊需求時使用）|
-|11|`{click: "ㅎ" , ascii: g}`|單擊時輸出符號“ㅎ”，在英文狀態下輸出`g`|
+|1|`{click: g}`|单击时输出`g`，没有其它功能。|
+|2|`{width: 5}`|这是一个空白键，占用一定的宽度，没有实际功能，只用于隔开相邻的按键，形成特殊的效果。|
+|3|`{click: space, width: 28}`|单击输出空格，按键加宽（到`28`）。|
+|4|`{click: h, long_click: "'"}`|单击输出`h`，长按输出`‘`撇号。|
+|5|`{click: e, label: '水', long_click: '+'}`|单击输出`e`，在中文状态时按键标签是`水`，英文时标签恢复成`e`，长按输出`+`。用于仓颉键盘|
+|6|`{click: v, long_click: ~, swipe_left: Date, swipe_right: Time}`|单击输出`v`，长按输出`~`，左划输出日期，右划输出时间 。|
+|7|`{click: Shift_L, composing: "'", send_bindings: true, width: 15}`|平时单击输出左上档键，在打字过程中变为分词符号`’`。按键加宽到`15`|
+|8|`{click: '.', long_click: '>', has_menu: Page_Down}`|平时单击输出句点`.`，长按输出`>`，打字出现候选项时，变为`向下翻页键`。|
+|9|`{click: ',', long_click: '<', paging: Page_Up}`|平时输出`,`，长按输出`<`，翻页时变为`向上翻页键`。|
+|10|`{click: 0, long_click: ")", has_menu: DeleteCandidate, send_bindings: false}`|单击输出`0`，长按输出`)`，打字出现候选时变为`删词键`。⚠️`send_bindings` （`true`：由前端处理按键；`false`：由librime内核处理按键，使key_binder生效。一般不需要这个选项，只在有特殊需求时使用）|
+|11|`{click: "ㅎ" , ascii: g}`|单击时输出符号“ㅎ”，在英文状态下输出`g`|
 ||　　　　　　　　　　　　　　　　　　　　　　||
 
-我們在`android_keys`和`preset_keys`中提及的觸發條件和按鍵，都可以按這種格式{when: name, when: name, when: name, ……}組合起來，還可以加上一部分的`property`（比如`width`和`label`）。基本上就是這樣來做組合了。  
+我们在`android_keys`和`preset_keys`中提及的触发条件和按键，都可以按这种格式{when: name, when: name, when: name, ……}组合起来，还可以加上一部分的`property`（比如`width`和`label`）。基本上就是这样来做组合了。  
 
-⚠️如果指定的`name`在`android_keys`和`preset_keys`中都找不到，那就以文本的形式直接輸出（比如`{click: 你好}`，單擊該鍵時，就直接輸出「你好」）。在製作特殊符號鍵盤時，可能需要這種效果。  
+⚠️如果指定的`name`在`android_keys`和`preset_keys`中都找不到，那就以文本的形式直接输出（比如`{click: 你好}`，单击该键时，就直接输出「你好」）。在制作特殊符号键盘时，可能需要这种效果。  
 
-按鍵造好了，再按一定的順序排列起來就成了佈局。  
+按键造好了，再按一定的顺序排列起来就成了布局。  
 
-#### 示例：給鍵盤添加刪詞功能  
-對於使用`script_translator`的拼音類輸入方案，如果在打錯詞後，馬上按退格鍵刪除已經上屏的錯詞，可以使錯詞不被記錄到用戶詞典中。但是如果隔的時間太長，或者使用的是`table_translator`形碼方案，那就沒辦法這樣刪詞了。這時候就需要定製鍵盤來輔助我們進行刪詞。  
+#### 示例：给键盘添加删词功能  
+对于使用`script_translator`的拼音类输入方案，如果在打错词后，马上按退格键删除已经上屏的错词，可以使错词不被记录到用户词典中。但是如果隔的时间太长，或者使用的是`table_translator`形码方案，那就没办法这样删词了。这时候就需要定制键盘来辅助我们进行删词。  
 
-以朙月拼音為例，先看示意圖：  
-<img src="http://imgsrc.baidu.com/forum/pic/item/24a0daf2b2119313910f6c0d62380cd790238d26.jpg" alt="添加刪除功能" width="620" height="585">  
+以朙月拼音为例，先看示意图：  
+<img src="http://imgsrc.baidu.com/forum/pic/item/24a0daf2b2119313910f6c0d62380cd790238d26.jpg" alt="添加删除功能" width="620" height="585">  
 
-具體做法請看補丁文件。（只要能在補丁中找出圖上的代碼，基本就能理解了）  
+具体做法请看补丁文档。（只要能在补丁中找出图上的代码，基本就能理解了）  
 ```yaml
 # trime.custom.yaml
 patch:
-# 1、讓朙月拼音使用36鍵鍵盤佈局
+# 1、让朙月拼音使用36键键盘布局
   "preset_keyboards/luna_pinyin/import_preset": qwerty0  
-# 2、給36鍵鍵盤佈局添加刪詞功能
+# 2、给36键键盘布局添加删词功能
   "preset_keyboards/qwerty0":
     ascii_mode: 0
     author: "osfans <waxaca@163.com>"
     height: 44
     keys: [{click: 1, long_click: "!"}, {click: 2, long_click: "@"}, {click: 3, long_click: "#"}, {click: 4, long_click: "$"}, {click: 5, long_click: "%"}, {click: 6, long_click: "^"}, {click: 7, long_click: "&"}, {click: 8, long_click: "*", has_menu: Left}, {click: 9, long_click: "(", has_menu: Right}, {click: 0, long_click: ")", has_menu: DeleteCandidate}, {click: q, long_click: _}, {click: w, long_click: "-"}, {click: e, long_click: "+"}, {click: r, long_click: "="}, {click: t, long_click: "|"}, {click: y, long_click: "\\"}, {click: u, long_click: "["}, {click: i, long_click: "]"}, {click: o, long_click: "{"}, {click: p, long_click: "}"}, {width: 5}, {click: a, long_click: select_all}, {click: s, long_click: Home}, {click: d, long_click: End}, {click: f, long_click: Page_Up}, {click: g, long_click: Page_Down}, {click: h, long_click: Left}, {click: j, long_click: Down}, {click: k, long_click: ":"}, {click: l, long_click: ";"}, {width: 5}, {click: Shift_L, composing: "'", send_bindings: true, width: 15}, {click: z, long_click: "`"}, {click: x, long_click: cut}, {click: c, long_click: copy}, {click: v, long_click: paste}, {click: b, long_click: "~"}, {click: n, long_click: "\""}, {click: m, long_click: "'"}, {click: BackSpace, width: 15}, {click: Mode_switch, long_click: Menu, width: 15}, {click: Keyboard_symbols, long_click: Keyboard_number}, {click: ",", long_click: "<", paging: Page_Up}, {click: space, width: 30}, {click: ., has_menu: Page_Down, long_click: ">"}, {click: "/", long_click: "?"}, {click: Return, long_click: CommitComment, width: 15}]
-    name: "預設36鍵"
+    name: "缺省36键"
     width: 10
 ```
-⚠️與PC版的Rime一樣，只能從用戶詞典中刪除詞組，若要刪除固態詞典中的詞組，請直接修改``dict.yaml``文件。  
+⚠️与PC版的Rime一样，只能从用户词典中删除词组，若要删除固态词典中的词组，请直接修改``dict.yaml``文档。  
 
-#### 示例：新建一個副鍵盤  
-步驟說明都寫在補丁裡面了。  
-⚠️雖然部署後yaml文件會重新整理格式，但我們在編寫補丁時可以按自己更容易理解的格式來寫。
+#### 示例：新建一个副键盘  
+步骤说明都写在补丁里面了。  
+⚠️虽然部署后yaml文档会刷新格式，但我们在编写补丁时可以按自己更容易理解的格式来写。
 ```yaml  
 # trime.custom.yaml
 patch:
-# 1、新建一個按鍵佈局xkey
-  "preset_keyboards/xkey":  #佈局ID
+# 1、新建一个按键布局xkey
+  "preset_keyboards/xkey":  #布局ID
     author: "xq"   #作者
-    name: "數字+操作鍵"  #方便自己辨識的名字
-    ascii_mode: 1 #默認進入英文狀態
+    name: "数字+操作键"  #方便自己辨识的名字
+    ascii_mode: 1 #默认进入英文状态
     height: 44   #每行高度
-    width: 11   #按鍵默認寬度（取所有按鍵中用得較多的寬度值，接下來就可以少寫一些width了）  
-    keys:   #按鍵排列
+    width: 11   #按键默认宽度（取所有按键中用得较多的宽度值，接下来就可以少写一些width了）  
+    keys:   #按键排列
       # 第一行
       - {click: "#", long_click: cut}
       - {click: "%", long_click: copy}
@@ -632,55 +636,55 @@ patch:
       - {click: BackSpace, width: 18}
       # 第五行
       - {click: Keyboard_default, long_click: Menu, width: 18}
-      - {click: "±", width: 14.9} #如果上下的按鍵沒有嚴格對齊，可以微調寬度
+      - {click: "±", width: 14.9} #如果上下的按键没有严格对齐，可以微调宽度
       - {click: "=", width: 13}
       - {click: space, width: 18}
       - {click: ., width: 18}
       - {click: Return, width: 18}
 
-# 2、要在主鍵盤中調用它，就得新建一個功能鍵，來開啟這個ID爲xkey的鍵盤
-  "preset_keys/Keyboard_xkey":   #按鍵ID
-    label: 123    #按鍵標籤
-    send: Eisu_toggle  #執行切換鍵盤命令
-    select: xkey   #選擇xkey鍵盤
+# 2、要在主键盘中调用它，就得新建一个功能键，来开启这个ID为xkey的键盘
+  "preset_keys/Keyboard_xkey":   #按键ID
+    label: 123    #按键标签
+    send: Eisu_toggle  #执行切换键盘命令
+    select: xkey   #选择xkey键盘
     
-# 3、把這個切換鍵盤的功能鍵放到主鍵盤中（以朙月拼音所用的預設26鍵鍵盤為例）
+# 3、把这个切换键盘的功能键放到主键盘中（以朙月拼音所用的缺省26键键盘为例）
   "preset_keyboards/qwerty":
-    name: "預設26鍵"
+    name: "缺省26键"
     ascii_mode: 0
     author: "osfans <waxaca@163.com>"
     height: 55
     width: 10
     keys: [{click: q, long_click: "!", swipe_up: 1}, {click: w, long_click: "@", swipe_up: 2}, {click: e, long_click: "#", swipe_up: 3}, {click: r, long_click: "$", swipe_up: 4}, {click: t, long_click: "%", swipe_up: 5}, {click: y, long_click: "^", swipe_up: 6}, {click: u, long_click: "&", swipe_up: 7}, {click: i, long_click: "*", swipe_up: 8}, {click: o, long_click: "(", swipe_up: 9}, {click: p, long_click: ")", swipe_up: 0}, {width: 5}, {click: a, long_click: select_all, swipe_down: Down, swipe_left: Left, swipe_right: Right, swipe_up: Up}, {click: s, long_click: "~", swipe_down: Page_Down, swipe_left: Home, swipe_right: End, swipe_up: Page_Up}, {click: d, long_click: "-", swipe_down: _}, {click: f, long_click: "+", swipe_down: "="}, {click: g, long_click: "\\", swipe_down: "|"}, {click: h, long_click: "[]", swipe_left: "[", swipe_right: "]"}, {click: j, long_click: "{}", swipe_left: "{", swipe_right: "}"}, {click: k, long_click: ":"}, {click: l, long_click: ";"}, {width: 5}, {click: Shift_L, composing: "'", send_bindings: true, width: 15}, {click: z, long_click: "`"}, {click: x, long_click: cut}, {click: c, long_click: copy}, {click: v, long_click: paste}, {click: b, long_click: Time, swipe_up: Date}, {click: n, long_click: "\""}, {click: m, long_click: "'"}, {click: BackSpace, width: 15}, {click: Mode_switch, long_click: Menu, width: 15}, {click: Keyboard_symbols, long_click: Keyboard_xkey}, {click: ",", long_click: "<", paging: Page_Up}, {click: space, width: 30}, {click: ., has_menu: Page_Down, long_click: ">"}, {click: "/", long_click: "?"}, {click: Return, long_click: CommitComment, width: 15}]
     
-# 我們通過長按符号鍵來開啟这个鍵盤。{click: Keyboard_symbols, long_click: Keyboard_xkey} 
+# 我们通过长按符号键来开启这个键盘。{click: Keyboard_symbols, long_click: Keyboard_xkey} 
 
-# 4、最後在style/keyboards中聲明一下我們要用到xkey這個鍵盤
+# 4、最后在style/keyboards中声明一下我们要用到xkey这个键盘
   "style/keyboards":
     - .default
     - default
     - number
     - symbols
-    - xkey  #style/keyboards不能只寫xkey一個，其它用到的鍵盤要照原樣抄過來，不然會出錯
+    - xkey  #style/keyboards不能只写xkey一个，其它用到的键盘要照原样抄过来，不然会出错
 ```
 
-副鍵盤就這樣做出來了。效果圖：  
-<img src="http://imgsrc.baidu.com/forum/pic/item/eb61f058ccbf6c8156cb2f46bb3eb13531fa4087.jpg" alt="添加附屬鍵盤" width="620" height="387">    
-⚠️如果是新建主鍵盤，則可以省略步驟2、3、4，因為trime可以根據鍵盤ID自動調用鍵盤。
+副键盘就这样做出来了。效果图：  
+<img src="http://imgsrc.baidu.com/forum/pic/item/eb61f058ccbf6c8156cb2f46bb3eb13531fa4087.jpg" alt="添加附属键盘" width="620" height="387">    
+⚠️如果是新建主键盘，则可以省略步骤2、3、4，因为trime可以根据键盘ID自动调用键盘。
 
-## 常見問題：補丁不生效？  
-有幾種可能，請逐項排查：  
-  - 沒有重新**部署**。  
-  - 在`trime.custom.yaml`文件中寫了多個`patch:`。請刪除多餘的`patch:`，不管打了多少個補丁，只需要在文件開頭寫一個`patch:`。
-  - 補丁格式錯誤，使修改無效。請檢查補丁文件中空格是否正確，是否誤用了\<tab>製表符，括號或引號是否配對，參數名稱的大小寫是否錯誤……。請務必理解必知必會中所說的內容。  
-  - 沒有打補丁，而是直接在`trime.yaml`中做更改。部署時，`trime.custom.yaml`會覆蓋`trime.yaml`中的相關內容。如果`trime.custom.yaml`中已經定義了某項參數，再在`trime.yaml`中更改這個參數是無效的。  
-  - 誤點了「回廠」菜單，使配置文件初始化了。⚠️回廠時請慎重操作，如果誤把自己修改過的配置文件初始化了，必須從頭開始配置。因此也建议平时定期备份配置文件。  
-  - 由於存在多個配色及佈局方案，請確認所修改的方案**ID**，不要改到其它方案去了。   
+## 常见问题：补丁不生效？  
+有几种可能，请逐项排查：  
+  - 没有重新**部署**。  
+  - 在`trime.custom.yaml`文档中写了多个`patch:`。请删除多余的`patch:`，不管打了多少个补丁，只需要在文档开头写一个`patch:`。
+  - 补丁格式错误，使修改无效。请检查补丁文档中空格是否正确，是否误用了\<tab>制表符，括号或引号是否配对，参数名称的大小写是否错误……。请务必理解必知必会中所说的内容。  
+  - 没有打补丁，而是直接在`trime.yaml`中做更改。部署时，`trime.custom.yaml`会覆盖`trime.yaml`中的相关内容。如果`trime.custom.yaml`中已经定义了某项参数，再在`trime.yaml`中更改这个参数是无效的。  
+  - 误点了「回厂」菜单，使配置文档初始化了。⚠️回厂时请慎重操作，如果误把自己修改过的配置文档初始化了，必须从头开始配置。因此也建议平时定期备份配置文档。  
+  - 由于存在多个配色及布局方案，请确认所修改的方案**ID**，不要改到其它方案去了。   
 
-再強調一下，哪怕是一個空格出錯了，也有可能會使一大片的補丁失效。對於初學者來說，修改補丁文件時要格外小心。  
-如果實在找不出問題所在，也可以複製這裡的示例補丁（這裡的補丁都已經驗證過了），先瞭解補丁是如何生效的，再回頭對比一下自己的補丁錯在哪裡了。  
+再强调一下，哪怕是一个空格出错了，也有可能会使一大片的补丁失效。对于初学者来说，修改补丁文档时要格外小心。  
+如果实在找不出问题所在，也可以复制这里的示例补丁（这里的补丁都已经验证过了），先了解补丁是如何生效的，再回头对比一下自己的补丁错在哪里了。  
 
-最後，因為部署時會把`trime.custom.yaml`的內容合併到`trime.yaml`中，所以如果在調試的過程中刪除了`trime.custom.yaml`中的某項設置，為了確保`trime.yaml`中不會殘留錯誤信息，最好將`trime.yaml`回廠。  另外如果安裝了新版本的同文輸入法，也可以將`trime.yaml`回廠一次，這樣就不會錯過新功能了（如果您從頭到尾都是在`trime.yaml`中做修改，則無法享受到這種便利）。  
+最后，因为部署时会把`trime.custom.yaml`的内容合并到`trime.yaml`中，所以如果在调试的过程中删除了`trime.custom.yaml`中的某项设置，为了确保`trime.yaml`中不会残留错误信息，最好将`trime.yaml`回厂。  另外如果安装了新版本的同文输入法，也可以将`trime.yaml`回厂一次，这样就不会错过新功能了（如果您从头到尾都是在`trime.yaml`中做修改，则无法享受到这种便利）。  
 
 
-僅供參考，歡迎指正。  
+仅供参考，欢迎指正。  
