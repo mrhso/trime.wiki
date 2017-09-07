@@ -1,5 +1,5 @@
 # `trime.yaml`详解  
-（基于同文V3.01 20170830版修订，初稿更新至fallback_colors，欢迎纠错）  
+（基于同文V3.01 20170907版修订，欢迎纠错）  
 ## 必知必会  
 请先阅读[定制指南][0.0]和[trimer小知识][0.1]并了解：  
 - yaml的基本语法  
@@ -117,12 +117,15 @@ patch:
     ※ 为了提升打字手感，可将按键的实际触摸位置相对其显示位置上下偏移一点点（默认值`-10`，上偏为正，下偏为负，为`0`则不偏移）。  
   
 #### 示例：更改界面字体  
+
   ①在rime文件夹内新建fonts文件夹  
     ⚠️fonts文件夹建在共享文件夹与用户文件夹皆可（若共享文件夹存在fonts，则字体放在用户文件夹内无效）  
+    
   ②将字体文件复制到fonts文件夹  
     　本例用到了两个字体文件：  
       　　:page_facing_up: gunplay.ttf  
       　　:page_facing_up: 方正行楷简体.ttf  
+      
   ③配置字体参数:  
   
 ```yaml  
@@ -147,7 +150,9 @@ patch:
   <img src="http://imgsrc.baidu.com/forum/pic/item/db4c0fdda3cc7cd933b21c603e01213fba0e91cb.jpg" alt="更换字体效果图" width="512" height="488">  
 
 #### 示例：局部尺寸微调  
+
   `style`里的尺寸是全局生效的。实际上我们也可以对某些局部的尺寸做微调。  
+  
   可以在键盘布局里微调的尺寸：  
   • `horizontal_gap`: 键水平间距  
   • `vertical_gap`: 键盘行距  
@@ -159,6 +164,7 @@ patch:
   • `round_corner`: 按键圆角（对单个按键生效）  
 
   例1：调整预设26键键盘布局的水平间距和圆角  
+  
 ```yaml  
 # trime.custom.yaml  
 patch:
@@ -168,6 +174,7 @@ patch:
 ```
 
   例2：单独修改预设26键键盘布局中的空格键  
+  
 ```yaml
 # trime.custom.yaml  
 patch:
@@ -178,6 +185,7 @@ patch:
   `{click: space, key_text_size: 12, round_corner: 32, width: 30}`  
 
 ### 4.悬浮窗口  
+
   - `layout`: 悬浮窗口设置  
     - `position`: 悬浮窗位置
       - `left`|`right`|`left_up`|`right_up` 这几种都可以让悬浮窗口动态跟随光标（需要≥Android5.0）  
@@ -219,12 +227,13 @@ patch:
   
 ### 5. 其它  
 备用参数，暂无功能  
+
   - `background_dim_amount`  
   - `max_height`  
   - `min_height`  
 
 ## 二、`fallback_colors`  
-  后备颜色：配色方案中未定义的颜色，自动从这里推导。  
+后备颜色：配色方案中未定义的颜色，自动从这里推导。  
   
   `candidate_text_color`: `text_color`  
   `comment_text_color`: `candidate_text_color`  
@@ -259,7 +268,9 @@ patch:
   
 ## 三、`preset_color_schemes`  
 预置的配色方案  
+
 ### 颜色值  
+
 同文支持以下几种写法：  
   
   - `0xaarrggbb`  
@@ -272,6 +283,8 @@ patch:
   其中aa透明度，rr红，gg绿， bb蓝，都是十六进制数值，取值范围00~ff。  
   
 ### 配色方案  
+一个主题中可以有多个配色方案。  
+
   - `default`: 配色方案ID，不可重复（不支持中文ID，请使用英文字母和下划线）  
     - `name`: 配色方案名称  
     - `author`: 作者信息  
@@ -321,6 +334,7 @@ patch:
 
   
 #### 示例：制作一个配色方案  
+
   有了`fallback_colors`，最少只需要`back_color`和`text_color`就可以做出一个配色方案。  
   
 ```yaml  
@@ -331,6 +345,7 @@ patch:
     back_color: 0xEEF1E7  #背景  
     text_color: 0x000000  #文字  
 ```  
+
 这是一个用色最少的配色方案。效果是这样：  
   <img src="https://user-images.githubusercontent.com/16501929/30100484-a77d63fc-92ae-11e7-87b9-42f546ba7f19.png" alt="简单配色" width="512" height="438">  
   
@@ -346,6 +361,7 @@ patch:
     key_back_color: 0xDEEDB1   #按键背景  
     hilited_candidate_back_color: 0xD4ED89  #候选高亮背景  
 ```  
+
 好像变得更难看了😜：  
   <img src="https://user-images.githubusercontent.com/16501929/30100628-17401176-92af-11e7-8a9b-1634647cd38f.png" alt="改进效果" width="512" height="436">  
   
@@ -371,6 +387,7 @@ patch:
 ⚠  图片不需要太大，上例用到的背景图只有32KB。  
 
 ##### 常见的问题：  
+
   - 为什么按上面这样打完补丁，颜色没变化？  
     - 请从配色菜单中选取刚才添加的配色方案「xxx极简」。  
     - 如果`patch`的格式错误，有可能会使补丁失效。（特别要注意patch中的空格）  
@@ -378,13 +395,13 @@ patch:
     - 请检查`back_color`、`text_color`和`name`。  
   
 #### 示例：局部颜色微调  
-  `preset_color_schemes`里的颜色是全局生效的。同文也提供了一些方法可以对某些局部的颜色做微调。  
+`preset_color_schemes`里的颜色是全局生效的。同文也提供了一些方法可以对某些局部的颜色做微调。  
   
   可以在键盘布局里微调的颜色：  
   • ☆`keyboard_back_color`: 键盘背景  
 
   可以在按键里微调的颜色：  
-  • ☆`key_back_color`: 按键背景（对功能键也生效，下同）  
+  • ☆`key_back_color`: 按键背景（对功能键也有效，下同）  
   • ☆`hilited_key_back_color`: 高亮按键背景（按下按键时）  
   • `key_text_color`: 按键文本（click）  
   • `hilited_key_text_color`: 高亮按键文本  
@@ -400,9 +417,11 @@ patch:
 patch:  
   "preset_keyboards/qwerty/keys/@36/key_back_color": 0xFFAE00 
 ```
-※ 上例中，我们把回车键的颜色值写死了，虽然颜色变得与众不同了，但是在切换到其它配色方案时，这个颜色也不会跟随方案改变，难免会显得有些不协调。 这时候就需要用到分组颜色标签了。  
+※ 上例中，我们给预设26键键盘的回车键分配了一个颜色值。这样的话，不管您切换到哪个配色方案，回车键的颜色都固定是`0xFFAE00`。  
+若您想更灵活地更改一个按键的颜色，就需要用到分组颜色标签。  
 
   例2：使用分组标签定义按键颜色  
+  
 先来看一个简单的例子：
 ```yaml
 # trime.custom.yaml  
@@ -410,10 +429,15 @@ patch:
   "preset_keyboards/qwerty/keys/@15/key_back_color": off_key_back_color
   "preset_keyboards/qwerty/keys/@15/hilited_key_back_color": hilited_off_key_back_color
 ```
-`off_key_back_color`和`hilited_off_key_back_color`是同文默认的功能键颜色标签。在这个补丁中，我们把`qwerty`键盘的`g`键设为了功能键的颜色。这样不管切到什么配色方案，`g`键的颜色总会跟功能键保持一致。  
-实际上我们还可以定义自己的颜色标签。  
+
+`off_key_back_color`和`hilited_off_key_back_color`是同文默认的功能键颜色标签。在这个补丁中，我们给`qwerty`键盘的`g`键添加了功能键的颜色标签。这样不管切换到什么配色方案，`g`键的颜色总会跟功能键保持一致。  
+
+除了使用默认的标签，我们还可以定义自己的颜色标签。  
+
   例3： 自定义分组标签  
+  
 现在我们要改变数字键盘的数字键颜色，以便快速地与普通按键作区分。  
+
 ```yaml
 # trime.custom.yaml  
 patch:  
@@ -464,28 +488,38 @@ patch:
 ```
 好了，看看效果：  
   <img src="https://user-images.githubusercontent.com/16501929/30117873-266633a0-92e7-11e7-9f3a-4de6d0e8bd8f.png" alt="数字键颜色分组" width="360" height="226">  
-
-  ※若配色方案中的`k_n_b`缺失，则数字键的背景色仍然沿用普通按键背景色。  
   
-  例4： 分组标签与`fallback_colors`配合  
-  细心的你可能会发现，例3中的数字键颜色，只是把普通按键的背景与高亮背景反过来而已。这时候如果用`fallback_colors`来定义，会更简单，而且可以在同一主题的其它配色中生效。  
+  ※自定义的分组标签可以在当前主题的所有配色方案中使用。只需要在相应的配色方案中给`k_n_b`和`h_k_n_b`设定颜色值即可。这样每个配色方案中的数字键都可以独立设置颜色，自由度更高。（若某个配色方案中的`k_n_b`省略不写，则数字键的背景色会默认使用普通按键背景色，不用担心会出错。）  
 
- #将这两句添加到例3的补丁中  
+分组标签的使用还可以更灵活。  
+
+  例4： 分组标签与`fallback_colors`配合  
+  
+  细心的你可能会发现，例3中的数字键颜色，只是把普通按键的背景与高亮背景翻转过来而已。像这样很有规律的对应关系，使用`fallback_colors`会更简单。  
+
+ #将这两句添加到例3的补丁中（在`fallback_colors`中建立自定义分组与普通按键的对应关系）  
 ```yaml
   "fallback_colors/k_n_b": hilited_key_back_color #使数字键的背景色=普通按键的高亮色
   "fallback_colors/h_k_n_b": key_back_color       #使数字键的高亮色=普通按键的背景色
 ```
- #再删掉配色方案中的这两句：
+ #再删掉配色方案中的这两句（配色方案中的`k_n_b`和`h_k_n_b`可有可无，若存在则优先使用）
 ```yaml
     k_n_b: 0x80D4ED89  #数字键背景色
     h_k_n_b: 0x60DEEDB1 #高亮数字键背景色
 ```
-这样就可以了。
+这样就进一步简化了配色方案。  
 
+咦，怎么感觉绕来绕去的，为什么不直接在键盘上写`{click: '1', key_back_color: hilited_key_back_color, hilited_key_back_color: key_back_color}`呢？其实这样写也可以，例2就是这样做的。  
+例4是综合了例2、例3的优点。在`fallback_colors`中建立对应关系，可以简化配色方案，另外还给配色方案单独控制数字键颜色预留了一个通道，可以实现更多的可能。  
+
+（若您的主题中只有一个配色方案，那基本上不需要这些复杂的方法）  
   
 ## 四、`android_keys`  
-这一部分列出了所有已知的按键以及各种可用的条件、功能。目前的主要作用是供我们查阅，在后面定义`preset_keys`和`preset_keyboards`时会用到这些。**一般情况下不需要更改这里**  
+
+这一部分列出了所有已知的按键以及各种可用的条件、功能。目前的主要作用是供我们查阅，在后面定义`preset_keys`和`preset_keyboards`时会用到这些。  
+
 ### 参数含义：  
+
 `name`: 罗列了已知按键的名称，每个名称都代表一种按键功能。  
   
 `when`: 按键功能的各种触发条件  
@@ -524,31 +558,39 @@ patch:
   - `select`: 选择（键盘布局）  
   - `toggle`: 切换状态  
   - `send`: 发送按键  
+
+`android_keys`极少需要改动，用户自定义的主题可以这样将它导入：  
+```yaml
+#xxx.trime.yaml
+android_keys:
+  __include: trime:/android_keys  #导入trime.yaml中的android_keys
   
-※️示例在后面两节  
+```
   
 ## 五、`preset_keys`  
 按键预定义。  
   - 主要是对`android_keys/name`里面的按键做细节设置。  
   - 也可以在这里定义全新的按键。  
   
-※️默认`trime.yaml`的`preset_keys`里面预置了很多有用的按键（比如语音输入`VOICE_ASSIST`），在定制键盘布局时需要到这里查阅。这些功能一目了然，此处不再赘述。（有少数功能还在完善中，暂时不能使用）  
+※️默认`trime.yaml`的`preset_keys`预置了很多功能键（比如语音输入、撤销&重做、切换键盘、运行程序、搜索字符串等等），在定制键盘布局时需要到这里查阅（回厂后的`trime.yaml`内有详细的注释，这里不再赘述）。  
+
+#### 示例：调整按键属性  
+
+  例1：更改回车键标签  
   
-#### 示例：更改按键标签  
-以回车键为例。在trime.yaml中，回车键默认是这样定义的：  
+在`trime.yaml`中，回车键默认是这样定义的：  
 ```yaml  
   Return: {label: Enter, send: Return}  
 ```  
-根据yaml格式的规则，也可以这么写：  
+展开来是这样：  
 ```yaml  
   Return:  
     label: Enter  
     send: Return  
 ```  
-（这两种写法是等效的。在回厂时，`trime.yaml`会还原成第一种写法，而在打过补丁后，会自动变为第二种写法。）  
-  
 由`label: Enter`可知：回车键默认显示的标签是`Enter`。  
-如果要把回车键显示成`回车`，打个补丁：  
+
+如果要把回车键显示成`回车`，可以这样：  
 ```yaml  
 # trime.custom.yaml  
 patch:  
@@ -556,123 +598,78 @@ patch:
     label: "回车"  
     send: Return  
 ```  
-这样就行了。  
   
-#### 示例：更改空格键的按键提示  
-如果输入方案的名字很长，空格键的按键提示也会非常长。可以通过定义空格键的属性来解决这个问题。  
-`preview`属性就是用来单独设置按键提示的。  
+  例2：更改空格键的按键气泡提示  
+  
+如果输入方案的名字很长，空格键的按键气泡也会非常长。可以通过定义空格键的`preview`属性来解决这个问题。  
   
 对于一般的按键：  
-  - 如果没有设置`preview`，那么trime会以按键的标签`label`来做按键提示。  
-  - 如果也没有设置`label`，那么会以按键所执行的命令及其相关的状态来做按键提示。（对于空格键来说，会使用输入方案的名字）。  
+  - 如果没有设置`preview`，那么同文会以按键的标签`label`来做按键气泡提示。  
+  - 如果也没有设置`label`，那么会以按键所执行的命令及其相关的状态来做气泡提示。（对于空格键来说，会使用输入方案的名字）。  
   
 默认的空格键是这样：  
 ```yaml  
   space: {repeatable: true, functional: false, send: space}  
 ```  
-等效的写法：  
-```yaml  
-  space:  
-    repeatable: true  
-    functional: false  
-    send: space  
-```  
-我们只需要给它添加`preview`属性就可以了。  
-打补丁：  
+我们给它添加一个`preview`属性  
 ```yaml  
 # trime.custom.yaml  
 patch:  
   "preset_keys/space":  
     repeatable: true  
     functional: false  
-    preview: " "  #把空格键的按键提示设为空格  
+    preview: " "  #把空格键的气泡提示设为空格  
     send: space  
 ```  
   
-#### 示例：一键输出「日期+时间」  
+  例3：一键输出「日期+时间」  
   
-在`preset_keys`中已经预定义了两个按键，`Data`用来输出日期，`Time`用来输出时间，这是两个分开的功能，默认是这样写：  
-```yaml  
-  Date: {label`: 日期, send`: function, command`: date, option`: "yyyy-MM-dd"}  
-  Time: {label`: 时间, send`: function, command`: date, option`: "HH:mm:ss"}  
-```  
-同样，可以等效地写成这样：  
-```yaml  
-  Date:  
-    command: date  
-    label: "日期"  
-    option: "yyyy-MM-dd"  
-    send: function  
-  Time:  
-    command: date  
-    label: "时间"  
-    option: "HH:mm:ss"  
-    send: function  
-```  
-两个按键怎么能一键输出呢？  
-我们新建一个这样的按键：  
-```yaml  
-  date_time:  
-    command: date  
-    label: time  
-    option: "yyyy-MM-dd  HH:mm:ss"  
-    send: function  
-```  
-这个按键的名称是`date_time`，在键盘上显示的标签是`time`，它执行的是`command: date`命令，命令的参数是`option: "yyyy-MM-dd  HH:mm:ss"`。（我们通过`option`参数一次性输出日期和时间）  
-  
-我们把新建的按键放到键盘中试试行不行。  
-以标准的朙月拼音为例，完整的补丁内容：  
+以预设26键键盘为例：  
+
 ```yaml  
 # trime.custom.yaml  
 patch:  
-# 新增`date_time`键  
+# 参考trime.yaml内置的date键，新建一个按键date_time  
   "preset_keys/date_time":  
     command: date  
     label: time  
-    option: "yyyy-MM-dd  HH:mm:ss"  
+    option: "yyyy-MM-dd  HH:mm:ss"  #通过`option`参数控制输出的日期和时间格式  
     send: function  
-# 把`data_time`键放到预置26键键盘中（朙月拼音默认使用该键盘）  
-  "preset_keyboards/qwerty":  
-    ascii_mode: 0  
-    author: "osfans <waxaca@163.com>"  
-    height: 55  
-    keys: [{click: q, long_click: "!", swipe_up: 1}, {click: w, long_click: "@", swipe_up: 2}, {click: e, long_click: "#", swipe_up: 3}, {click: r, long_click: "$", swipe_up: 4}, {click: t, long_click: "%", swipe_up: 5}, {click: y, long_click: "^", swipe_up: 6}, {click: u, long_click: "&", swipe_up: 7}, {click: i, long_click: "*", swipe_up: 8}, {click: o, long_click: "(", swipe_up: 9}, {click: p, long_click: ")", swipe_up: 0}, {width: 5}, {click: a, long_click: select_all, swipe_down: Down, swipe_left: Left, swipe_right: Right, swipe_up: Up}, {click: s, long_click: "~", swipe_down: Page_Down, swipe_left: Home, swipe_right: End, swipe_up: Page_Up}, {click: d, long_click: "-", swipe_down: _}, {click: f, long_click: "+", swipe_down: "="}, {click: g, long_click: "\\", swipe_down: "|"}, {click: h, long_click: "[]", swipe_left: "[", swipe_right: "]"}, {click: j, long_click: "{}", swipe_left: "{", swipe_right: "}"}, {click: k, long_click: ":"}, {click: l, long_click: ";"}, {width: 5}, {click: Shift_L, composing: "'", send_bindings: true, width: 15}, {click: z, long_click: "`"}, {click: x, long_click: cut}, {click: c, long_click: copy}, {click: v, long_click: paste}, {click: b, long_click: date_time, swipe_up: Date}, {click: n, long_click: "\""}, {click: m, long_click: "'"}, {click: BackSpace, width: 15}, {click: Mode_switch, long_click: Menu, width: 15}, {click: Keyboard_symbols, long_click: Keyboard_number}, {click: ",", long_click: "<", paging: Page_Up}, {click: space, width: 30}, {click: ., has_menu: Page_Down, long_click: ">"}, {click: "/", long_click: "?"}, {click: Return, long_click: CommitComment, width: 15}]  
-    name: "缺省26键"  
-    width: 10  
-```  
-在补丁中，我们添加了`data_time`功能键，又让`b`键`{click: b, long_click: date_time, swipe_up: Date}`在长按时调用我们新建的功能键。  
-重新部署后，`b`键的长按标签由原来的`时间`变成了`time`，说明改动已经生效。这时长按`b`键，就可以一键输出`日期+时间`了，大功告成。  
+    
+# 用data_time替换原预设26键键盘中的time
+  "preset_keyboards/qwerty/keys/@26/long_click": date_time  
   
-※️还有更简单的做法是直接把`Time`的`option:`改为`"yyyy-MM-dd  HH:mm:ss"`。上面的做法虽然慢了点，但可以从中了解按键功能的新建与调用全过程。掌握这个方法，在后面切换新建副键盘的时候还会用到。  
+```    
   
-  
-#### 示例：让按键带上功能键底色  
-当按键的`functional`属性为`true`时，就会显示出功能键特有的底色（比如回车键和退格键）。  
-假设要让空格键也变为功能键的底色，这样就可以：  
-```yaml  
-# trime.custom.yaml  
-patch:  
-  "preset_keys/space":  
-    repeatable: true  #长按重复  
-    functional: true  #使用功能键底色  
-    send: space  
-```  
-  
-如果要让整排数字键都变为功能键的底色呢？可以这样：  
-```yaml  
-# trime.custom.yaml  
-patch:  
-  "preset_keys/1":  
-    fuctional: true  
-    send: 1  
-  "preset_keys/2":  
-    fuctional: true  
-    send: 2  
-    #依此类推……，把34567890也这么定义  
-  
-```  
+  例4：关闭功能键属性  
 
-※️各种符号的英文名字，可以在[`schema.yaml`详解](https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#七其它)的细项配置第七节中查到。  
+在`preset_keys`里面定义的按键，默认会打开`functional`属性。这些按键在键盘上会显示出功能键特有的颜色（比如回车键和退格键）。  
+假设要让回车键也变为普通按键的颜色，可以关闭它的`functional`属性（关闭后只会改变功能键的颜色，其它功能不会有变化）  
+
+```yaml  
+# trime.custom.yaml  
+patch:  
+  "preset_keys/Return":  
+    functional: false  #不使用功能键底色  
+    label: Enter
+    send: Return
+```  
+  例5: 自定义组合键  
+  
+使用`text`可以实现一些比较复杂的操作  
+比如：
+```yaml
+    overwrite: {text: "{Control+a}{Control+v}", label: 覆盖}
+```
+这个组合键把全选和粘贴合并起来了。按下它就可以用剪贴板中的内容覆盖当前文档。  
+
+`text`的其它用例：
+  - `text: "{Escape}/fh"`：清空前面的输入码并输入`/fh` （配合symbols.yaml可以输入符号）  
+  - `text: "「」{Left}{Keyboard_default}"`：输出成对符号`「」`并把光标移到符号中间再返回主键盘  
+  - `text: "{Control+Left}"`：逐词移动。（单个组合键也可以直接用`send: Control+Left`，`text`可以看作是组合键的组合）  
+  - ...
+
+  可以自由发挥想象力，看看你造出来的组合键同文能不能支持。  
   
 ## 六、`preset_keyboards`  
 预置的键盘布局。  
@@ -683,18 +680,19 @@ patch:
   - `ascii_mode`:   键盘的默认状态（`0`：中文；`1`英文）  
   - `width`:   按键默认宽度（这里指的是本布局的默认宽度，可以在按键里面单独定义某个按键的宽度）  
   - `height`:   每行的高度（要想改变单独一行的高度，可以直接在那一行行首的按键里设`height`）  
-  - `key_hint_offset_x`: 助记符号x方向偏移量（也可以针对某个按键作偏移，下同）  
+  - `key_hint_offset_x`: 助记符号x方向偏移量  
   - `key_hint_offset_y`: 助记符号y方向偏移量  
   - `key_symbol_offset_x`: 长按符号x方向偏移量  
   - `key_symbol_offset_y`: 长按符号y方向偏移量  
   - `key_text_offset_x`: 按键文本x方向偏移量  
   - `key_text_offset_y`: 按键文本y方向偏移量  
+    ※以上这几个offset也可以直接写在按键中，仅对该按键生效。  
   - `keys`:   按键排列顺序  
-    **每对{}括号代表一个按键，按从左到右、从上到下的顺序排列。每行的宽度排满`100`或虽然不足`100`但无法再容纳一个按键时，转到下一行继续排列。**  
+    ※ 每对{}括号代表一个按键，按从左到右、从上到下的顺序排列。每行的宽度排满`100`或虽然不足`100`但无法再容纳一个按键时，转到下一行继续排列。  
   
 ### 布局调用：  
 `trime.yaml`已经内置了很多种键盘布局，一般常用的输入方案都可以自动匹配到合适的预置键盘。  
-※️`"style/keyboards"`中的`.default`，就是用来自动匹配键盘布局的。  
+※️`style/keyboards`中的`.default`，就是用来自动匹配键盘布局的。  
   
 自动匹配的过程是这样的：  
   - 如果输入方案的`schema_id`可以找到对应的键盘布局`ID`，则直接使用这个布局  
@@ -704,23 +702,23 @@ patch:
   - 如果`ID`和`speller/alphabet`都匹配不到，就用默认的`缺省26键`键盘。  
   
 如果自动匹配的布局不理想，还可以手动设置。如下面的示例。  
+
 #### 示例：指定朙月拼音使用36键键盘布局  
-36键键盘比26键的多了一排数字键，可以快捷输入数字。  
-上补丁：  
+
+（36键键盘比26键的多了一排数字键，可以快捷输入数字）  
 ```yaml  
 # trime.custom.yaml  
 patch:  
-  "preset_keyboards/luna_pinyin/import_preset": qwerty0   #`缺省36键`布局的`ID`是`qwerty0`  
+  "preset_keyboards/luna_pinyin/import_preset": qwerty0   #预设36键布局的ID是qwerty0  
 ```  
 如是即可。  
   
-再看看，重新*部署*后，补丁融入`trime.yaml`之中，就被自动变为这种格式：  
+再看看，重新部署后，补丁融入`trime.yaml`之中，就被展开成这种格式：  
 ```yaml  
   luna_pinyin:  
     import_preset: qwerty0  
 ```  
-可以把这理解成：新建了一个`ID`是`luna_pinyin`的布局，这个布局导入了`qwerty0`的全部设置。  
-这两种是等效的写法。  
+可以理解成：新建了一个`ID`是`luna_pinyin`的布局，这个布局导入了`qwerty0`的全部设置。  
   
 ⚠️如果这里指定的键盘出错了，就会自动调用`default`键盘。  
   
@@ -745,7 +743,7 @@ patch:
 |12|`{click: "h" , hint: "ang"}`|单击输出`h`，在按键下方显示韵母`ang`，用于双拼等助记键盘|  
 |13|`{click: "(){Left}"}`|单击时输出一对括号`（）`，且光标自动移到括号中间。※与`preset_keys`里面的`text: "(){Left}"`等效，但`text`不能直接用在键盘布局中，要改成`click`、`long_click`等|  
 |14|`{click: "q" , height: 60}`|单击时输出`q`，当该键位于行首时，整排按键加高到60|  
-|15|`{click: "{VoidSymbol}"}`|这是一个空按键，按下去不会触发任何动作|  
+|15|`{click: ""}`|这是一个空按键，按下去不会触发任何动作|  
 |16|`{click: Return, combo: g}`|单击时是回车键，与其它按键并击时输出`g`，通常用于并击方案，可以复用一些功能键（比如`space`、`Keyboard_number`），节约空间。⚠ 因`combo`与`repeatable`属性有冲突，所以类似退格键这样的按键必须关掉`repeatable`才能使用`combo`|  
 ||　　　　　　　　　　　　　　　　　　　　　　||  
 
@@ -758,33 +756,29 @@ patch:
 #### 示例：给键盘添加删词功能  
 对于使用`script_translator`的拼音类输入方案，如果在打错词后，马上按退格键删除已经上屏的错词，可以使错词不被记录到用户词典中。但是如果隔的时间太长，或者使用的是`table_translator`形码方案，那就没办法这样删词了。这时候就需要定制键盘来辅助我们进行删词。  
   
-以朙月拼音为例，先看示意图：  
-<img src="http://imgsrc.baidu.com/forum/pic/item/24a0daf2b2119313910f6c0d62380cd790238d26.jpg" alt="添加删除功能" width="620" height="585">  
-  
-具体做法请看补丁文档。（只要能在补丁中找出图上的代码，基本就能理解了）  
+以明月拼音为例，键盘示意图：  
+<img src="http://imgsrc.baidu.com/forum/pic/item/24a0daf2b2119313910f6c0d62380cd790238d26.jpg" alt="添加删词功能" width="620" height="585">  
+
+※ 由于用到了`has_menu`条件，键盘右上角的左右方向键和删词键只在正常打字的过程中出现。处于英文状态或不打字时仍然是数字键8,9，0。  
+
 ```yaml  
 # trime.custom.yaml  
 patch:  
 # 1、让朙月拼音使用36键键盘布局  
   "preset_keyboards/luna_pinyin/import_preset": qwerty0  
-# 2、给36键键盘布局添加删词功能  
-  "preset_keyboards/qwerty0":  
-    ascii_mode: 0  
-    author: "osfans <waxaca@163.com>"  
-    height: 44  
-    keys: [{click: 1, long_click: "!"}, {click: 2, long_click: "@"}, {click: 3, long_click: "#"}, {click: 4, long_click: "$"}, {click: 5, long_click: "%"}, {click: 6, long_click: "^"}, {click: 7, long_click: "&"}, {click: 8, long_click: "*", has_menu: Left}, {click: 9, long_click: "(", has_menu: Right}, {click: 0, long_click: ")", has_menu: DeleteCandidate}, {click: q, long_click: _}, {click: w, long_click: "-"}, {click: e, long_click: "+"}, {click: r, long_click: "="}, {click: t, long_click: "|"}, {click: y, long_click: "\\"}, {click: u, long_click: "["}, {click: i, long_click: "]"}, {click: o, long_click: "{"}, {click: p, long_click: "}"}, {width: 5}, {click: a, long_click: select_all}, {click: s, long_click: Home}, {click: d, long_click: End}, {click: f, long_click: Page_Up}, {click: g, long_click: Page_Down}, {click: h, long_click: Left}, {click: j, long_click: Down}, {click: k, long_click: ":"}, {click: l, long_click: ";"}, {width: 5}, {click: Shift_L, composing: "'", send_bindings: true, width: 15}, {click: z, long_click: "`"}, {click: x, long_click: cut}, {click: c, long_click: copy}, {click: v, long_click: paste}, {click: b, long_click: "~"}, {click: n, long_click: "\""}, {click: m, long_click: "'"}, {click: BackSpace, width: 15}, {click: Mode_switch, long_click: Menu, width: 15}, {click: Keyboard_symbols, long_click: Keyboard_number}, {click: ",", long_click: "<", paging: Page_Up}, {click: space, width: 30}, {click: ., has_menu: Page_Down, long_click: ">"}, {click: "/", long_click: "?"}, {click: Return, long_click: CommitComment, width: 15}]  
-    name: "缺省36键"  
-    width: 10  
+# 2、给36键键盘添加方向键和删词键  
+  "preset_keyboards/qwerty0/keys/@7/has_menu": Left
+  "preset_keyboards/qwerty0/keys/@8/has_menu": Right
+  "preset_keyboards/qwerty0/keys/@9/has_menu": DeleteCandidate
 ```  
 ⚠️与PC版的Rime一样，只能从用户词典中删除词组，若要删除固态词典中的词组，请直接修改``dict.yaml``文档。  
   
 #### 示例：新建一个副键盘  
-步骤说明都写在补丁里面了。  
-※️虽然部署后yaml文档会刷新格式，但我们在编写补丁时可以按自己更容易理解的格式来写。  
+
 ```yaml  
 # trime.custom.yaml  
 patch:  
-# 1、新建一个按键布局xkey  
+# 1、新建一个键盘布局xkey  
   "preset_keyboards/xkey":  #布局ID  
     author: "xq"   #作者  
     name: "数字+操作键"  #方便自己辨识的名字  
@@ -838,16 +832,8 @@ patch:
     send: Eisu_toggle  #执行切换键盘命令  
     select: xkey   #选择xkey键盘  
   
-# 3、把这个切换键盘的功能键放到主键盘中（以朙月拼音所用的缺省26键键盘为例）  
-  "preset_keyboards/qwerty":  
-    name: "缺省26键"  
-    ascii_mode: 0  
-    author: "osfans <waxaca@163.com>"  
-    height: 55  
-    width: 10  
-    keys: [{click: q, long_click: "!", swipe_up: 1}, {click: w, long_click: "@", swipe_up: 2}, {click: e, long_click: "#", swipe_up: 3}, {click: r, long_click: "$", swipe_up: 4}, {click: t, long_click: "%", swipe_up: 5}, {click: y, long_click: "^", swipe_up: 6}, {click: u, long_click: "&", swipe_up: 7}, {click: i, long_click: "*", swipe_up: 8}, {click: o, long_click: "(", swipe_up: 9}, {click: p, long_click: ")", swipe_up: 0}, {width: 5}, {click: a, long_click: select_all, swipe_down: Down, swipe_left: Left, swipe_right: Right, swipe_up: Up}, {click: s, long_click: "~", swipe_down: Page_Down, swipe_left: Home, swipe_right: End, swipe_up: Page_Up}, {click: d, long_click: "-", swipe_down: _}, {click: f, long_click: "+", swipe_down: "="}, {click: g, long_click: "\\", swipe_down: "|"}, {click: h, long_click: "[]", swipe_left: "[", swipe_right: "]"}, {click: j, long_click: "{}", swipe_left: "{", swipe_right: "}"}, {click: k, long_click: ":"}, {click: l, long_click: ";"}, {width: 5}, {click: Shift_L, composing: "'", send_bindings: true, width: 15}, {click: z, long_click: "`"}, {click: x, long_click: cut}, {click: c, long_click: copy}, {click: v, long_click: paste}, {click: b, long_click: Time, swipe_up: Date}, {click: n, long_click: "\""}, {click: m, long_click: "'"}, {click: BackSpace, width: 15}, {click: Mode_switch, long_click: Menu, width: 15}, {click: Keyboard_symbols, long_click: Keyboard_xkey}, {click: ",", long_click: "<", paging: Page_Up}, {click: space, width: 30}, {click: ., has_menu: Page_Down, long_click: ">"}, {click: "/", long_click: "?"}, {click: Return, long_click: CommitComment, width: 15}]  
-  
-# 我们通过长按符号键来开启这个键盘。{click: Keyboard_symbols, long_click: Keyboard_xkey}  
+# 3、把这个切换键盘的功能键放到主键盘中（以预设26键键盘为例）  
+  "preset_keyboards/qwerty/keys/@31/long_click": Keyboard_xkey  #通过长按符号键来开启这个键盘
   
 # 4、最后在style/keyboards中声明一下我们要用到xkey这个键盘  
   "style/keyboards":  
@@ -860,7 +846,8 @@ patch:
   
 副键盘就这样做出来了。效果图：  
 <img src="http://imgsrc.baidu.com/forum/pic/item/eb61f058ccbf6c8156cb2f46bb3eb13531fa4087.jpg" alt="添加附属键盘" width="620" height="387">  
-⚠️如果是新建主键盘，则可以省略步骤2、3、4，因为trime可以根据键盘ID自动调用键盘。  
+
+⚠️如果是新建主键盘，则可以省略步骤2、3、4，因为同文可以根据键盘ID自动调用键盘。  
   
 ## 常见问题：补丁不生效？  
 有几种可能，请逐项排查：  
@@ -868,13 +855,13 @@ patch:
   - 在`trime.custom.yaml`文档中写了多个`patch:`。请删除多余的`patch:`，不管打了多少个补丁，只需要在文档开头写一个`patch:`。  
   - 补丁格式错误，使修改无效。请检查补丁文档中空格是否正确，是否误用了\<tab>制表符，括号或引号是否配对，参数名称的大小写是否错误……。请务必理解必知必会中所说的内容。  
   - 没有打补丁，而是直接在`trime.yaml`中做更改。部署时，`trime.custom.yaml`会覆盖`trime.yaml`中的相关内容。如果`trime.custom.yaml`中已经定义了某项参数，再在`trime.yaml`中更改这个参数是无效的。  
-  - 误点了「回厂」菜单，使配置文档初始化了。⚠️回厂时请慎重操作，如果误把自己修改过的配置文档初始化了，必须从头开始配置。因此也建议平时定期备份配置文档。  
+  - 误点了「回厂」菜单，使配置文档初始化了。⚠️回厂时请慎重操作，如果误把自己修改过的配置文档初始化了，必须从头开始配置。因此也建议平时定期备份配置文档（也可以使用同步功能）。  
   - 由于存在多个配色及布局方案，请确认所修改的方案**ID**，不要改到其它方案去了。  
   
 再强调一下，哪怕是一个空格出错了，也有可能会使一大片的补丁失效。对于初学者来说，修改补丁文档时要格外小心。  
 如果实在找不出问题所在，也可以复制这里的示例补丁（这里的补丁都已经验证过了），先了解补丁是如何生效的，再回头对比一下自己的补丁错在哪里了。  
   
-最后，因为部署时会把`trime.custom.yaml`的内容合并到`trime.yaml`中，所以如果在调试的过程中删除了`trime.custom.yaml`中的某项设置，为了确保`trime.yaml`中不会残留错误信息，最好将`trime.yaml`回厂。  另外如果安装了新版本的同文输入法，也可以将`trime.yaml`回厂一次，这样就不会错过新功能了（如果您从头到尾都是在`trime.yaml`中做修改，则无法享受到这种便利）。  
-  
+最后，因为部署时会把`trime.custom.yaml`的内容合并到`trime.yaml`中，所以如果在调试的过程中删除了`trime.custom.yaml`中的某项设置，为了确保`trime.yaml`中不会残留错误信息，最好将`trime.yaml`回厂。  另外如果安装了新版本的同文输入法，也可以将`trime.yaml`回厂一次，这样就不会错过新功能了。  
+※ 目前（2017-9-7）同文已经支持分别设置共享文件夹和用户文件夹，可以避免补丁信息残留的问题。另外也加入了全新的复用功能（`__include`和`__patch`），不使用补丁也没什么问题。  
   
 仅供参考，欢迎指正。  
