@@ -1,5 +1,5 @@
 # `trime.yaml`详解  
-（基于同文V3.01 20170830版修订，初稿更新至fallback_colors，欢迎纠错）  
+（基于同文V3.01 20170907版修订，欢迎纠错）  
 ## 必知必会  
 请先阅读[定制指南][0.0]和[trimer小知识][0.1]并了解：  
 - yaml的基本语法  
@@ -18,7 +18,7 @@
   - `auto_caps`: 自动句首大写（`true`:打开;`false`:关闭;`ascii`:仅英文模式句首大写）  
   - `candidate_use_cursor`: 候选焦点高亮（`true`:打开;`false`:关闭）  
   - ★`color_scheme`: 当前配色方案的ID  
-  - `comment_on_top`: 候选项注释在上方或右侧 （`true`:在上方；`false`:在右侧）  
+  - `comment_on_top`: 编码提示在上方或右侧 （`true`:在上方；`false`:在右侧）  
   - ★`destroy_on_quit`: 离开时清理缓存 （`true`:切换到其它输入法时，退出缓存；`false`:不退出缓存，可以加快下次打开的速度）  
   - ★`display_tray_icon`: 状态栏图标（`true`:在手机顶部的状态栏中显示同文输入法图标；`false`:不显示）  
   - `horizontal`： 水平模式（`true`：上下左右方向键适配横排候选；`false`：方向键适配竖排候选）  
@@ -116,7 +116,7 @@ patch:
   - `vertical_correction`: 触摸位置校正（竖直方向）。  
     ※ 为了提升打字手感，可将按键的实际触摸位置相对其显示位置上下偏移一点点（默认值`-10`，上偏为正，下偏为负，为`0`则不偏移）。  
   
-#### 示例：更改字体  
+#### 示例：更改界面字体  
 
   ①在rime文件夹内新建fonts文件夹  
     ⚠️fonts文件夹建在共享文件夹与用户文件夹皆可（若共享文件夹存在fonts，则字体放在用户文件夹内无效）  
@@ -543,14 +543,14 @@ patch:
   - `width`: 宽度  
   - `height`: 高度  
   - #`gap`: 间隔  
-  - `preview`: 按键气泡提示  
+  - `preview`: 按键提示  
   - `hint`: 按键助记（用于显示双拼的韵母等）  
   - `label`: 按键标签  
-  - `text`: 组合键 （用于输出各种组合键）  
+  - `text`: 组合键 （用于输出各种组合键）是否要移到下面action里面？？  
   - `states`: 状态标签  
   - `repeatable`: 长按重复  
   - `functional`: 功能键  
-  - `shift_lock`: Shift锁定（click：单击锁定，可用于「选择」键；long：长按锁定；ascii_long：仅英文状态长按锁定）  
+  - `shift_lock`: Shift锁定（click：单击锁定；long：长按锁定；ascii_long：仅英文状态长按锁定）  
   
 `action`: 执行的动作  
   - `command`: 执行命令（输出时间等）  
@@ -673,16 +673,12 @@ patch:
   
 ## 六、`preset_keyboards`  
 预置的键盘布局。  
-### 键盘布局：  
-一个主题里可以有多个键盘布局。  
+### 参数含义：  
 `default`   键盘布局ID，不可重复  
   - `name`:   布局名称  
   - `author`:   作者信息  
   - `ascii_mode`:   键盘的默认状态（`0`：中文；`1`英文）  
-  - `ascii_keyboard`: 非标准键盘（比如注音、仓颉、双键等），在切换到英文模式时，自动跳转到这里设定的英文键盘（试验功能，有待完善）
-  - `label_transform`: 中文模式下按键字母标签自动大写（`uppercase`：自动大写，仅对单个字母生效，长标签请直接更改lable；`none`：无，可省略不写）  
-  - `lock`: 在不同程序中切换时锁住当前键盘，不返回默认的主键盘。用于单手键盘等。（`true`：锁住；`false`：不锁，可省略不写）
-  - `width`:   按键默认宽度（也可以在按键里面单独定义某个按键的宽度）  
+  - `width`:   按键默认宽度（这里指的是本布局的默认宽度，可以在按键里面单独定义某个按键的宽度）  
   - `height`:   每行的高度（要想改变单独一行的高度，可以直接在那一行行首的按键里设`height`）  
   - `key_hint_offset_x`: 助记符号x方向偏移量  
   - `key_hint_offset_y`: 助记符号y方向偏移量  
@@ -698,12 +694,12 @@ patch:
 `trime.yaml`已经内置了很多种键盘布局，一般常用的输入方案都可以自动匹配到合适的预置键盘。  
 ※️`style/keyboards`中的`.default`，就是用来自动匹配键盘布局的。  
   
-自动匹配的过程：  
+自动匹配的过程是这样的：  
   - 如果输入方案的`schema_id`可以找到对应的键盘布局`ID`，则直接使用这个布局  
     比如仓颉五代的`schema_id`是`cangjie5`，在`trime.yaml`中刚好有`ID`为`cangjie5`的键盘布局，那就直接使用它。  
   - 如果匹配不了`ID`，那根据输入方案的`speller/alphabet`所用的字符，匹配最合适的布局方案  
     比如朙月拼音的`speller/alphabet`是`zyxwvutsrqponmlkjihgfedcba`，恰好使用了26个英文字母。那就自动套用`预设26键`键盘。  
-  - 如果`ID`和`speller/alphabet`都匹配不到，就用默认的`预设26键`键盘。  
+  - 如果`ID`和`speller/alphabet`都匹配不到，就用默认的`缺省26键`键盘。  
   
 如果自动匹配的布局不理想，还可以手动设置。如下面的示例。  
 
@@ -748,7 +744,7 @@ patch:
 |13|`{click: "(){Left}"}`|单击时输出一对括号`（）`，且光标自动移到括号中间。※与`preset_keys`里面的`text: "(){Left}"`等效，但`text`不能直接用在键盘布局中，要改成`click`、`long_click`等|  
 |14|`{click: "q" , height: 60}`|单击时输出`q`，当该键位于行首时，整排按键加高到60|  
 |15|`{click: ""}`|这是一个空按键，按下去不会触发任何动作|  
-|16|`{click: Return, combo: g}`|单击时是回车键，与其它按键并击时输出`g`。※`combo`通常用于并击方案，可以复用一些功能键（比如`space`、`Keyboard_number`），节约空间。⚠ 因`combo`与`repeatable`属性有冲突，所以类似退格键这样的按键必须关掉`repeatable`才能使用`combo`|  
+|16|`{click: Return, combo: g}`|单击时是回车键，与其它按键并击时输出`g`，通常用于并击方案，可以复用一些功能键（比如`space`、`Keyboard_number`），节约空间。⚠ 因`combo`与`repeatable`属性有冲突，所以类似退格键这样的按键必须关掉`repeatable`才能使用`combo`|  
 ||　　　　　　　　　　　　　　　　　　　　　　||  
 
 我们在`android_keys`和`preset_keys`中提及的触发条件和按键，都可以按这种格式{when: name, when: name, when: name, ……}组合起来，还可以加上一部分的`property`（比如`width`和`label`）。基本上就是这样来做组合了。  
@@ -763,14 +759,13 @@ patch:
 以明月拼音为例，键盘示意图：  
 <img src="http://imgsrc.baidu.com/forum/pic/item/24a0daf2b2119313910f6c0d62380cd790238d26.jpg" alt="添加删词功能" width="620" height="585">  
 
-※ 由于用到了`has_menu`条件，键盘右上角的左右方向键和删词键只在正常打字的过程中出现。处于英文状态或不打字时仍然是数字键8、9、0。  
+※ 由于用到了`has_menu`条件，键盘右上角的左右方向键和删词键只在正常打字的过程中出现。处于英文状态或不打字时仍然是数字键8,9，0。  
 
 ```yaml  
 # trime.custom.yaml  
 patch:  
 # 1、让朙月拼音使用36键键盘布局  
   "preset_keyboards/luna_pinyin/import_preset": qwerty0  
-  
 # 2、给36键键盘添加方向键和删词键  
   "preset_keyboards/qwerty0/keys/@7/has_menu": Left
   "preset_keyboards/qwerty0/keys/@8/has_menu": Right
@@ -870,77 +865,3 @@ patch:
 ※ 目前（2017-9-7）同文已经支持分别设置共享文件夹和用户文件夹，可以避免补丁信息残留的问题。另外也加入了全新的复用功能（`__include`和`__patch`），不使用补丁也没什么问题。  
   
 仅供参考，欢迎指正。  
-
----
-
-# 附录 `schema.yaml`中的`trime`  
-
-还可以针对不同输入方案设置主题参数。  
-
-## 1、`style`  
-
-在`schema.yaml`里面设置的`style`参数会优先生效。  
-
-示例： 为英文输入方案设置专用的英文字体  
-
-```yaml
-#easy_en.schema.yaml
-
-style:
-  candidate_font: gunplay.ttf #相应的字体文件需放在rime/fonts
-  comment_font: gunplayttf
-```
-当切换到easy_en方案时，候选栏的字体自动变为gunplay。（在使用其它输入方案时，仍然使用`trime.yaml`里面设定的字体）  
-
-## 2、`switches`  
-
-在schema里面可以给这些开关设置初始状态：  
-
-  - `_hide_candidate` 隐藏候选栏
-  - `_hide_comment` 隐藏候选项注释
-  - `_hide_key_hint` 隐藏按键助记符号
-  
-※ 这几个开关分别对应`preset_keys`里的功能键：`Candidate_switch`、`Comment_switch`、`Hint_switch`。  
-
-示例： 盲打方案自动关闭候选栏  
-
-```yaml
-#xxx.schema.yaml
-
-switches:
-  - name: _hide_candidate  
-    reset: 1 #默认开启这个开关，隐藏候选栏
-    # 由于没有设置states，这个开关是隐藏的。只在切换到该方案时将_hide_candidate设为1。
-```
-当切换到这个方案时，候选栏自动关闭。  
-※在需要时，也可以通过快捷键或键盘按键随时打开候选栏。  
-
-示例： 在状态栏放置按键（试验功能）  
-
-  `option`格式：  
-  
-  - `_key_`+`按键`  
-  - `_keyboard_`+`键盘布局ID`
-  
-```yaml
-#xxx.schema.yaml
-
-switches:
-  # 这个按键用来调出输入法切换菜单
-  - options: [ _key_IME_switch, _key_IME_switch ]
-    states: [ "🌐", "🌐"]
-
-  # 这个按键用来切换键盘布局（在主键盘、数字键盘、英文键盘之间轮换）
-  - options: [ _keyboard_.default, _keyboard_number, _keyboard_letter]
-    states: [ 默认, 123, abc ]
-    
-  # 这个按键用来输出句号
-  - options: [ _key_period, _key_period ]
-    states: [ "。", "。"]
-    
-  # 这个按键用来输出固定的短语
-  - options: [ _key_吃饭了吗？, _key_吃饭了！ ] #
-    states: [ 吃饭了吗？, 吃饭了！ ]
-
-  ...
-```
