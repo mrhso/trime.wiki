@@ -329,7 +329,7 @@ patch:
     - `on_key_text_color`: shift键锁定时文本  
     - `hilited_on_key_text_color`: shift键锁定时的高亮文本  
       ※ shift键锁定时的这四种颜色不会因为`functional: false`而失效  
-    - `shadow_color`: 阴影*(暂无?)  
+    - `shadow_color`: 按键文本阴影颜色（阴影半径在shadow_radius中设定）
   
     ※ 以上标记为☆的都可以使用图片作背景（与悬浮窗背景图做法相同）。  
 
