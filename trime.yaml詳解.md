@@ -1,20 +1,20 @@
 # `trime.yaml`详解  
-（基于同文V3.01 20170907版修订，欢迎纠错）  
+（基于同文V3.01 20170918版修订，欢迎纠错）  
 
 ## 必知必会  
-请先阅读[定制指南][0.0]和[trimer小知识][0.1]并了解：  
+请先阅读[trimer小知识][0.0]和[定制指南][0.1]并了解：  
 - yaml的基本语法  
 - 什么时候需要打补丁？  
 - 补丁（patch）的格式？  
 
 ※同文支持多主题切换，除了默认主题`trime.yaml`，还可以有用户自定义的主题`xxx.trime.yaml`（xxx可以使用中文）。  
   
-[0.0]:https://github.com/rime/home/wiki/CustomizationGuide#定製指南  
-[0.1]:https://github.com/osfans/trime/wiki/trimer小知识(2)---配置文件中的一些yaml语法  
+[0.0]:https://github.com/osfans/trime/wiki/trimer小知识(2)---配置文件中的一些yaml语法  
+[0.1]:https://github.com/rime/home/wiki/CustomizationGuide#定製指南  
   
 ## 一、`style`  
 界面样式及特色功能  
-⚠️标记为★的可在图形界面更改（待定）  
+⚠️标记为★的目前只能在图形界面更改（待定）  
 ### 1. 功能  
   - `auto_caps`: 自动句首大写（`true`:打开;`false`:关闭;`ascii`:仅英文模式句首大写）  
   - `candidate_use_cursor`: 候选焦点高亮（`true`:打开;`false`:关闭）  
@@ -26,8 +26,8 @@
   - ★`inline_preedit`: 嵌入模式（`preview`:将首位候选嵌入文本框；`composition`:将编码区嵌入到文本框；`input`:将输入码嵌入文本框；`none`:不嵌入）  
   - ★`key_sound`: 按键声音 （`true`: 打开；`false`: 关闭）  
   - ★`key_sound_volume`: 按键音量  
-  - ★`key_vibrate`: 按键震动 （`true`: 打开；`false`: 关闭）  
-  - ★`key_vibrate_duration`: 按键震动时长（=强度），单位：毫秒（>0时震动，否则关闭）  
+  - ★`key_vibrate`: 按键振动 （`true`: 打开；`false`: 关闭）  
+  - ★`key_vibrate_duration`: 按键振动时长（=强度），单位：毫秒（>0时振动，否则关闭）  
   - ★`longpress_timeout`: 长按速度（默认值: `400`，按住按键超过400毫秒即触发`long_click`功能）  
   - `keyboards`: 键盘配置（指定默认键盘布局和其它被引用的副键盘）  
   - `proximity_correction`: 将按键之间的空白区域分配给相邻的按键，避免空按（`true`:打开；`false`:关闭）  
@@ -53,7 +53,7 @@
     - `tw2sp.json`    #台湾繁体→简体，并转换常用词汇（作業系統→操作系统）  
     - `t2hk.json`    #OpenCC标准繁体→香港繁体  
     - `t2tw.json`    #OpenCC标准繁体→台湾繁体  
-    - 如果不需要转换，想让语音引擎按原样输出，那就随便设一个无关的字符串，比如`none`(2017-9-13开始，也可以直接注释掉)  
+    - 如果不需要转换，想让语音引擎按原样输出，那就随便设一个无关的字符串，比如`none`。(2017-9-13开始，也可以直接注释掉)  
   
    ⚠️同文输入法的语音输入依赖的是手机的「语音识别服务」，而且必须安装「讯飞语记」或者「讯飞语音+」才能使用。  
   
@@ -106,7 +106,7 @@ patch:
   - `key_text_size`: 按键文本大小（click）  
   - `key_long_text_size`: 按键长文本大小（字数≥2）  
   - `symbol_text_size`: 符号大小（long_click和hint）  
-  - `round_corner`: 按键圆角半径（同时也会使候选栏的高亮候选边框产生圆角）  
+  - `round_corner`: 按键圆角半径  
   - `preview_height`: 按键气泡高度  
   - `preview_offset`: 按键气泡纵向偏移（默认值`-12`，向下偏移为正，向上偏移为负）  
   - `preview_text_size`: 按键气泡字体大小  
@@ -196,7 +196,7 @@ patch:
     - `sticky_lines`: 固顶行数（不与其它候选同排，单独一行显示的候选项个数）  
     - `max_entries`: 最大词条数（允许进入悬浮窗的最大词条数）  
     - `all_phrases`: 显示所有长词。所有满足`min_length`的词条都显示在悬浮窗（一般只用于table translator，有可能会改变候选项的显示顺序）  
-    - `border`: 边框宽度（增大边框则向内加粗）  
+    - `border`: 边框宽度（增大边框则向内加粗，也会对悬浮窗圆角产生一点影响）  
     - `max_width`: 窗口最大宽度（候选超长则自动换行）  
     - `min_width`: 最小宽度（悬浮窗的初始宽度）  
     - `margin_x`: 水平边距（左右留白大小）  
@@ -204,7 +204,7 @@ patch:
     - `line_spacing`: 候选词的行间距（px）  
     - `line_spacing_multiplier`: 候选词的行间距倍数  
     - `spacing`: 悬浮窗位置上下偏移量（一般上移为正，下移为负，但当`position`设为top_xxx时，方向是相反的）  
-    - `round_corner`: 窗口圆角  
+    - `round_corner`: 窗口圆角（同时也会使**候选栏**的高亮候选边框产生圆角）  
     - `alpha`: 悬浮窗透明度*（0x00~0xff。0x00为全透明）  
     - `background`:  悬浮窗背景*（颜色或图片二选一。比如颜色：0xFFD3FF83；图片：xxx.jpg。图片格式jpg与png皆可，相应的图片需放置在用户文件夹的backgrounds目录下，放在共享文件夹无效）  
       ※ 当`background`设为颜色值时，`alpha`与`background`的透明度是叠加的  
@@ -225,7 +225,42 @@ patch:
         #`end: "   "`的作用是在按键间形成间隙  
     - `- {click: ",", label: " ˇ ", end: " "}`  
     - `- {click: "\\", label: " ˋ "}`  
-  
+
+#### 示例：自定义悬浮窗  
+配置几种在平板电脑上的悬浮窗样式：  
+  - 1、横排  
+```yaml
+# trime.custom.yaml  
+patch:  
+  "style/horizontal": true
+  "style/layout/position": left
+  "style/layout/min_length": 1
+  "style/layout/max_length": 36
+  "style/layout/max_entries": 5
+  "style/layout/sticky_lines": 0
+  "style/layout/max_width": 930
+  "style/layout/margin_x": 0
+  "style/layout/margin_y": 0
+  "style/layout/border": 0
+  "style/layout/round_corner": 3
+  "style/layout/elevation": 8
+  "style/layout/alpha": 0xff
+  "style/layout/line_spacing_multiplier": 1
+  "style/window":
+    - {label: " %s. ", candidate: "%s "}
+```
+![横排效果](https://user-images.githubusercontent.com/16501929/30546255-c1380606-9c51-11e7-8043-48da4cf04119.png)  
+
+  - 2、竖排  
+    把上面补丁的`sticky_lines`改成`5`，水平模式`horizontal`改成`false`。  
+![竖排效果](https://user-images.githubusercontent.com/16501929/30546276-cde91520-9c51-11e7-8d17-0541b140a7a4.png)  
+
+  - 3、横竖混排  
+    只需要把上面补丁的`sticky_lines`改成`1`即可。  
+![混排效果](https://user-images.githubusercontent.com/16501929/30546289-d8ac3046-9c51-11e7-8344-0015197d8c89.png)  
+
+※ 以上示例中去掉了悬浮窗的`composition`组件，因此需要开启嵌入模式才能在文本框中显示编码。另外，开启悬浮窗后，也可以把底下多余的候选栏关掉（参考附录中的示例）。  
+
 ### 5. 其它  
 备用参数，暂无功能  
 
@@ -316,6 +351,7 @@ patch:
     - `hilited_key_symbol_color`: 高亮按键符号  
     - `preview_back_color`: 按键气泡背景  
     - `preview_text_color`: 按键气泡文本  
+    - `shadow_color`: 按键文字阴影（阴影半径在`shadow_radius`中设定）  
     - ☆`keyboard_back_color`: 键盘背景  
     - `key_border_color`: 按键边框*(暂无)  
       ▼功能键（functional: true）  
@@ -329,7 +365,6 @@ patch:
     - `on_key_text_color`: shift键锁定时文本  
     - `hilited_on_key_text_color`: shift键锁定时的高亮文本  
       ※ shift键锁定时的这四种颜色不会因为`functional: false`而失效  
-    - `shadow_color`: 按键文本阴影颜色（阴影半径在shadow_radius中设定）
   
     ※ 以上标记为☆的都可以使用图片作背景（与悬浮窗背景图做法相同）。  
 
@@ -517,13 +552,10 @@ patch:
   
 ## 四、`android_keys`  
 
-这一部分列出了所有已知的按键以及各种可用的条件、功能。目前的主要作用是供我们查阅，在后面定义`preset_keys`和`preset_keyboards`时会用到这些。  
+这一部分列出了所有已知的按键以及各种可用的条件、功能。目前的主要作用是供我们**查阅**，在后面定义`preset_keys`和`preset_keyboards`时会用到这些。  
 
-### 参数含义：  
-
-`name`: 罗列了已知按键的名称，每个名称都代表一种按键功能。  
-  
-`when`: 按键功能的各种触发条件  
+- `name`: 罗列了已知按键的名称，每个名称都代表一种按键功能。  
+- `when`: 按键功能的各种触发条件  
   - `ascii`: 西文标签（处于英文状态时）  
   - `paging`: 翻页标签（翻页时）  
   - `has_menu`: 菜单标签（出现候选项时——非空码时）  
@@ -538,9 +570,8 @@ patch:
   - `swipe_right`: 右滑  
   - `swipe_up`: 上滑  
   - `swipe_down`: 下滑  
-  ※️标注#的暂未实现  
-  
-`property`: 各种属性  
+  ※️标注#的暂未实现。  
+- `property`: 各种属性  
   - `width`: 宽度  
   - `height`: 高度  
   - #`gap`: 间隔  
@@ -551,14 +582,16 @@ patch:
   - `states`: 状态标签  
   - `repeatable`: 长按重复  
   - `functional`: 功能键  
-  - `shift_lock`: Shift锁定（click：单击锁定，可用于「选择」键；long：长按锁定；ascii_long：仅英文状态长按锁定）  
-  
-`action`: 执行的动作  
+  - `shift_lock`: Shift键锁定方式（click：单击锁定，可用于「选择」键；long：长按锁定；ascii_long：仅英文状态长按锁定）  
+- `action`: 执行的动作  
   - `command`: 执行命令（输出时间等）  
   - `option`: 命令参数  
   - `select`: 选择（键盘布局）  
   - `toggle`: 切换状态  
   - `send`: 发送按键  
+  
+  ※`when` `name`的用法可参考[表1 按键功能组合示例]()。  
+  ※其它参数的用法可参考默认的`trime.yaml`。  
 
 `android_keys`极少需要改动，用户自定义的主题可以这样将它导入：  
 ```yaml
@@ -569,9 +602,7 @@ android_keys:
 ```
   
 ## 五、`preset_keys`  
-按键预定义。  
-  - 主要是对`android_keys/name`里面的按键做细节设置。  
-  - 也可以在这里定义全新的按键。  
+按键预定义。在这里对功能键进行添加、删除、重定义等操作。  
   
 ※️默认`trime.yaml`的`preset_keys`预置了很多功能键（比如语音输入、撤销&重做、切换键盘、运行程序、搜索字符串等等），在定制键盘布局时需要到这里查阅（回厂后的`trime.yaml`内有详细的注释，这里不再赘述）。  
 
@@ -651,7 +682,7 @@ patch:
 # trime.custom.yaml  
 patch:  
   "preset_keys/Return":  
-    functional: false  #不使用功能键底色  
+    functional: false  #不使用功能键颜色  
     label: Enter
     send: Return
 ```  
@@ -665,7 +696,7 @@ patch:
 这个组合键把全选和粘贴合并起来了。按下它就可以用剪贴板中的内容覆盖当前文档。  
 
 `text`的其它用例：
-  - `text: "{Escape}/fh"`：清空前面的输入码并输入`/fh` （配合symbols.yaml可以输入符号）  
+  - `text: "{Escape}{/fh}"`：清空前面的输入码并输入`/fh` （配合symbols.yaml可以输入符号）  
   - `text: "「」{Left}{Keyboard_default}"`：输出成对符号`「」`并把光标移到符号中间再返回主键盘  
   - `text: "{Control+Left}"`：逐词移动。（单个组合键也可以直接用`send: Control+Left`，`text`可以看作是组合键的组合）  
   - ...
@@ -674,28 +705,31 @@ patch:
   
 ## 六、`preset_keyboards`  
 预置的键盘布局。  
-### 键盘布局：  
+### 键盘布局  
 一个主题里可以有多个键盘布局。  
+
 `default`   键盘布局ID，不可重复  
   - `name`:   布局名称  
   - `author`:   作者信息  
-  - `ascii_mode`:   键盘的默认状态（`0`：中文；`1`英文）  
+  - `ascii_mode`:   键盘的默认状态（`0`：中文；`1`：英文）  
   - `ascii_keyboard`: 非标准键盘（比如注音、仓颉、双键等），在切换到英文模式时，自动跳转到这里设定的英文键盘（试验功能，有待完善）
   - `label_transform`: 中文模式下按键字母标签自动大写（`uppercase`：自动大写，仅对单个字母生效，长标签请直接更改lable；`none`：无，可省略不写）  
   - `lock`: 在不同程序中切换时锁住当前键盘，不返回默认的主键盘。用于单手键盘等。（`true`：锁住；`false`：不锁，可省略不写）
   - `width`:   按键默认宽度（也可以在按键里面单独定义某个按键的宽度）  
   - `height`:   每行的高度（要想改变单独一行的高度，可以直接在那一行行首的按键里设`height`）  
-  - `key_hint_offset_x`: 助记符号x方向偏移量  
-  - `key_hint_offset_y`: 助记符号y方向偏移量  
+  - `key_hint_offset_x`: 助记符号x方向偏移量（向右为正，下同）  
+  - `key_hint_offset_y`: 助记符号y方向偏移量（向下为正，下同）  
   - `key_symbol_offset_x`: 长按符号x方向偏移量  
   - `key_symbol_offset_y`: 长按符号y方向偏移量  
   - `key_text_offset_x`: 按键文本x方向偏移量  
   - `key_text_offset_y`: 按键文本y方向偏移量  
+  - `key_press_offset_x`：按键按下时所有文本x方向偏移量  
+  - `key_press_offset_y`：按键按下时所有文本y方向偏移量  
     ※以上这几个offset也可以直接写在按键中，仅对该按键生效。  
   - `keys`:   按键排列顺序  
     ※ 每对{}括号代表一个按键，按从左到右、从上到下的顺序排列。每行的宽度排满`100`或虽然不足`100`但无法再容纳一个按键时，转到下一行继续排列。  
   
-### 布局调用：  
+### 布局调用  
 `trime.yaml`已经内置了很多种键盘布局，一般常用的输入方案都可以自动匹配到合适的预置键盘。  
 ※️`style/keyboards`中的`.default`，就是用来自动匹配键盘布局的。  
   
@@ -727,11 +761,11 @@ patch:
   
 ⚠️如果这里指定的键盘出错了，就会自动调用`default`键盘。  
   
-### 布局调整：  
+### 布局调整  
 键盘布局就像积木一样，是由各种功能组合&排列而成。  
   
 先来看看按键是怎么由一个个功能组合而成的：  
-  
+#### `表1 按键功能组合示例`  
 |No.|按键|功能|  
 |:---:|:---:|---|  
 |1|`{click: g}`|单击时输出`g`，没有其它功能。|  
@@ -889,7 +923,8 @@ patch:
 
 style:
   candidate_font: gunplay.ttf #相应的字体文件需放在rime/fonts
-  comment_font: gunplayttf
+  comment_font: gunplay.ttf
+  #也可以直接设置latin_font，但latin_font暂时对悬浮窗不起作用
 ```
 当切换到easy_en方案时，候选栏的字体自动变为gunplay。（在使用其它输入方案时，仍然使用`trime.yaml`里面设定的字体）  
 
@@ -916,6 +951,8 @@ switches:
 当切换到这个方案时，候选栏自动关闭。  
 ※在需要时，也可以通过快捷键或键盘按键随时打开候选栏。  
 
+也可以在状态栏上添加按键：
+
 示例： 在状态栏放置按键（试验功能）  
 
   `option`格式：  
@@ -940,8 +977,8 @@ switches:
     states: [ "。", "。"]
     
   # 这个按键用来输出固定的短语
-  - options: [ _key_吃饭了吗？, _key_吃饭了！ ] #
-    states: [ 吃饭了！, 吃饭了吗 ？ ]
+  - options: [ _key_吃饭了吗？, _key_吃面了吗？ ] #
+    states: [ 🍜, 🍚 ]
 
-  ...
+  #...
 ```
