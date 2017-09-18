@@ -590,7 +590,7 @@ patch:
   - `toggle`: 切换状态  
   - `send`: 发送按键  
   
-  ※`when` `name`的用法可参考[表1 按键功能组合示例]()。  
+  ※`when` `name`的用法可参考[表1 按键功能组合示例](https://github.com/osfans/trime/wiki/trime.yaml%E8%A9%B3%E8%A7%A3#%E8%A1%A81-%E6%8C%89%E9%94%AE%E5%8A%9F%E8%83%BD%E7%BB%84%E5%90%88%E7%A4%BA%E4%BE%8B)。  
   ※其它参数的用法可参考默认的`trime.yaml`。  
 
 `android_keys`极少需要改动，用户自定义的主题可以这样将它导入：  
