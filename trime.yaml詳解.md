@@ -964,6 +964,10 @@ switches:
 #xxx.schema.yaml
 
 switches:
+  # 这个按键用来收起软键盘
+  - options: [ _key_Hide, _key_Hide ]
+    states: [ "▼", "▼"]
+
   # 这个按键用来调出输入法切换菜单
   - options: [ _key_IME_switch, _key_IME_switch ]
     states: [ "🌐", "🌐"]
@@ -978,7 +982,7 @@ switches:
     
   # 这个按键用来输出固定的短语
   - options: [ _key_吃饭了吗？, _key_吃面了吗？ ] #
-    states: [ 🍜, 🍚 ]
+    states: [ "🍜", "🍚" ]
 
   #...
 ```
