@@ -672,7 +672,8 @@ patch:
   "preset_keyboards/qwerty/keys/@26/long_click": date_time  
   
 ```    
-  
+※ 常用的时间选项：`y`年，`M`月，`d`日，`h`时（12小时制），`H`时（24小时制），`m`分，`s`秒，`S`毫秒，`E`星期，`D`一年中的第几天，`w`一年中第几个星期，`a`上午/下午，`z`时区  
+
   例4：关闭功能键属性  
 
 在`preset_keys`里面定义的按键，默认会打开`functional`属性。这些按键在键盘上会显示出功能键特有的颜色（比如回车键和退格键）。  
@@ -694,6 +695,8 @@ patch:
     overwrite: {text: "{Control+a}{Control+v}", label: 覆盖}
 ```
 这个组合键把全选和粘贴合并起来了。按下它就可以用剪贴板中的内容覆盖当前文档。  
+
+`text`的格式：`text: "{send|key}{send|key}……"` （功能键必须用大括号`{}`括起来，其它的文本或符号可以省略括号）  
 
 `text`的其它用例：
   - `text: "{Escape}{/fh}"`：清空前面的输入码并输入`/fh` （配合symbols.yaml可以输入符号）  
@@ -957,32 +960,38 @@ switches:
 
   `option`格式：  
   
-  - `_key_`+`按键`  
-  - `_keyboard_`+`键盘布局ID`
+  - `_key_`+`按键` （这里的按键可以是功能键、符号、字母、任意文本） 
+  - `_keyboard_`+`键盘布局ID` （一些比较特殊的id：`.default`返回当前主键盘，`.next`下一个键盘，`.last`在最近使用的两个键盘间轮换，`.last_lock`返回上一个标记为`lock`的键盘）  
   
 ```yaml
 #xxx.schema.yaml
 
 switches:
   # 这个按键用来收起软键盘
-  - options: [ _key_Hide, _key_Hide ]
-    states: [ "▼", "▼"]
+  - options: [ _key_Hide ]
+    states: [ "▼" ]
+  #states是显示在状态栏的图标，options是实际执行的功能
 
   # 这个按键用来调出输入法切换菜单
-  - options: [ _key_IME_switch, _key_IME_switch ]
-    states: [ "🌐", "🌐"]
+  - options: [ _key_IME_switch ]
+    states: [ "🌐" ]
 
+  # 这个按键用来输出句号
+  - options: [ _key_period ] #period是句号的英文名，也可以直接写成[ _key_. ]
+    states: [ "。" ]
+    
+  # 这个按键用来输出固定的短语
+  - options: [ _key_吃饭了吗？ ]
+    states: [ "🍚" ]
+    
   # 这个按键用来切换键盘布局（在主键盘、数字键盘、英文键盘之间轮换）
   - options: [ _keyboard_.default, _keyboard_number, _keyboard_letter]
     states: [ 默认, 123, abc ]
+  #多个键盘轮换的功能还有一些问题，有待完善
+  
+  # 也可以只切换到一个特定的键盘
+  - options: [ _keyboard_number ]
+    states: [ 123 ]
     
-  # 这个按键用来输出句号
-  - options: [ _key_period, _key_period ]
-    states: [ "。", "。"]
-    
-  # 这个按键用来输出固定的短语
-  - options: [ _key_吃饭了吗？, _key_吃面了吗？ ] #
-    states: [ "🍜", "🍚" ]
-
   #...
 ```
