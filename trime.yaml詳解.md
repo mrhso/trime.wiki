@@ -785,7 +785,7 @@ patch:
 |12|`{click: "h" , hint: "ang"}`|单击输出`h`，在按键下方显示韵母`ang`，用于双拼等助记键盘|  
 |13|`{click: "(){Left}"}`|单击时输出一对括号`（）`，且光标自动移到括号中间。※与`preset_keys`里面的`text: "(){Left}"`等效，但`text`不能直接用在键盘布局中，要改成`click`、`long_click`等|  
 |14|`{click: "q" , height: 60}`|单击时输出`q`，当该键位于行首时，整排按键加高到60|  
-|15|`{click: ""}`|这是一个空按键，按下去不会触发任何动作|  
+|15|`{click: ""}`|这是一个空按键，按下去不会触发任何动作。空键的其它写法：`click: "VoidSymbol"`，`composing: "VoidSymbol"`|  
 |16|`{click: Return, combo: g}`|单击时是回车键，与其它按键并击时输出`g`。※`combo`通常用于并击方案，可以复用一些功能键（比如`space`、`Keyboard_number`），节约空间。⚠ 因`combo`与`repeatable`属性有冲突，所以类似退格键这样的按键必须关掉`repeatable`才能使用`combo`|  
 ||　　　　　　　　　　　　　　　　　　　　　　||  
 
@@ -975,6 +975,11 @@ switches:
   # 这个按键用来调出输入法切换菜单
   - options: [ _key_IME_switch ]
     states: [ "🌐" ]
+  # 更多功能键请查阅trime.yaml/preset_keys
+
+  # 这是一个空按键，按下去不会执行任何动作
+  - options: [ _key_VoidSymbol ]
+    states: [ "    " ] #空键的宽度由这里的空格决定
 
   # 这个按键用来输出句号
   - options: [ _key_period ] #period是句号的英文名，也可以直接写成[ _key_. ]
