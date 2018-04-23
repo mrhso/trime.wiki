@@ -1,47 +1,50 @@
+<!-- 
 # `trime.yaml`详解  
-（基于同文V3.01 20170918版修订，欢迎纠错）  
+ -->
+（基于同文V3.01 20180404版修订）  
 
 ## 必知必会  
-请先阅读[trimer小知识][0.0]和[定制指南][0.1]并了解：  
-- yaml的基本语法  
-- 什么时候需要打补丁？  
-- 补丁（patch）的格式？  
-
-※同文支持多主题切换，除了默认主题`trime.yaml`，还可以有用户自定义的主题`xxx.trime.yaml`（xxx可以使用中文）。  
   
-[0.0]:https://github.com/osfans/trime/wiki/trimer小知识(2)---配置文件中的一些yaml语法  
-[0.1]:https://github.com/rime/home/wiki/CustomizationGuide#定製指南  
+您可能需要先了解 YAML 的[基本语法][]。这篇[定制指南][]里有一些实例可以帮助您理解 Rime 的配置方式。另外 Rime 在 YAML 语法的基础上新增了[编译指令][]，想要更灵活地制作同文主题的同学可以参考一下。  
+
+[基本语法]:https://github.com/osfans/trime/wiki/trimer小知识(2)---配置文件中的一些yaml语法  
+[编译指令]:https://github.com/rime/home/wiki/Configuration  
+[定制指南]:https://github.com/rime/home/wiki/CustomizationGuide#定製指南  
   
 ## 一、`style`  
 界面样式及特色功能  
-⚠️标记为★的目前只能在图形界面更改（待定）  
-### 1. 功能  
-  - `auto_caps`: 自动句首大写（`true`:打开;`false`:关闭;`ascii`:仅英文模式句首大写）  
-  - `candidate_use_cursor`: 候选焦点高亮（`true`:打开;`false`:关闭）  
+
+<!-- （xxx）
+这些参数已做到图形界面  
   - ★`color_scheme`: 当前配色方案的ID  
-  - `comment_on_top`: 候选项注释在上方或右侧 （`true`:在上方；`false`:在右侧）  
   - ★`destroy_on_quit`: 离开时清理缓存 （`true`:切换到其它输入法时，退出缓存；`false`:不退出缓存，可以加快下次打开的速度）  
   - ★`display_tray_icon`: 状态栏图标（`true`:在手机顶部的状态栏中显示同文输入法图标；`false`:不显示）  
-  - `horizontal`： 水平模式（`true`：上下左右方向键适配横排候选；`false`：方向键适配竖排候选）  
   - ★`inline_preedit`: 嵌入模式（`preview`:将首位候选嵌入文本框；`composition`:将编码区嵌入到文本框；`input`:将输入码嵌入文本框；`none`:不嵌入）  
   - ★`key_sound`: 按键声音 （`true`: 打开；`false`: 关闭）  
   - ★`key_sound_volume`: 按键音量  
   - ★`key_vibrate`: 按键振动 （`true`: 打开；`false`: 关闭）  
   - ★`key_vibrate_duration`: 按键振动时长（=强度），单位：毫秒（>0时振动，否则关闭）  
   - ★`longpress_timeout`: 长按速度（默认值: `400`，按住按键超过400毫秒即触发`long_click`功能）  
-  - `keyboards`: 键盘配置（指定默认键盘布局和其它被引用的副键盘）  
-  - `proximity_correction`: 将按键之间的空白区域分配给相邻的按键，避免空按（`true`:打开；`false`:关闭）  
   - ★`repeat_interval`: 按键重复速度（空格键、退格键等自动重复间隔：50毫秒即1秒20次）  
-  - `reset_ascii_mode`: 不同进程中显示键盘时重置为中文状态（`true`:重置为中文；`false`:记忆中英状态）  
   - ★`show_preview`: 按键气泡（`true`: 显示；`false`: 不显示）  
   - ★`show_window`: 显示悬浮窗口（`true`: 显示；`false`: 不显示）  
   - ★`soft_cursor`: 编码区插入符号「‸」（`true`: 显示；`false`: 不显示）  
   - ★`speak_commit`: 朗读上屏文本（`true`: 朗读上屏的文本；`false`: 不朗读）  
   - ★`speak_key`: 朗读按键（`true`: 朗读按下的按键名；`false`: 不朗读）  
+ -->
+
+### 1. 功能  
+  - `auto_caps`: 自动句首大写（`true`:打开;`false`:关闭;`ascii`:仅英文模式句首大写）  
+  - `candidate_use_cursor`: 候选焦点高亮（`true`:打开;`false`:关闭）  
+  - `comment_on_top`: 候选项注释在上方或右侧 （`true`:在上方；`false`:在右侧）  
+  - `horizontal`： 水平模式。改变方向键的功能 （`true`：方向键适配横排候选；`false`：方向键适配竖排候选）  
+  - `keyboards`: 键盘配置。除主键盘外，其它需要用到的键盘都要在这里声明。  
+  - `proximity_correction`: 将按键之间的空白区域分配给相邻的按键，避免空按（`true`:打开；`false`:关闭）  
+  - `reset_ascii_mode`: 不同进程中显示键盘时重置为中文状态（`true`:重置为中文；`false`:记忆中英状态）  
   - `latin_locale`: 在英文状态（ascii_mode）下，朗读按键时所用的语言。  
   - `locale`: 在中文状态下，朗读上屏文本和按键时所用的语言。  
-    ※朗读功能需要手机的TTS引擎支持。`latin_local`和`local`可以设置的语言也取决于TTS引擎（可以使用系统默认的引擎，也可以安装讯飞语记等第三方引擎。常见的语言有这些：`zh_TW`, `zh_CN`, `zh_HK`, `en_US`, `ja_JP`, `ko_KR`,……）  
-  - `speech_opencc_config`: 语音输入简繁转换（`s2t.json`: 将语音识别的结果转换成繁体再上屏）  
+     ※ 需要先在同文设置界面开启朗读功能。朗读功能还需要手机的TTS引擎支持。可使用系统默认引擎，也可安装讯飞语记等第三方引擎。`latin_local`和`local`可以设置的语言也取决于 TTS 引擎。常见的语言：`zh_TW`, `zh_CN`, `zh_HK`, `en_US`, `ja_JP`, `ko_KR`,……
+  - `speech_opencc_config`: 语音输入简繁转换（默认值`s2t.json`: 将语音识别的结果转换成繁体再上屏）  
     需要配合OpenCC组件来使用。转换的选项有：  
     - `s2t.json`    #简体→繁体  
     - `t2s.json`    #繁体→简体  
@@ -53,9 +56,8 @@
     - `tw2sp.json`    #台湾繁体→简体，并转换常用词汇（作業系統→操作系统）  
     - `t2hk.json`    #OpenCC标准繁体→香港繁体  
     - `t2tw.json`    #OpenCC标准繁体→台湾繁体  
-    - 如果不需要转换，想让语音引擎按原样输出，那就随便设一个无关的字符串，比如`none`。(2017-9-13开始，也可以直接注释掉)  
-  
-   ⚠️同文输入法的语音输入依赖的是手机的「语音识别服务」，而且必须安装「讯飞语记」或者「讯飞语音+」才能使用。  
+    - 如果不需要转换，想让语音引擎按原样输出，可设为`none`。(2017-9-13开始，也可以直接注释掉)  
+   ⚠ 同文输入法的语音输入依赖的是手机的「语音识别服务」，而且必须安装「讯飞语记」或者「讯飞语音+」才能使用。  
   
 #### 示例：开启英文模式句首自动大写  
 ```yaml  
@@ -102,7 +104,7 @@ patch:
   - `comment_height`: 候选注释区高度  
   - `key_height`: 键高*  
   - `key_width`: 键宽*，占屏幕宽的百分比  
-    ⚠️当按键布局中的`height`与`width`省略不写时，此处设置的`key_height`与`key_width`才会生效。  
+    ⚠ 当按键布局中的`height`与`width`省略不写时，此处设置的`key_height`与`key_width`才会生效。  
   - `key_text_size`: 按键文本大小（click）  
   - `key_long_text_size`: 按键长文本大小（字数≥2）  
   - `symbol_text_size`: 符号大小（long_click和hint）  
@@ -113,14 +115,14 @@ patch:
   - `shadow_radius`: 键盘字体阴影大小（数值不宜过大，可能会造成卡顿）  
   - `horizontal_gap`: 键水平间距  
   - `vertical_gap`: 键盘行距  
-    ⚠️若关闭了`proximity_correction`，过大的`horizontal_gap`与`vertical_gap`会引起空按漏按  
+    ⚠ 若关闭了`proximity_correction`，过大的`horizontal_gap`与`vertical_gap`会引起空按漏按  
   - `vertical_correction`: 触摸位置校正（竖直方向）。  
     ※ 为了提升打字手感，可将按键的实际触摸位置相对其显示位置上下偏移一点点（默认值`-10`，上偏为正，下偏为负，为`0`则不偏移）。  
   
 #### 示例：更改字体  
 
   ①在rime文件夹内新建fonts文件夹  
-    ⚠️fonts文件夹建在共享文件夹与用户文件夹皆可（若共享文件夹存在fonts，则字体放在用户文件夹内无效）  
+    ⚠ fonts文件夹建在共享文件夹与用户文件夹皆可（若共享文件夹存在fonts，则字体放在用户文件夹内无效）  
     
   ②将字体文件复制到fonts文件夹  
     　本例用到了两个字体文件：  
@@ -164,6 +166,8 @@ patch:
   • `symbol_text_size`: 符号（long_click和hint）  
   • `round_corner`: 按键圆角（对单个按键生效）  
 
+  另外，按键字符的偏移量也是可以局部微调的，详见后面 preset_keyboards。  
+  
   例1：调整预设26键键盘布局的水平间距和圆角  
   
 ```yaml  
@@ -384,6 +388,7 @@ patch:
 
 这是一个用色最少的配色方案。效果是这样：  
   <img src="https://user-images.githubusercontent.com/16501929/30100484-a77d63fc-92ae-11e7-87b9-42f546ba7f19.png" alt="简单配色" width="512" height="438">  
+  ※ 部署完成后，需要从配色菜单中选取刚才添加的配色方案「xxx极简」，才能看到效果。  
   
 试试再加两个颜色：  
   
@@ -422,13 +427,6 @@ patch:
 
 ⚠  图片不需要太大，上例用到的背景图只有32KB。  
 
-##### 常见的问题：  
-
-  - 为什么按上面这样打完补丁，颜色没变化？  
-    - 请从配色菜单中选取刚才添加的配色方案「xxx极简」。  
-    - 如果`patch`的格式错误，有可能会使补丁失效。（特别要注意patch中的空格）  
-  - 为什么选择了自己做的配色方案后，同文输入法就崩溃了？  
-    - 请检查`back_color`、`text_color`和`name`。  
   
 #### 示例：局部颜色微调  
 `preset_color_schemes`里的颜色是全局生效的。同文也提供了一些方法可以对某些局部的颜色做微调。  
@@ -593,13 +591,14 @@ patch:
   ※`when` `name`的用法可参考[表1 按键功能组合示例](https://github.com/osfans/trime/wiki/trime.yaml%E8%A9%B3%E8%A7%A3#%E8%A1%A81-%E6%8C%89%E9%94%AE%E5%8A%9F%E8%83%BD%E7%BB%84%E5%90%88%E7%A4%BA%E4%BE%8B)。  
   ※其它参数的用法可参考默认的`trime.yaml`。  
 
-`android_keys`极少需要改动，用户自定义的主题可以这样将它导入：  
+`android_keys`极少需要改动，用户自定义的主题可直接导入默认主题的对应节点：  
 ```yaml
 #xxx.trime.yaml
 android_keys:
   __include: trime:/android_keys  #导入trime.yaml中的android_keys
   
 ```
+以后默认主题若变更了`android_keys`，自制的主题会自动跟进。这样可以节省维护主题的时间。  
   
 ## 五、`preset_keys`  
 按键预定义。在这里对功能键进行添加、删除、重定义等操作。  
@@ -718,6 +717,7 @@ patch:
   - `ascii_keyboard`: 非标准键盘（比如注音、仓颉、双键等），在切换到英文模式时，自动跳转到这里设定的英文键盘（试验功能，有待完善）
   - `label_transform`: 中文模式下按键字母标签自动大写（`uppercase`：自动大写，仅对单个字母生效，长标签请直接更改lable；`none`：无，可省略不写）  
   - `lock`: 在不同程序中切换时锁住当前键盘，不返回默认的主键盘。用于单手键盘等。（`true`：锁住；`false`：不锁，可省略不写）
+  - `columns`: 键盘最大列数，超过则自动换行，默认30列。
   - `width`:   按键默认宽度（也可以在按键里面单独定义某个按键的宽度）  
   - `height`:   每行的高度（要想改变单独一行的高度，可以直接在那一行行首的按键里设`height`）  
   - `key_hint_offset_x`: 助记符号x方向偏移量（向右为正，下同）  
@@ -730,7 +730,7 @@ patch:
   - `key_press_offset_y`：按键按下时所有文本y方向偏移量  
     ※以上这几个offset也可以直接写在按键中，仅对该按键生效。  
   - `keys`:   按键排列顺序  
-    ※ 每对{}括号代表一个按键，按从左到右、从上到下的顺序排列。每行的宽度排满`100`或虽然不足`100`但无法再容纳一个按键时，转到下一行继续排列。  
+    键盘中每对{}括号代表一个按键，按从左到右、从上到下的顺序排列。每行的宽度排满`100`或虽然不足`100`但无法再容纳一个按键又或者每行按键数量达到`columns`的设定值时，转到下一行继续排列。  
   
 ### 布局调用  
 `trime.yaml`已经内置了很多种键盘布局，一般常用的输入方案都可以自动匹配到合适的预置键盘。  
@@ -762,7 +762,7 @@ patch:
 ```  
 可以理解成：新建了一个`ID`是`luna_pinyin`的布局，这个布局导入了`qwerty0`的全部设置。  
   
-⚠️如果这里指定的键盘出错了，就会自动调用`default`键盘。  
+⚠ 如果这里指定的键盘出错了，就会自动调用`default`键盘。  
   
 ### 布局调整  
 键盘布局就像积木一样，是由各种功能组合&排列而成。  
@@ -778,7 +778,7 @@ patch:
 |5|`{click: e, label: '水', long_click: '+'}`|单击输出`e`，在中文状态时按键标签是`水`，英文时标签恢复成`e`，长按输出`+`。用于仓颉键盘。|  
 |6|`{click: v, long_click: ~, swipe_left: Date, swipe_right: Time}`|单击输出`v`，长按输出`~`，左滑输出日期，右滑输出时间 。|  
 |7|`{click: Shift_L, composing: "'", width: 15}`|平时单击切换大小写，在打字过程中变为分词键`'`。按键加宽到`15`。|  
-|8|`{click: '.', long_click: '>', has_menu: '次选', send_bindings: false}`|单击输出`.`，长按输出`>`，打字出现候选时按键标签变为「次选」。⚠️`send_bindings`用来控制`composing`、`has_menu`、`paging`时是否发送按键给后台（`true`：发送；`false`：不发送，仅改变按键标签，按键的实际功能仍是`click`）。`send_bindings`默认为`true`，可以省略不写。|  
+|8|`{click: '.', long_click: '>', has_menu: '次选', send_bindings: false}`|单击输出`.`，长按输出`>`，打字出现候选时按键标签变为「次选」。⚠ `send_bindings`用来控制`composing`、`has_menu`、`paging`时是否发送按键给后台（`true`：发送；`false`：不发送，仅改变按键标签，按键的实际功能仍是`click`）。`send_bindings`默认为`true`，可以省略不写。|  
 |9|`{click: '.', long_click: '>', has_menu: Page_Down}`|平时单击输出句点`.`，长按输出`>`，打字出现候选项时，变为`向下翻页键`。|  
 |10|`{click: ',', long_click: '<', paging: Page_Up}`|平时输出`,`，长按输出`<`，翻页时变为`向上翻页键`。|  
 |11|`{click: "ㅎ" , ascii: g}`|单击时输出符号“ㅎ”，在英文状态下输出`g`|  
@@ -814,7 +814,7 @@ patch:
   "preset_keyboards/qwerty0/keys/@8/has_menu": Right
   "preset_keyboards/qwerty0/keys/@9/has_menu": DeleteCandidate
 ```  
-⚠️与PC版的Rime一样，只能从用户词典中删除词组，若要删除固态词典中的词组，请直接修改``dict.yaml``文档。  
+⚠ 与 PC 版的 Rime 一样，只能从用户词典中删除词组，若要删除固态词典中的词组，请直接修改`dict.yaml`文档。  
   
 #### 示例：新建一个副键盘  
 
@@ -890,22 +890,11 @@ patch:
 副键盘就这样做出来了。效果图：  
 <img src="http://imgsrc.baidu.com/forum/pic/item/eb61f058ccbf6c8156cb2f46bb3eb13531fa4087.jpg" alt="添加附属键盘" width="620" height="387">  
 
-⚠️如果是新建主键盘，则可以省略步骤2、3、4，因为同文可以根据键盘ID自动调用键盘。  
+⚠ 如果是新建主键盘，则可以省略步骤2、3、4，因为同文可以根据键盘ID自动调用键盘。  
   
-## 常见问题：补丁不生效？  
-有几种可能，请逐项排查：  
-  - 没有重新**部署**。  
-  - 在`trime.custom.yaml`文档中写了多个`patch:`。请删除多余的`patch:`，不管打了多少个补丁，只需要在文档开头写一个`patch:`。  
-  - 补丁格式错误，使修改无效。请检查补丁文档中空格是否正确，是否误用了\<tab>制表符，括号或引号是否配对，参数名称的大小写是否错误……。请务必理解必知必会中所说的内容。  
-  - 没有打补丁，而是直接在`trime.yaml`中做更改。部署时，`trime.custom.yaml`会覆盖`trime.yaml`中的相关内容。如果`trime.custom.yaml`中已经定义了某项参数，再在`trime.yaml`中更改这个参数是无效的。  
-  - 误点了「回厂」菜单，使配置文档初始化了。⚠️回厂时请慎重操作，如果误把自己修改过的配置文档初始化了，必须从头开始配置。因此也建议平时定期备份配置文档（也可以使用同步功能）。  
-  - 由于存在多个配色及布局方案，请确认所修改的方案**ID**，不要改到其它方案去了。  
-  
-再强调一下，哪怕是一个空格出错了，也有可能会使一大片的补丁失效。对于初学者来说，修改补丁文档时要格外小心。  
-如果实在找不出问题所在，也可以复制这里的示例补丁（这里的补丁都已经验证过了），先了解补丁是如何生效的，再回头对比一下自己的补丁错在哪里了。  
-  
-最后，因为部署时会把`trime.custom.yaml`的内容合并到`trime.yaml`中，所以如果在调试的过程中删除了`trime.custom.yaml`中的某项设置，为了确保`trime.yaml`中不会残留错误信息，最好将`trime.yaml`回厂。  另外如果安装了新版本的同文输入法，也可以将`trime.yaml`回厂一次，这样就不会错过新功能了。  
-※ 目前（2017-9-7）同文已经支持分别设置共享文件夹和用户文件夹，可以避免补丁信息残留的问题。另外也加入了全新的复用功能（`__include`和`__patch`），不使用补丁也没什么问题。  
+## 常见问题：修改不生效？  
+
+比较常见的原因是配置文件出现语法错误了，需要检查空格缩进、引号配对、是否错用tab等等。哪怕是一个空格出错了，也有可能会使整个配置文件失效，初学者需要格外小心。  
   
 仅供参考，欢迎指正。  
 
