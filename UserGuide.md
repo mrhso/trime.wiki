@@ -35,7 +35,7 @@
 [Releases]:https://github.com/osfans/trime/releases  
 [酷安]:https://www.coolapk.com/apk/com.osfans.trime
 [Rime同文堂]:http://shang.qq.com/wpa/qunwpa?idkey=e31ecec8f92699597d9154f890841b3e477f5185902f10400e7c9e670a11202f
-[简易图解]:http://imgsrc.baidu.com/forum/pic/item/e66c81ec08fa513d9ea5850b3b6d55fbb3fbd938.jpg
+[简易图解]:https://user-images.githubusercontent.com/16501929/39121157-583bfda6-4723-11e8-9cf0-b08718ca127e.jpg
 [常用输入方案]:https://github.com/rime/brise/blob/master/README.md#phonetic-based-input-methods
 [更多开源输入方案]:https://github.com/osfans/rime-tool
 [Rime说明书]:https://github.com/rime/home/wiki/UserGuide
