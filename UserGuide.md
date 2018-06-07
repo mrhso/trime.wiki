@@ -36,7 +36,7 @@
 [酷安]:https://www.coolapk.com/apk/com.osfans.trime
 [Rime同文堂]:http://shang.qq.com/wpa/qunwpa?idkey=e31ecec8f92699597d9154f890841b3e477f5185902f10400e7c9e670a11202f
 [简易图解]:https://user-images.githubusercontent.com/16501929/39121157-583bfda6-4723-11e8-9cf0-b08718ca127e.jpg
-[常用输入方案]:https://github.com/rime/brise/blob/master/README.md#phonetic-based-input-methods
+[常用输入方案]:https://github.com/rime/plum#packages
 [更多开源输入方案]:https://github.com/osfans/rime-tool
 [Rime说明书]:https://github.com/rime/home/wiki/UserGuide
 [更改界面字体]:https://github.com/osfans/trime/wiki/trime.yaml詳解#%E7%A4%BA%E4%BE%8B%E6%9B%B4%E6%94%B9%E5%AD%97%E4%BD%93
