@@ -27,7 +27,7 @@
 |:page_facing_up:`<方案标识>.schema.yaml`<br>:page_facing_up:`<方案标识>.custom.yaml `|<u>输入方案定义及其补丁文件</u>：输入方案的**设定**。可参考[详解输入方案][] 以及 [`schema.yaml`详解][]|
 |:page_facing_up:`<词典名>.dict.yaml`<br>:page_facing_up:`<词典名>.<分词库名>.dict.yaml`|<u>输入方案词典及其分词库</u>：输入方案所使用的**词典**(包含词条、编码、构词码、权重等信息)。详见[码表与词典][] 以及 [`dict.yaml`详解][]|
 |:page_facing_up:`symbols.yaml`|<u>扩充的特殊符号</u>：提供了比`default.yaml`更为丰富的特殊符号，[symbols.yaml用法说明][]。|
-|:page_facing_up:`trime.yaml`<br>:page_facing_up:`trime.custom.yaml`<br>:page_facing_up:`xxx.trime.yaml`|<u>同文主题及其补丁文件</u>：定义键盘**配色、布局、样式等**。可参考[`trime.yaml`详解][]|
+|:page_facing_up:`trime.yaml`<br>:page_facing_up:`trime.custom.yaml`<br>:page_facing_up:`xxx.trime.yaml`<br>:page_facing_up:`xxx.trime.custom.yaml`|<u>同文主题及其补丁文件</u>：定义键盘**配色、布局、样式等**。可参考[`trime.yaml`详解][]|
 |:page_facing_up:`user.yaml`|<u>用户状态信息</u>：用来保存当前所使用的方案ID，以及各种开关的状态。|
 |　　　　　　　　　　　　　　　　　|  |
 
@@ -36,7 +36,7 @@
 [酷安]:https://www.coolapk.com/apk/com.osfans.trime
 [Rime同文堂]:http://shang.qq.com/wpa/qunwpa?idkey=e31ecec8f92699597d9154f890841b3e477f5185902f10400e7c9e670a11202f
 [简易图解]:https://user-images.githubusercontent.com/16501929/39121157-583bfda6-4723-11e8-9cf0-b08718ca127e.jpg
-[常用输入方案]:https://github.com/rime/plum#packages
+[常用输入方案]:https://github.com/rime/plum/blob/master/README.md#packages
 [更多开源输入方案]:https://github.com/osfans/rime-tool
 [Rime说明书]:https://github.com/rime/home/wiki/UserGuide
 [更改界面字体]:https://github.com/osfans/trime/wiki/trime.yaml詳解#%E7%A4%BA%E4%BE%8B%E6%9B%B4%E6%94%B9%E5%AD%97%E4%BD%93
